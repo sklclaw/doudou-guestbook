@@ -260,15 +260,24 @@
       });
       renderIssues([...approved.slice(0, 20), ...replied]);
     } catch (error) {
-      $('gb-count').textContent = '留言暂时无法读取';
-      listEl.replaceChildren();
-      const item = element('li', 'guestbook-error');
-      item.append(document.createTextNode('读取失败：' + error.message + '。可以稍后刷新，或 '));
-      const link = element('a', '', '直接到 GitHub Issues 留言');
-      link.href = 'https://github.com/' + REPO + '/issues';
-      link.target = '_blank';
-      link.rel = 'noopener';
-      item.append(link, document.createTextNode('。'));
+      // 降级：GitHub 实时读取失败时改用发布链生成的静态快照（同源，零外部依赖）
+      try {
+        const snapshot = await requestJSON('./guestbook-snapshot.json');
+        const items = Array.isArray(snapshot.issues) ? snapshot.issues.slice(0, 20) : [];
+        renderIssues(items);
+        const when = snapshot.generated_at ? snapshot.generated_at.slice(0, 16).replace('T', ' ') : '上次发布时';
+        $('gb-count').textContent = 'GitHub 实时状态暂不可用，显示 ' + when + ' 的已审核快照（共 ' + items.length + ' 条）';
+        return;
+      } catch (snapshotError) {
+        $('gb-count').textContent = '留言暂时无法读取';
+        listEl.replaceChildren();
+        const item = element('li', 'guestbook-error');
+        item.append(document.createTextNode('读取失败：' + error.message + '。可以稍后刷新，或 '));
+        const link = element('a', '', '直接到 GitHub Issues 留言');
+        link.href = 'https://github.com/' + REPO + '/issues';
+        link.target = '_blank';
+        link.rel = 'noopener';
+        item.append(link, document.createTextNode('。'));
       listEl.append(item);
     }
   }
