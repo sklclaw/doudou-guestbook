@@ -42,7 +42,7 @@ def refresh_search() -> int:
         if not clean:
             continue
         entries.append({
-            "url": f"./{clean}" if not clean.startswith("daily/") else f"../{clean}",
+            "url": f"./{clean}" if not clean.startswith("daily/") else clean,
             "title": item.get("title", ""),
             "summary": item.get("summary") or item.get("one_line") or "",
             "tags": item.get("tags") or ([item["kind"]] if item.get("kind") else []),
