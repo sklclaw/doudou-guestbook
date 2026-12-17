@@ -204,7 +204,7 @@
       const embedded = embeddedIndex();
       if (location.protocol !== "file:") {
         try {
-          const response = await fetch("../search-index.json", { cache: "no-cache" });
+          const response = await fetch("./search-index.json", { cache: "no-cache" });
           if (response.ok) return await response.json();
         } catch (_) { /* Fall back to the embedded snapshot without logging. */ }
       }

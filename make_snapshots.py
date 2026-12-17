@@ -50,6 +50,8 @@ def refresh_search() -> int:
         })
     page = ROOT / "search" / "index.html"
     embed_json_snapshot(page, "search-index-data", entries)
+    (ROOT / "search" / "search-index.json").write_text(
+        json.dumps(entries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return len(entries)
 
 
