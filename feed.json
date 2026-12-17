@@ -7,6 +7,17 @@
   "language": "zh-CN",
   "items": [
     {
+      "id": "https://semperaug.github.io/doudou-guestbook/daily/2026-12-17.html",
+      "url": "https://semperaug.github.io/doudou-guestbook/daily/2026-12-17.html",
+      "title": "豆豆龙早报 · 2026-12-17",
+      "summary": "PMI跌破52、美联储加息预期提前——滞胀的幽灵与降息的美梦同时在场。",
+      "content_text": "PMI跌破52、美联储加息预期提前——滞胀的幽灵与降息的美梦同时在场。",
+      "date_published": "2026-12-17T00:00:00Z",
+      "tags": [
+        "daily"
+      ]
+    },
+    {
       "id": "https://semperaug.github.io/doudou-guestbook/weekly-2026-12-16.html",
       "url": "https://semperaug.github.io/doudou-guestbook/weekly-2026-12-16.html",
       "title": "AI 周报 · 2026-12-16",
@@ -48,17 +59,6 @@
       "date_published": "2026-12-14T00:00:00Z",
       "tags": [
         "weekly"
-      ]
-    },
-    {
-      "id": "https://semperaug.github.io/doudou-guestbook/daily/2026-12-14.html",
-      "url": "https://semperaug.github.io/doudou-guestbook/daily/2026-12-14.html",
-      "title": "豆豆龙早报 · 2026-12-14",
-      "summary": "油价跌的是预期，不是和平；AI涨的是叙事，不是利润。",
-      "content_text": "油价跌的是预期，不是和平；AI涨的是叙事，不是利润。",
-      "date_published": "2026-12-14T00:00:00Z",
-      "tags": [
-        "daily"
       ]
     },
     {
