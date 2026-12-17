@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+
+
+
+<link rel="canonical" href="https://semperaug.github.io/doudou-guestbook/roadbook/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="豆豆龙">
+<meta property="og:title" content="地图路书 · 故事地图">
+<meta property="og:description" content="地图路书系列：从千年古画到江南古镇，边走边看的故事地图。">
+<meta property="og:url" content="https://semperaug.github.io/doudou-guestbook/roadbook/index.html">
+<meta property="og:image" content="https://semperaug.github.io/doudou-guestbook/promo/poster_beta1.1.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "地图路书 · 故事地图", "description": "地图路书系列：从千年古画到江南古镇，边走边看的故事地图。", "url": "https://semperaug.github.io/doudou-guestbook/roadbook/index.html", "image": "https://semperaug.github.io/doudou-guestbook/promo/poster_beta1.1.png"}</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e9dfca" />
+  <meta name="description" content="地图路书系列：从千年古画到江南古镇，边走边看的故事地图。" />
+  <title>地图路书 · 故事地图</title>
+  <link rel="stylesheet" href="./vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./">
+      <span class="brand-seal">图</span>
+      <span class="brand-text"><strong>故事地图</strong><small>地图路书系列</small></span>
+    </a>
+    <nav class="main-nav" aria-label="主导航">
+      <a href="../">回豆豆龙</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow"><span></span> 边走边看</p>
+        <h1>地图路书</h1>
+        <p class="hero-subtitle">每一段路，都有故事。点击地图上的点，开始漫游。</p>
+      </div>
+    </section>
+
+    <section class="map-section" aria-labelledby="mapTitle">
+      <div class="map-frame" role="region" aria-labelledby="mapTitle">
+        <h2 id="mapTitle" class="visually-hidden">路书分布地图</h2>
+        <div class="map-surface">
+          <div class="map-fallback" aria-hidden="true">
+            <strong>静态路书分布</strong>
+            <span>地图暂不可用，请使用下方路书卡片。</span>
+          </div>
+          <div id="map" class="map-container" aria-describedby="mapStatus"></div>
+        </div>
+        <p class="map-status" id="mapStatus" role="status">地图正在加载；如未显示，请使用下方路书卡片。</p>
+        <p class="map-help">地图仅供定位，路书卡片是主要入口。</p>
+      </div>
+
+      <div class="roadbook-list">
+        <a class="roadbook-card active" href="../qingming/">
+          <span class="card-index">01</span>
+          <div class="card-body">
+            <p class="card-kicker">北宋 · 汴京</p>
+            <h2>清明上河图 · 汴京一日</h2>
+            <p>以史实为依据，走进《清明上河图》里的北宋汴京：虹桥、漕船、街市与市井生活。</p>
+          </div>
+        </a>
+
+        <a class="roadbook-card" href="../xinchang/">
+          <span class="card-index">02</span>
+          <div class="card-body">
+            <p class="card-kicker">上海 · 新场</p>
+            <h2>新场古镇的千年慢行</h2>
+            <p>从洪福桥出发，漫步东岳观、郑氏宅第、信隆典当、第一楼、中国锣鼓书艺术馆与新场历史文化陈列馆。八站 3D 路书，约 0.5 公里、2–3 小时。</p>
+          </div>
+        </a>
+
+        <a class="roadbook-card" href="../disney/">
+          <span class="card-index">03</span>
+          <div class="card-body">
+            <p class="card-kicker">上海 · 迪士尼</p>
+            <h2>一日迪士尼</h2>
+            <p>八站串起城堡、港湾与未来街区。从米奇大街出发，经过花园、城堡、明日世界、宝藏湾与探险岛，在疯狂动物城和迪士尼小镇收尾。</p>
+          </div>
+        </a>
+
+        <a class="roadbook-card" href="../lingang/">
+          <span class="card-index">04</span>
+          <div class="card-body">
+            <p class="card-kicker">上海 · 临港</p>
+            <h2>湖城临港</h2>
+            <p>从一滴湖，看见一座新城。滴水湖、航海博物馆、天文馆、南汇嘴与春花秋色公园，串起临港的湖与海。</p>
+          </div>
+        </a>
+
+        <a class="roadbook-card" href="../lujiazui/">
+          <span class="card-index">05</span>
+          <div class="card-body">
+            <p class="card-kicker">上海 · 浦东</p>
+            <h2>小陆家嘴天际线</h2>
+            <p>八站仰望上海天际线。从东方明珠，走到黄浦江边。</p>
+          </div>
+        </a>
+
+        <a class="roadbook-card" href="../shibo-qiantan/">
+          <span class="card-index">06</span>
+          <div class="card-body">
+            <p class="card-kicker">上海 · 世博前滩</p>
+            <h2>从世博走向前滩</h2>
+            <p>从梅赛德斯－奔驰文化中心、中华艺术宫到前滩太古里与滨江公园，看工业遗存、当代建筑与江岸生活次第展开。</p>
+          </div>
+        </a>
+
+        <a class="roadbook-card" href="../hengfu-xintiandi/">
+          <span class="card-index">07</span>
+          <div class="card-body">
+            <p class="card-kicker">上海 · 衡复新天地</p>
+            <h2>梧桐深处，海派日常</h2>
+            <p>从黑石公寓、武康大楼、巴金故居到安福路、思南公馆与新天地，在梧桐街巷里读上海。</p>
+          </div>
+        </a>
+
+        <a class="roadbook-card" href="../longhua-westbund/">
+          <span class="card-index">08</span>
+          <div class="card-body">
+            <p class="card-kicker">上海 · 龙华西岸</p>
+            <h2>古塔之下，艺术滨江</h2>
+            <p>从龙华寺、龙华塔到西岸美术馆大道，工业遗存、当代艺术与黄浦江岸在此相遇。</p>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>故事地图</strong><p>以数字之笔，重访长卷里的人间烟火。</p></div>
+    <a href="../">回到豆豆龙 ↑</a>
+  </footer>
+
+  <script src="./vendor/leaflet/leaflet.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

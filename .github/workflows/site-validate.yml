@@ -1,0 +1,44 @@
+name: Validate static site
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-validate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        id: checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate site
+        run: python tools/validate_site.py --root .
+
+      - name: Run tests when present
+        if: ${{ always() && steps.checkout.outcome == 'success' }}
+        shell: bash
+        run: |
+          if { [ -d tools/tests ] && find tools/tests -name 'test_*.py' -print; } |
+             { [ -d tests ] && find tests -name 'test_*.py' -print; } | grep -q .; then
+            if [ -d tools/tests ] && find tools/tests -name 'test_*.py' -print | grep -q .; then
+              python -m unittest discover -s tools/tests -v
+            fi
+            if [ -d tests ] && find tests -name 'test_*.py' -print | grep -q .; then
+              python -m unittest discover -s tests -v
+            fi
+          else
+            echo "No unittest files found; validator already ran."
+          fi

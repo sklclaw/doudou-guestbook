@@ -1,0 +1,1113 @@
+{
+  "weekly": [
+    {
+      "one_line": "美联储年内第二次加息定案且点阵图上修 2027 年路径至 4.6%（暗示明年再加两次），中国中央经济工作会议首提「适度宽松」+「完善资本市场稳市机制」；AI 侧融资叙事两极分化——DeepSeek 传 2500 亿美元估值拟冲科创板、OpenAI 争 2027 上半年上市，而英伟达延迟 10-Q + 内控重大缺陷把治理风险从「不可证伪」变成「可执行的事实」，后量子密码 meanwhile 从 Chrome 淘汰 P-256 到 Schneier 称 ECC P-256 已被攻破，比特一度跌破 5 万美元。",
+      "date": "2026-12-16",
+      "section_count": 7,
+      "themes": [
+        "一句话总结",
+        "主题分组",
+        "主题关联",
+        "数据源",
+        "📈 同龄复盘（自动 · 窗口 2026-12-10 → 2026-12-16 vs 2026-12-03 → 2026-12-09）"
+      ],
+      "title": "AI 周报 · 2026-12-16",
+      "url": "./weekly-2026-12-16.html",
+      "sources": [
+        {
+          "name": "federalreserve.gov",
+          "quote": "",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "published_at": ""
+        },
+        {
+          "name": "federalreserve.gov",
+          "quote": "",
+          "url": "https://www.federalreserve.gov/monetarypolicy/files/fomcsep20261209.pdf",
+          "published_at": ""
+        },
+        {
+          "name": "cnbc.com",
+          "quote": "",
+          "url": "https://www.cnbc.com/2026/12/11/fed-governor-waller-says-december-rate-hike-and-another-in-january-would-be-like-a-bigger-rate-hike.html",
+          "published_at": ""
+        },
+        {
+          "name": "reuters.com",
+          "quote": "",
+          "url": "https://www.reuters.com/world/us/trump-says-federal-reserve-crazy-rates-2026-12-10/",
+          "published_at": ""
+        },
+        {
+          "name": "bls.gov",
+          "quote": "",
+          "url": "https://www.bls.gov/cpi/",
+          "published_at": ""
+        },
+        {
+          "name": "bls.gov",
+          "quote": "",
+          "url": "https://www.bls.gov/ppi/",
+          "published_at": ""
+        },
+        {
+          "name": "bls.gov",
+          "quote": "",
+          "url": "https://www.bls.gov/news.release/empsit.nr0.htm",
+          "published_at": ""
+        },
+        {
+          "name": "xinhuanet.com",
+          "quote": "",
+          "url": "http://www.xinhuanet.com/politics/2026-12/10/c_1128217943.htm",
+          "published_at": ""
+        },
+        {
+          "name": "gov.cn",
+          "quote": "",
+          "url": "http://www.gov.cn/premier/2026-12/11/content_1048292767.htm",
+          "published_at": ""
+        },
+        {
+          "name": "pbc.gov.cn",
+          "quote": "",
+          "url": "https://www.pbc.gov.cn/",
+          "published_at": ""
+        },
+        {
+          "name": "reuters.com",
+          "quote": "",
+          "url": "https://www.reuters.com/technology/deepseek-china-ai-ipo-2026-12-10/",
+          "published_at": ""
+        },
+        {
+          "name": "businessinsider.com",
+          "quote": "",
+          "url": "https://www.businessinsider.com/openai-ipo-2027-valuation-anthropic-2026-12-11",
+          "published_at": ""
+        },
+        {
+          "name": "cnbc.com",
+          "quote": "",
+          "url": "https://www.cnbc.com/2026/12/09/nvidia-late-10q-huang-salary-1-dollar.html",
+          "published_at": ""
+        },
+        {
+          "name": "etnet.com.hk",
+          "quote": "",
+          "url": "https://www.etnet.com.hk/www/eng/stocks/realtime/quote.php?code=7766",
+          "published_at": ""
+        },
+        {
+          "name": "cnbc.com",
+          "quote": "",
+          "url": "https://www.cnbc.com/2026/12/11/broadcom-q4-earnings.html",
+          "published_at": ""
+        },
+        {
+          "name": "blog.chromium.org",
+          "quote": "",
+          "url": "https://blog.chromium.org/2026/12/",
+          "published_at": ""
+        },
+        {
+          "name": "anthropic.com",
+          "quote": "",
+          "url": "https://www.anthropic.com/news",
+          "published_at": ""
+        },
+        {
+          "name": "schneier.com",
+          "quote": "",
+          "url": "https://www.schneier.com/blog/archives/2026/12/",
+          "published_at": ""
+        },
+        {
+          "name": "openai.com",
+          "quote": "",
+          "url": "https://openai.com/blog",
+          "published_at": ""
+        },
+        {
+          "name": "coindesk.com",
+          "quote": "",
+          "url": "https://www.coindesk.com/",
+          "published_at": ""
+        },
+        {
+          "name": "security.googleblog.com",
+          "quote": "",
+          "url": "https://security.googleblog.com/",
+          "published_at": ""
+        },
+        {
+          "name": "eia.gov",
+          "quote": "",
+          "url": "https://www.eia.gov/",
+          "published_at": ""
+        },
+        {
+          "name": "abcnews.go.com",
+          "quote": "",
+          "url": "https://abcnews.go.com/",
+          "published_at": ""
+        },
+        {
+          "name": "eia.gov",
+          "quote": "",
+          "url": "https://www.eia.gov/petroleum/supply/weekly/",
+          "published_at": ""
+        },
+        {
+          "name": "the-decoder.com",
+          "quote": "",
+          "url": "https://the-decoder.com/",
+          "published_at": ""
+        },
+        {
+          "name": "github.com",
+          "quote": "",
+          "url": "https://github.com/MiniMaxAI/MFlashKV",
+          "published_at": ""
+        },
+        {
+          "name": "jiemian.com",
+          "quote": "",
+          "url": "https://www.jiemian.com/",
+          "published_at": ""
+        },
+        {
+          "name": "federalreserve.gov",
+          "quote": "",
+          "url": "https://www.federalreserve.gov/",
+          "published_at": ""
+        },
+        {
+          "name": "bls.gov",
+          "quote": "",
+          "url": "https://www.bls.gov/",
+          "published_at": ""
+        },
+        {
+          "name": "reuters.com",
+          "quote": "",
+          "url": "https://www.reuters.com/",
+          "published_at": ""
+        },
+        {
+          "name": "cnbc.com",
+          "quote": "",
+          "url": "https://www.cnbc.com/",
+          "published_at": ""
+        },
+        {
+          "name": "cls.cn",
+          "quote": "",
+          "url": "https://www.cls.cn/",
+          "published_at": ""
+        },
+        {
+          "name": "xinhuanet.com",
+          "quote": "",
+          "url": "http://www.xinhuanet.com/",
+          "published_at": ""
+        },
+        {
+          "name": "businessinsider.com",
+          "quote": "",
+          "url": "https://www.businessinsider.com/",
+          "published_at": ""
+        },
+        {
+          "name": "stats.gov.cn",
+          "quote": "",
+          "url": "https://www.stats.gov.cn/",
+          "published_at": ""
+        },
+        {
+          "name": "yicai.com",
+          "quote": "",
+          "url": "https://www.yicai.com/",
+          "published_at": ""
+        },
+        {
+          "name": "jin10.com",
+          "quote": "",
+          "url": "https://www.jin10.com/",
+          "published_at": ""
+        }
+      ]
+    },
+    {
+      "one_line": "12-09 至 12-15 是\"政策与产品双定调周\"：美联储 12 月加息 25bp 至 4.00%–4.25% 且点阵图预示 2027 年再加息 2–3 次，中国中央经济工作会议首次明确\"适度宽松货币政策\"+ 首写\"完善资本市场稳市机制\"+ 首次强调\"加强对人工智能就业影响的监测评估\"，两条货币信号一紧一松的顶层设计同时落地；同期 AI 产业侧 OpenAI GPT-6.3 Astra 与 DeepSeek V4.1 Flash 发布、谷歌 Gemini 智能体免费上线、特斯拉启动无安全员 Robotaxi 路测，国产算力侧华为昇腾 2026 年发货破百万、DeepSeek 拟科创板上市、MiniMax 开源 MFlashKV 把 KV Cache 成本降 99.4%，叙事从\"能不能替代\"推进到\"有没有订单与产能规划\"。",
+      "date": "2026-12-15",
+      "section_count": 8,
+      "themes": [
+        "一句话总结",
+        "主题分组",
+        "主题关联",
+        "数据源",
+        "📈 同龄复盘（自动 · 窗口 2026-12-09 → 2026-12-15 vs 2026-12-08 → 2026-12-14）"
+      ],
+      "title": "📊 AI 周报 · 2026-12-15",
+      "url": "./weekly-2026-12-15.html",
+      "sources": [
+        {
+          "name": "federalreserve.gov",
+          "quote": "",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "published_at": ""
+        },
+        {
+          "name": "federalreserve.gov",
+          "quote": "",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+          "published_at": ""
+        },
+        {
+          "name": "cnbc.com",
+          "quote": "",
+          "url": "https://www.cnbc.com/2026/12/13/fed-governor-waller-says-december-rate-hike-was-appropriate.html",
+          "published_at": ""
+        },
+        {
+          "name": "fnarena.com",
+          "quote": "",
+          "url": "https://www.fnarena.com/",
+          "published_at": ""
+        },
+        {
+          "name": "gov.cn",
+          "quote": "",
+          "url": "https://www.gov.cn/yaowen/liebiao/202612/content_7088335.htm",
+          "published_at": ""
+        },
+        {
+          "name": "chinanews.com.cn",
+          "quote": "",
+          "url": "http://www.chinanews.com.cn/cj/2026/12-11/10746711.shtml",
+          "published_at": ""
+        },
+        {
+          "name": "openai.com",
+          "quote": "",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+          "published_at": ""
+        },
+        {
+          "name": "api-docs.deepseek.com",
+          "quote": "",
+          "url": "https://api-docs.deepseek.com/zh-cn/news/news261214/",
+          "published_at": ""
+        },
+        {
+          "name": "blog.google",
+          "quote": "",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+          "published_at": ""
+        },
+        {
+          "name": "duxe.com",
+          "quote": "",
+          "url": "https://www.duxe.com/news/202612/08/123456.shtml",
+          "published_at": ""
+        },
+        {
+          "name": "yicai.com",
+          "quote": "",
+          "url": "https://www.yicai.com/news/103481871.html",
+          "published_at": ""
+        },
+        {
+          "name": "inside.com.tw",
+          "quote": "",
+          "url": "https://www.inside.com.tw/article/43166-tesla-cybercab-miami",
+          "published_at": ""
+        },
+        {
+          "name": "carcar.tw",
+          "quote": "",
+          "url": "https://www.carcar.tw/blog/tesla-cybercab-%E9%82%81%E9%98%BF%E5%AF%86-5%E7%BE%8E%E5%85%83-%E8%BC%89%E5%AE%A2",
+          "published_at": ""
+        },
+        {
+          "name": "nbd.com.cn",
+          "quote": "",
+          "url": "https://www.nbd.com.cn/articles/2026-12-12/4676899.html",
+          "published_at": ""
+        },
+        {
+          "name": "m.bjnews.com.cn",
+          "quote": "",
+          "url": "https://m.bjnews.com.cn/detail/1797049865168110.html",
+          "published_at": ""
+        },
+        {
+          "name": "reuters.com",
+          "quote": "",
+          "url": "https://www.reuters.com/",
+          "published_at": ""
+        },
+        {
+          "name": "yicai.com",
+          "quote": "",
+          "url": "https://www.yicai.com/news/103479632.html",
+          "published_at": ""
+        },
+        {
+          "name": "cs.com.cn",
+          "quote": "",
+          "url": "https://www.cs.com.cn/",
+          "published_at": ""
+        },
+        {
+          "name": "yicai.com",
+          "quote": "",
+          "url": "https://www.yicai.com/",
+          "published_at": ""
+        },
+        {
+          "name": "thepaper.cn",
+          "quote": "",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34665475",
+          "published_at": ""
+        },
+        {
+          "name": "investing.com",
+          "quote": "",
+          "url": "https://www.investing.com/news/stock-market-news/nvidia-files-delayed-quarterly-report-as-governance-china-chip-scrutiny-mounts-5077582",
+          "published_at": ""
+        },
+        {
+          "name": "cls.cn",
+          "quote": "",
+          "url": "https://www.cls.cn/detail/2557987",
+          "published_at": ""
+        },
+        {
+          "name": "bls.gov",
+          "quote": "",
+          "url": "https://www.bls.gov/",
+          "published_at": ""
+        },
+        {
+          "name": "stats.gov.cn",
+          "quote": "",
+          "url": "https://www.stats.gov.cn/",
+          "published_at": ""
+        },
+        {
+          "name": "原始来源",
+          "quote": "",
+          "url": "https:///",
+          "published_at": ""
+        },
+        {
+          "name": "jin10.com",
+          "quote": "",
+          "url": "https://www.jin10.com/",
+          "published_at": ""
+        },
+        {
+          "name": "abcnews.go.com",
+          "quote": "",
+          "url": "https://abcnews.go.com/",
+          "published_at": ""
+        },
+        {
+          "name": "finance.sina.com.cn",
+          "quote": "",
+          "url": "https://finance.sina.com.cn/roll/2026-12-14/doc-inkeawzz1711911.shtml",
+          "published_at": ""
+        },
+        {
+          "name": "cnbc.com",
+          "quote": "",
+          "url": "https://www.cnbc.com/",
+          "published_at": ""
+        },
+        {
+          "name": "finance.sina.com.cn",
+          "quote": "",
+          "url": "https://finance.sina.com.cn/",
+          "published_at": ""
+        },
+        {
+          "name": "github.com",
+          "quote": "",
+          "url": "https://github.com/",
+          "published_at": ""
+        },
+        {
+          "name": "customs.gov.cn",
+          "quote": "",
+          "url": "https://www.customs.gov.cn/",
+          "published_at": ""
+        },
+        {
+          "name": "原始来源",
+          "quote": "",
+          "url": "https:///）（12",
+          "published_at": ""
+        }
+      ]
+    },
+    {
+      "one_line": "12-08 至 12-14 是\"政策定调周\"：美联储 12 月加息 25bp 至 4.00%–4.25% 且点阵图预示 2027 年再加息 2–3 次，中国中央经济工作会议首次明确\"适度宽松货币政策\"+ 首写\"完善资本市场稳市机制\"，两条货币一松一紧的顶层信号同时落地；同期 AI 产业侧 GPT-6.3 Astra 与 MiniMax M4 发布、华为昇腾 2026 年发货破百万、DeepSeek 拟科创板上市，国产算力叙事从\"能不能替代\"推进到\"有没有订单\"。",
+      "date": "2026-12-14",
+      "section_count": 7,
+      "themes": [
+        "一句话总结",
+        "主题分组",
+        "主题关联",
+        "数据源",
+        "📈 同龄复盘（自动 · 窗口 2026-12-08 → 2026-12-14 vs 2026-12-01 → 2026-12-07）"
+      ],
+      "title": "📊 AI 周报 · 2026-12-14",
+      "url": "./weekly-2026-12-14.html",
+      "sources": []
+    },
+    {
+      "one_line": "AI 叙事的「结账期」在同一周被三条线同时确认：密码学家第一次以 200 余人联名的形式向 Anthropic 的研究边界组织反弹；华为把昇腾年发货破百万与 2027 年 190–200 万卡需求缺口摆上桌面、美国 BIS 把管制扩到「任何目的地都要许可」，算力的账从「缺卡」写成了「缺钱、缺工艺、缺许可」；而 GPT-6.3 Astra、DeepSeek 2500 亿美元 IPO 传闻与 OpenAI 自曝预训练错位，把「发布、估值、风险」三件事压进了同一个周年周。 中国这边，中央经济工作会议把降准降息与稳市机制写进 2027 部署，A 股用五个交易日五种盘面回应：政策底是托底变量，不是单边上涨的充分条件。",
+      "date": "2026-12-13",
+      "section_count": 13,
+      "themes": [
+        "一句话总结",
+        "主题分组",
+        "主题关联图",
+        "口径账与自我修正",
+        "数据源"
+      ],
+      "title": "周报汇总 · 2026-12-13（周日）",
+      "url": "./weekly-2026-12-13.html",
+      "sources": []
+    },
+    {
+      "one_line": "AI 的主线从「模型参数与开源份额」推进到「融资、合规与可验证性」：OpenRouter 上开源模型 Token 份额升至 78%，但闭源模型仍拿走近四分之三收入；Nscale 停建与英伟达 10-Q 的融资警示把瓶颈从「缺卡」改写为「缺钱」；Anthropic 一边自曝预训练错位，一边封禁密码攻击研究。中国政策以稳市和扩内需托底，但 A 股仍在放量反弹与分化下跌之间来回定价。",
+      "date": "2026-12-12",
+      "section_count": 13,
+      "themes": [
+        "一句话总结",
+        "主题分组",
+        "主题关联图",
+        "口径账与自我修正",
+        "数据源"
+      ],
+      "title": "周报汇总 · 2026-12-12（周六）",
+      "url": "./weekly-2026-12-12.html",
+      "sources": []
+    },
+    {
+      "one_line": "AI 故事第一次从「需求够不够」换成了「钱从哪来」—— 本周最重的一组对照是：英伟达自己交出的 10-Q 里写了数据中心合作伙伴面临「项目融资、用地和电力供应」的困难，同一天 Nscale 因融资问题停建 446 亿美元算力园区；而 A 股这边用一次放量 + 4671 只上涨给出反向答案（政策定调次日就涨 1.67 万亿）。",
+      "date": "2026-12-11",
+      "section_count": 20,
+      "themes": [
+        "📊 一句话总结",
+        "🗂 主题分组",
+        "🔗 主题关联图",
+        "⚖️ 口径账（本窗口逐条记账）",
+        "🧾 数据源"
+      ],
+      "title": "周报汇总 · 2026-12-11（周五）",
+      "url": "./weekly-2026-12-11.html",
+      "sources": []
+    },
+    {
+      "one_line": "2026-12-10 的周报由兜底任务生成，当日无有效素材；完整内容请读次日补报。",
+      "date": "2026-12-10",
+      "section_count": 0,
+      "themes": [
+        "📊 一句话总结",
+        "📋 今日条目",
+        "🔗 数据源",
+        "📈 同龄复盘（自动 · 窗口 2026-12-04 → 2026-12-10 vs 2026-11-27 → 2026-12-03）"
+      ],
+      "title": "周报汇总 · 2026-12-10",
+      "url": "./weekly-2026-12-10.html",
+      "sources": []
+    }
+  ],
+  "macro": {
+    "groups": [
+      {
+        "label": "美国",
+        "items": [
+          {
+            "body": "减少6,000人（前值+144,000），预期+90,000，失业率4.0%（预期4.1%），平均时薪同比+3.0%",
+            "source": "BLS，12-04",
+            "title": "11月非农就业",
+            "value": "减少6"
+          },
+          {
+            "body": "同比+3.7%，环比-0.1%；核心CPI同比+2.9%，环比+0.2%",
+            "source": "BLS，12-10",
+            "title": "11月CPI",
+            "value": "同比+3.7%"
+          },
+          {
+            "body": "",
+            "source": "",
+            "title": "美联储12月9日加息25个基点，联邦基金利率目标区间升至",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "label": "中国",
+        "items": [
+          {
+            "body": "同比+0.6%（涨幅较上月回落0.1个百分点），环比-0.2%；核心CPI同比+0.8%",
+            "source": "国家统计局，12-09",
+            "title": "11月CPI",
+            "value": "同比+0.6%（涨幅较上月回落0.1个百分点）"
+          },
+          {
+            "body": "同比+5.3%（涨幅较上月回落0.4个百分点），环比-0.3%",
+            "source": "国家统计局，12-09",
+            "title": "11月PPI",
+            "value": "同比+5.3%（涨幅较上月回落0.4个百分点）"
+          },
+          {
+            "body": "",
+            "source": "",
+            "title": "11月金融数据（央行，12-14）",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "label": "政策与央行",
+        "items": [
+          {
+            "body": "中央经济工作会议12月9日至10日在北京举行，部署2027年经济工作。明确实施更加积极有为的宏观政策，财政政策更加积极有效，货币政策连续第三年适度宽松，综合运用降准降息等多种工具，保持流动性充裕（新华社，12-10）",
+            "source": "",
+            "title": "中央经济工作会议12月9日至10日在北京举行，部署202",
+            "value": ""
+          },
+          {
+            "body": "央行12月11日召开会议落实中央经济工作会议精神，明确综合运用降准降息，保持流动性充裕，保持社会综合融资成本低位运行（央行，12-11）",
+            "source": "",
+            "title": "央行12月11日召开会议落实中央经济工作会议精神，明确综",
+            "value": ""
+          },
+          {
+            "body": "财政部明确2027年将保持适当财政赤字、债务规模和财政支出强度，发行超长期特别国债支持“两重”建设与“两新”工作（财政部，12-11）",
+            "source": "",
+            "title": "财政部明确2027年将保持适当财政赤字、债务规模和财政支",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "label": "市场表现",
+        "items": [
+          {
+            "body": "上证指数3,632.59点（+0.10%），深证成指10,748.88点（+0.60%），创业板指2,322.64点（+0.25%）（东方财富，12-14）",
+            "source": "",
+            "title": "A股12月14日收盘",
+            "value": ""
+          },
+          {
+            "body": "恒生指数22,332.37点（+0.47%）；日经225指数58,683.34点（+1.94%）（东方财富，12-14）",
+            "source": "",
+            "title": "港股",
+            "value": ""
+          },
+          {
+            "body": "道琼斯48,499.55点（-1.01%），标普500 6,984.58点（-1.15%），纳斯达克23,308.75点（-1.18%），费城半导体指数跌超3%，英伟达跌约3%创年内收盘新低（CNBC/金十，12-15）",
+            "source": "",
+            "title": "美股12月14日收盘",
+            "value": ""
+          },
+          {
+            "body": "COMEX黄金3,686.50美元/盎司（-1.53%），COMEX白银42.03美元/盎司（-3.78%），WTI原油77.78美元/桶（+0.75%），布伦特原油84.93美元/桶（+0.19%）（金十/waif.space，12-15）",
+            "source": "",
+            "title": "大宗商品",
+            "value": ""
+          },
+          {
+            "body": "美元指数98.40附近，离岸人民币兑美元6.6971（金投网/waif.space，12-15）",
+            "source": "",
+            "title": "汇率",
+            "value": ""
+          },
+          {
+            "body": "比特币46,539美元（-3.00%），以太坊1,437美元（-2.69%）（waif.space，12-15）",
+            "source": "",
+            "title": "加密货币",
+            "value": ""
+          }
+        ]
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  "trending": [
+    {
+      "section": "GitHub 热榜",
+      "date": "2026-12-10",
+      "title": "Magnitude（本地推理引擎 · Rust）",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "summary": "值得关注，谨慎推荐安装——它的\"显存装不下的模型也能跑\"这层价值确实独特，对跑大 MoE 的人是真需求；但项目才 0.3.x、本月几乎每天发一版，\"比 llama.cpp 快 2 倍\"是营销话术而非普遍事实，且多卡不支持正好卡在多卡工作站上。建议当\"并排试用\"而非主力引擎，先用自家模型实测一遍再决定。"
+    },
+    {
+      "section": "GitHub 热榜",
+      "date": "2026-12-10",
+      "title": "Theta / 权重空间基础模型（Weight Space Labs）",
+      "url": "https://news.ycombinator.com/item?id=50823377",
+      "summary": "https://news.ycombinator.com/item?id=50823377"
+    },
+    {
+      "section": "韭研公社热门",
+      "date": "2026-12-10",
+      "title": "香农芯创（300475）｜国产大模型\"不等 HBM\"，SSD 承接 KV Cache",
+      "url": "",
+      "summary": ""
+    },
+    {
+      "section": "韭研公社热门",
+      "date": "2026-12-10",
+      "title": "雅克科技（002409）｜前驱体独家绑定 SK 海力士与长鑫，等 HBM 放量",
+      "url": "",
+      "summary": ""
+    },
+    {
+      "section": "韭研公社热门",
+      "date": "2026-12-10",
+      "title": "同兴达（002845）｜混合键合\"远期期权\"附着在当期实锤底座上",
+      "url": "",
+      "summary": ""
+    },
+    {
+      "section": "GitHub 热榜",
+      "date": "2026-12-07",
+      "title": "Strata 本地大模型推理引擎（Niko1221/Strata）",
+      "url": "https://github.com/Niko1221/Strata",
+      "summary": "值得关注，但不建议现在装机——项目本身已被独立复现证实是真的（社区测出 60–110 tok/s），但\"12 GB 就够\"是误读：真正瓶颈是内存，实测 94 tok/s 对应 62 GB/s 内存带宽占用，64 GB DDR5 才是实际门槛；且仓库未发布任何量化精度数据，有用户实测同一权重下 Strata 的视觉定位误差中位数 154.8 px vs llama.cpp 的 46.5 px。对我们已有 Strata 部署的算力机（内网地址）来说价值主要在文档与竞品对照，不必重复安装。"
+    },
+    {
+      "section": "GitHub 热榜",
+      "date": "2026-12-07",
+      "title": "icm-architect 智能体架构技能（RinDig/icm-architect）",
+      "url": "https://github.com/RinDig/icm-architect",
+      "summary": "值得关注，建议先读不装——它的\"目录即架构\"理念对我们 `~/knowledge-base/` 的项目编号与目录治理有直接参考价值（正好对应 better-notes 那套做法）。但它本质是 prompt/规则集合，装到生产环境前得先看它的实际约束逻辑，别指望替代我们已稳定的目录规范。"
+    },
+    {
+      "section": "GitHub 热榜",
+      "date": "2026-12-07",
+      "title": "OpenUI 生成式 UI 开放标准（thesysdev/openui）",
+      "url": "https://github.com/thesysdev/openui",
+      "summary": "值得关注但暂不落地——我们是移动端 + 本地服务为主，标准层对我们无直接收益；不过它正好印证了我们既有判断：Agent 产出界面时\"把技术栈标签漏给用户\"是最典型的 AI 味来源（今天 HN 上\"LLM UI smells\"拿了 700+ 分、280+ 评论，是同一议题的另一半）。两条一起读，能给我们自己的界面产出立一条更好的验收线。"
+    },
+    {
+      "section": "GitHub 热榜",
+      "date": "2026-12-07",
+      "title": "Unsloot 本地 LLM 运行与训练界面（unslothai/unsloth）",
+      "url": "https://github.com/unslothai/unsloth",
+      "summary": "值得关注——这是今天最值得老板关注的一条，理由有两条：第一，\"触觉=物理世界的高维语义\"这个结论和我们的图像/文档取证经验同构——多模态证据链里，低信噪比模态加进去反而拉低整体可靠性（MIT 那组94%→67% 的数据就是取证里的\"坏证据拖累好证据\"）；第二，这三家的实现路径都是\"仿真先行、触觉作为辅助损失项\"，不是端到端堆传感器，这与我们先建判据体系再上工具的次序一致。若要落地，UniVTAC 是首选（任务与评测最完整），但需要 Isaac Sim 4.5/5.1 双分支，硬件门槛明显——本机没有对应算力，建议先收藏观察，不投入。 补充两则今天的技术争议，值得单独知道： ……（内容较长，已按"
+    },
+    {
+      "section": "GitHub 热榜",
+      "date": "2026-12-06",
+      "title": "Strata（消费级硬件跑超大 MoE）",
+      "url": "https://github.com/Niko1221/Strata",
+      "summary": "值得关注，但不要现在装。引擎设计思路（显存/内存/SSD 三级分层）本身有启发性；但「个人项目 + 只深度适配一个模型 + Q2 量化 + 单流不可并发」四个问题叠加，长期跑 agent 不现实。你现在算力机 内网地址 的 Strata 默认不预载、平时关机是对的姿态——等 Q4 精度 + 多模型支持落地再上，别被 93 t/s 的标题党带走。"
+    },
+    {
+      "section": "GitHub 热榜",
+      "date": "2026-12-06",
+      "title": "awesome-design-md（设计系统 DESIGN.md 合集）",
+      "url": "https://github.com/VoltAgent/awesome-design-md",
+      "summary": "推荐立刻用，零成本零风险。纯 markdown 规范文件，clone 下来即可，不需要编译、不占环境。跟你现有的 UI UX Pro Max v2.15 + Impeccable 审计流是同一条链，可以叠加使用。"
+    },
+    {
+      "section": "GitHub 热榜",
+      "date": "2026-12-06",
+      "title": "matttocock/skills（面向工程师的 Agent Skills 合集）",
+      "url": "https://github.com/mattpocock/skills",
+      "summary": "推荐，但只做「读」不做「装」。这类合集大部分是通用写作/工程习惯模板，跟你本机已经沉淀的 skills（16+ 个深度定制：qmd-local-search、ef-host-notes、hermes-health-audit 等）重叠度高。全量装进来会稀释触发精度、也踩你 memory 已近上限的坑。挑需要的单文件看，别 clone 整包。"
+    },
+    {
+      "section": "GitHub 热榜",
+      "date": "2026-12-06",
+      "title": "anvil-rt（Rust + CUDA 跑 π₀.₅ VLA 到 8GB 边缘板）",
+      "url": "https://github.com/Aryan95614/anvil-rt",
+      "summary": "值得关注，暂不推荐安装。工程量级和测试严谨度在一众个人项目里属第一梯队，MIT 协议，ROS2 有 C99 ABI。但你现在没有真机臂，VLA 再快也无从验证；等有 SO-101 / Franka 级硬件再上。相关的 `openpi#1106` 与 `lerobot#5614` 两个 issue 也值得收藏作为情报源。 ……（内容较长，已按条目截断，完整版见本地 KB）"
+    },
+    {
+      "section": "GitHub 热榜",
+      "date": "2026-12-05",
+      "title": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "summary": "讨论热度原因：今日 GitHub Trending 榜首，单日 +694 星、总星 33.96 万，是本次全榜增星最多的项目。作者是 TypeScript 圈知名教育者（Total TypeScript），直接把个人 `.agents` 目录原样开源，含 `/grill-me`、TDD、bug 调查、ticket 拆分等「先问清再动手」的流程技能。风格上刻意不锁死 agent 流程，拆成可替换的小块，这正是当前 agent 技能生态从「一份巨型 CLAUDE.md」转向模块化 skill 的标志。 链接：https://github.com/mattpocock/skills"
+    },
+    {
+      "section": "GitHub 热榜",
+      "date": "2026-12-05",
+      "title": "thesysdev/openui",
+      "url": "https://github.com/thesysdev/openui",
+      "summary": "值得关注，暂不推荐投入生产。生态位有真实价值（生成式 UI 的事实标准尚未定型），但 17K 星、1.2K fork 的体量对应的是「概念先行」阶段，标准自身还在演进，押注等于押注规范委员会的最终形态。适合先读它的 Lang 定义和渲染器实现，学协议设计思路。"
+    },
+    {
+      "section": "GitHub 热榜",
+      "date": "2026-12-05",
+      "title": "andrewyng/openworker",
+      "url": "https://github.com/andrewyng/openworker",
+      "summary": "值得关注，推荐试用（本机可跑，本地模型路径契合度最高）。注意它是桌面应用 + SDK 双形态，SDK 与本机 Hermes 的工具链有重叠；真正值得借鉴的是它的「动作级授权」粒度设计，而不是另装一个 agent 运行时。"
+    },
+    {
+      "section": "GitHub 热榜",
+      "date": "2026-12-05",
+      "title": "gputaskman",
+      "url": "https://github.com/shanselman/gputaskman",
+      "summary": "值得关注，推荐安装。对多模型并存的本地推理环境是直接的生产力工具：老板这台 WSL + 多卡环境跑 Strata/M3 时，「哪个进程吃掉多少显存」是最常问的问题。注意它是任务管理器不是推理框架，替代不了 vLLM/llama.cpp，且 +2.3K/日的增速对 4K 星的新项目偏夸张，热度里含水分，实际用起来稳不稳要自己试。"
+    },
+    {
+      "section": "GitHub 热榜",
+      "date": "2026-12-05",
+      "title": "open-embodied/deephand + anvil-rt",
+      "url": "https://github.com/open-embodied/deephand",
+      "summary": "值得关注，推荐关注但暂不安装。anvil-rt 的技术路线（把 VLA 压到 4.8GB、单卡 Jetson）非常值得跟踪，它可能让「本地小模型 + 具身智能」这条路线在算力上成立；deephand 是硬件形态参考，触觉阵列的具体方案对理解接触感知的数据接口有帮助。两者都太新（一个 151 星、一个 501 星），无稳定版、无社区验证，现在装到自己的机械臂上风险高。当情报看，不当工具用。 ……（内容较长，已按条目截断，完整版见本地 KB）"
+    }
+  ],
+  "daily": [
+    {
+      "items": [
+        {
+          "source": "CNBC/金十",
+          "tag": "财经",
+          "title": "美股三大指数集体收跌，AI与银行股承压",
+          "num": 1,
+          "url": "",
+          "sources": [
+            {
+              "name": "CNBC/金十",
+              "quote": "",
+              "url": "",
+              "published_at": ""
+            }
+          ],
+          "summary": "美股12月14日高开低走，道指跌1.01%，标普500跌1.15%，纳指跌1.18%。金融股和科技股领跌，摩根大通跌近3%，Meta跌超4%，英伟达跌约3%创年内新低。费城半导体指数跌超3%。"
+        },
+        {
+          "source": "新华社",
+          "tag": "财经",
+          "title": "中央经济工作会议闭幕，部署2027年经济工作",
+          "num": 2,
+          "url": "",
+          "sources": [
+            {
+              "name": "新华社",
+              "quote": "",
+              "url": "",
+              "published_at": ""
+            }
+          ],
+          "summary": "会议提出实施更加积极有为的宏观政策，财政政策更加积极有效，货币政策适度宽松，综合运用降准降息。把扩大内需战略摆在突出位置，推动消费扩容提质，促进投资止跌回稳。"
+        },
+        {
+          "source": "央行",
+          "tag": "财经",
+          "title": "中国11月金融数据出炉，M2同比增7.1%",
+          "num": 3,
+          "url": "",
+          "sources": [
+            {
+              "name": "央行",
+              "quote": "",
+              "url": "",
+              "published_at": ""
+            }
+          ],
+          "summary": "11月末M2余额361.04万亿元，同比+7.1%；社会融资规模存量470.67万亿元，同比+7.0%。前11个月人民币贷款增加11.64万亿元，企业新发放贷款加权平均利率约2.9%。"
+        },
+        {
+          "source": "OpenAI News/TechCrunch",
+          "tag": "科技/AI",
+          "title": "OpenAI推出Skydive，实时画面操控电脑",
+          "num": 4,
+          "url": "",
+          "sources": [
+            {
+              "name": "OpenAI News/TechCrunch",
+              "quote": "",
+              "url": "",
+              "published_at": ""
+            }
+          ],
+          "summary": "OpenAI为macOS版ChatGPT上线Skydive界面，可实时观看屏幕画面并直接点击操作应用，底层运行GPT-6.1 Terra模型，支持文字或语音指令。"
+        },
+        {
+          "source": "TechCrunch/Ars Technica",
+          "tag": "科技/AI",
+          "title": "谷歌Gemini智能体免费上线，可自主规划任务",
+          "num": 5,
+          "url": "",
+          "sources": [
+            {
+              "name": "TechCrunch/Ars Technica",
+              "quote": "",
+              "url": "",
+              "published_at": ""
+            }
+          ],
+          "summary": "谷歌新版Gemini智能体面向美、加、澳、韩用户开放，无需付费，可连接谷歌应用并把提问、计划与后台任务并入同一上下文，每天早晨主动汇报进展。"
+        },
+        {
+          "source": "The Decoder/DeepSeek",
+          "tag": "AI",
+          "title": "DeepSeek更新V4.1 Flash，强化并行工具调用",
+          "num": 6,
+          "url": "",
+          "sources": [
+            {
+              "name": "The Decoder/DeepSeek",
+              "quote": "",
+              "url": "",
+              "published_at": ""
+            }
+          ],
+          "summary": "新版本V4.1-Flash-1214采用MIT许可，通过英伟达GPU与昇腾950DT联合训练，Terminal-Bench 4.1得分从39.2提升到61.1，新增电脑操控能力。"
+        },
+        {
+          "source": "TechCrunch/Ars Technica",
+          "tag": "科技",
+          "title": "微软365再现云服务故障，多地服务中断",
+          "num": 7,
+          "url": "",
+          "sources": [
+            {
+              "name": "TechCrunch/Ars Technica",
+              "quote": "",
+              "url": "",
+              "published_at": ""
+            }
+          ],
+          "summary": "微软确认影响Teams、SharePoint、OneDrive等服务的新故障，多数报错来自欧洲。这是微软一个月内第二次出现可靠性问题，此前一次Azure故障持续11小时。"
+        },
+        {
+          "source": "CNBC/新浪财经",
+          "tag": "财经/科技",
+          "title": "甲骨文财报超预期，云基建营收翻倍",
+          "num": 8,
+          "url": "",
+          "sources": [
+            {
+              "name": "CNBC/新浪财经",
+              "quote": "",
+              "url": "",
+              "published_at": ""
+            }
+          ],
+          "summary": "甲骨文第二财季营收220.9亿美元（预期213.1亿），云基础设施业务收入100.4亿美元（预期90.6亿），同比增长逾一倍。股价盘后涨约4%。"
+        },
+        {
+          "source": "新浪财经/金十",
+          "tag": "财经",
+          "title": "G20峰会开幕，美国与越南印度签署贸易协议",
+          "num": 9,
+          "url": "",
+          "sources": [
+            {
+              "name": "新浪财经/金十",
+              "quote": "",
+              "url": "",
+              "published_at": ""
+            }
+          ],
+          "summary": "G20峰会在迈阿密举行，美国与越南、印度签署贸易协议。特朗普在峰会上抱怨美联储工作不到位，称若降息美国GDP增长将会更快。"
+        },
+        {
+          "source": "新浪财经",
+          "tag": "财经",
+          "title": "欧洲央行支持德科斯接替拉加德出任行长",
+          "num": 10,
+          "url": "",
+          "sources": [
+            {
+              "name": "新浪财经",
+              "quote": "",
+              "url": "",
+              "published_at": ""
+            }
+          ],
+          "summary": "欧洲央行管理委员会声明支持任命巴勃罗·埃尔南德斯·德科斯为下一任行长，拉加德将于2027年2月7日离任。预计欧洲领导人将在周三欧洲理事会峰会上给予最终批准。"
+        }
+      ],
+      "date": "2026-12-15",
+      "headline": "政策方向已经明确，接下来的关键是跟踪落地节奏而非猜测力度。",
+      "items_count": 10,
+      "sources": []
+    },
+    {
+      "items": [
+        {
+          "source": "新华社/外交部",
+          "tag": "国际",
+          "title": "习近平抵达迈阿密出席二十国集团领导人第二十一次峰会",
+          "num": 1,
+          "url": "",
+          "sources": [
+            {
+              "name": "新华社/外交部",
+              "quote": "",
+              "url": "",
+              "published_at": ""
+            }
+          ],
+          "summary": "国家主席习近平12月13日乘专机抵达迈阿密，应美国总统特朗普邀请出席G20峰会，为期至12月16日。陪同人员包括蔡奇、王毅、何立峰等。峰会主题为\"促进经济增长和繁荣\"。"
+        },
+        {
+          "source": "路透社/第一财经",
+          "tag": "AI/财经",
+          "title": "DeepSeek拟赴科创板上市，目标估值2500亿美元",
+          "num": 2,
+          "url": "",
+          "sources": [
+            {
+              "name": "路透社/第一财经",
+              "quote": "",
+              "url": "",
+              "published_at": ""
+            }
+          ],
+          "summary": "中国AI初创公司DeepSeek计划明年2月6日前递交科创板IPO申请，目标估值约2500亿美元，约为10月融资时估值的三倍。公司未回应置评，时间表及估值仍可能调整（路透社，12-10；第一财经，12-13）。"
+        },
+        {
+          "source": "第一财经/心声社区",
+          "tag": "科技",
+          "title": "华为今年营收有望破万亿，昇腾发货量突破百万",
+          "num": 3,
+          "url": "",
+          "sources": [
+            {
+              "name": "第一财经/心声社区",
+              "quote": "",
+              "url": "",
+              "published_at": ""
+            }
+          ],
+          "summary": "华为轮值董事长徐直军在2026全球核心供应伙伴大会上表示，华为2026年经营稳健，规模有望突破历史最高值超过万亿元人民币；昇腾芯片今年发货量突破百万，未来5年有望10倍增长，但供应不足仍是主要短板（第一财经，12-12）。"
+        },
+        {
+          "source": "澎湃新闻/Reuters",
+          "tag": "科技",
+          "title": "英伟达补交延期10-Q，黄仁勋年薪降至1美元",
+          "num": 4,
+          "url": "",
+          "sources": [
+            {
+              "name": "澎湃新闻/Reuters",
+              "quote": "",
+              "url": "",
+              "published_at": ""
+            }
+          ],
+          "summary": "英伟达12月9日补交延期10-Q，承认财务报告内控存在\"重大缺陷\"；CEO黄仁勋因违反行为准则，基本年薪降至1美元并放弃约1.89亿美元未归属股权奖励，该安排持续至2028财年（澎湃新闻，12-10）。"
+        },
+        {
+          "source": "CNBC/AP",
+          "tag": "财经/科技",
+          "title": "Netflix近40亿美元拿下2030/2034世界杯美国转播权",
+          "num": 5,
+          "url": "",
+          "sources": [
+            {
+              "name": "CNBC/AP",
+              "quote": "",
+              "url": "",
+              "published_at": ""
+            }
+          ],
+          "summary": "Netflix击败Fox和Amazon，以约38亿美元获得2030和2034两届男足世界杯美国独家流媒体转播权， marking 其最大规模进军直播体育。Fox持有过去三届世界杯美国转播权（CNBC，12-11）。"
+        },
+        {
+          "source": "ABC News/Reuters",
+          "tag": "财经",
+          "title": "国际油价暴跌5-6%，中东停火预期升温",
+          "num": 6,
+          "url": "",
+          "sources": [
+            {
+              "name": "ABC News/Reuters",
+              "quote": "",
+              "url": "",
+              "published_at": ""
+            }
+          ],
+          "summary": "布伦特原油跌6%至84.77美元/桶，WTI跌5.8%至77.20美元/桶，均创四个月新低。美国国会通过对伊战争授权决议、以色列内塔尼亚胡下台新总理Gadi Eisenkot上台，市场押注地缘风险溢价回落（ABC News，12-14）。"
+        },
+        {
+          "source": "CNBC/FNArena",
+          "tag": "财经",
+          "title": "美联储官员暗示1月或再次加息",
+          "num": 7,
+          "url": "",
+          "sources": [
+            {
+              "name": "CNBC/FNArena",
+              "quote": "",
+              "url": "",
+              "published_at": ""
+            }
+          ],
+          "summary": "Fed Governor Waller表示12月加息25bp加上1月再加息等于半个百分点，市场对1月加息概率定价升至约75%。芝加哥联储主席Goolsbee警告美联储可能\"落后于曲线\"，服务业通胀\"近乎令人不安\"（FNArena，12-14）。"
+        },
+        {
+          "source": "华泰宏观",
+          "tag": "财经",
+          "title": "12月信贷社融数据发布：M1回落M2回升",
+          "num": 8,
+          "url": "",
+          "sources": [
+            {
+              "name": "华泰宏观",
+              "quote": "",
+              "url": "",
+              "published_at": ""
+            }
+          ],
+          "summary": "12月新增人民币贷款9,100亿元超预期，但企业居民融资需求分化——企业贷款同比多增5,800亿元反映基建加速，居民贷款同比少增4,511亿元显示地产需求仍弱；M1同比从4.9%回落至3.8%，M2同比从8.0%上行至8.5%（华泰宏观，12-14）。"
+        },
+        {
+          "source": "ABC News",
+          "tag": "社会/科技",
+          "title": "澳洲Woolworths遭网络攻击，1400万客户数据泄露",
+          "num": 9,
+          "url": "",
+          "sources": [
+            {
+              "name": "ABC News",
+              "quote": "",
+              "url": "",
+              "published_at": ""
+            }
+          ],
+          "summary": "澳洲超市巨头Woolworths二次网络安全事件后全面关闭线上购物及会员系统，1,400万客户姓名、地址、邮箱等数据已在暗网挂牌出售；澳洲邮政同期亦遭攻击致500万人信息泄露（ABC News，12-08/10）。"
+        },
+        {
+          "source": "东方财富",
+          "tag": "国际",
+          "title": "特朗普签署短期拨款法案，政府停摆危机暂缓",
+          "num": 10,
+          "url": "",
+          "sources": [
+            {
+              "name": "东方财富",
+              "quote": "",
+              "url": "",
+              "published_at": ""
+            }
+          ],
+          "summary": "特朗普签署短期拨款法案，将政府 funding 续至2027年3月，避免政府停摆。此前两党在支出和边境安全问题上僵持数周（东方财富7×24快讯，12-14）。"
+        }
+      ],
+      "date": "2026-12-14",
+      "headline": "油价跌的是预期，不是和平；AI涨的是叙事，不是利润。",
+      "items_count": 10,
+      "sources": []
+    }
+  ],
+  "updated_at": "2026-12-16T23:06:06.833622",
+  "updated_at_human": "2026-12-16 23:06 CST"
+}

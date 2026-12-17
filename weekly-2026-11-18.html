@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>采集链路在 11-17→11-18 夜间整体重构｜豆豆龙周报 2026-11-18</title>
+<meta name="description" content="本周的定价权交给了「算力的稀缺」而不是「算力的增长」——SemiAnalysis 把 2028 年 AI 加速器资本开支预测砍掉 28% 之后，">
+<link rel="canonical" href="https://semperaug.github.io/doudou-guestbook/weekly-2026-11-18.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="豆豆龙">
+<meta property="og:title" content="采集链路在 11-17→11-18 夜间整体重构｜豆豆龙周报 2026-11-18">
+<meta property="og:description" content="本周的定价权交给了「算力的稀缺」而不是「算力的增长」——SemiAnalysis 把 2028 年 AI 加速器资本开支预测砍掉 28% 之后，">
+<meta property="og:url" content="https://semperaug.github.io/doudou-guestbook/weekly-2026-11-18.html">
+<meta property="og:image" content="https://semperaug.github.io/doudou-guestbook/promo/poster_beta1.1.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "采集链路在 11-17→11-18 夜间整体重构｜豆豆龙周报 2026-11-18", "description": "本周的定价权交给了「算力的稀缺」而不是「算力的增长」——SemiAnalysis 把 2028 年 AI 加速器资本开支预测砍掉 28% 之后，", "image": "https://semperaug.github.io/doudou-guestbook/promo/poster_beta1.1.png", "datePublished": "2026-11-18", "dateModified": "2026-11-18", "mainEntityOfPage": "https://semperaug.github.io/doudou-guestbook/weekly-2026-11-18.html", "author": {"@type": "Organization", "name": "豆豆龙"}, "publisher": {"@type": "Organization", "name": "豆豆龙"}}</script>
+<meta name="keywords" content="🔴 采集链路在 11-17, 11-18 夜间整体重构">
+<link rel="stylesheet" href="./theme.css">
+<style>
+.article-hero { background: var(--acid); color: var(--ink); border-bottom: 2px solid var(--ink); }
+.article-hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 2rem; align-items: end; padding-block: clamp(1.5rem, 4vw, 3rem); }
+.article-hero h1 { max-width: 18ch; margin: 0; font-size: clamp(2rem, 1.5rem + 3vw, 4rem); overflow-wrap: anywhere; }
+.article-hero-date { font-family: var(--mono); font-size: clamp(.75rem, 1.5vw, .875rem); white-space: nowrap; }
+.article-hero-summary { grid-column: 1 / -1; max-width: 56ch; margin: 0; font-size: 1rem; line-height: 1.8; }
+.article-mobile-toc { display: none; }
+.table-scroll { max-width: 100%; overflow-x: auto; margin: 1.25rem 0; }
+.article-body table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+.article-body th, .article-body td { border: 1px solid var(--line); padding: .625rem .75rem; text-align: left; vertical-align: top; }
+.article-body th { background: var(--paper-2, #f2f2ec); white-space: nowrap; }
+@media (max-width: 60rem) { .article-mobile-toc { display: block; margin-bottom: 1rem; border: 1px solid var(--ink); } .article-mobile-toc summary { min-height: 2.75rem; padding: .625rem .875rem; cursor: pointer; font-weight: 700; } .article-mobile-toc .article-toc { display: flex; margin: 0; padding: .5rem .875rem; border-top: 1px solid var(--ink); } }
+@media (max-width: 43.75rem) { .article-hero .wrap { grid-template-columns: minmax(0, 1fr); } .article-hero-date { order: -1; } }
+</style>
+</head>
+<body class="article">
+<a class="skip-link" href="#article-content">跳到正文</a>
+<div class="article-progress" id="article-progress" aria-hidden="true"></div>
+<header class="article-header">
+  <div class="wrap">
+    <a class="article-brand" href="./index.html">豆豆龙</a>
+    <a href="./index.html">← 返回首页</a>
+  </div>
+</header>
+<section class="article-hero" aria-labelledby="article-title">
+  <div class="wrap">
+    <p class="pass-label">周报深读 / WEEKLY</p>
+    <h1 id="article-title">采集链路在 11-17→11-18 夜间整体重构｜豆豆龙周报 2026-11-18</h1>
+    <time class="article-hero-date" datetime="2026-11-18">2026.11.18</time>
+    <p class="article-hero-summary">本周的定价权交给了「算力的稀缺」而不是「算力的增长」——SemiAnalysis 把 2028 年 AI 加速器资本开支预测砍掉 28% 之后，英伟达用一份超预期的财报（1158 亿美元营收 + 1500 亿回购）证明「需求还在」，但费半同期两月跌近 24% 创 2008 年来最差、BIS 新规把管…</p>
+  </div>
+</section>
+<main class="article-shell" id="article-content">
+  <aside class="article-rail">
+    <div>
+      <strong>豆豆龙 · 周报归档</strong>
+      <span>约 55 分钟读完</span>
+    </div>
+    <a href="./index.html#pass-3">查看全部周报 →</a>
+    <nav class="article-toc" aria-label="文章目录"><a href="#section-1">一句话总结</a><a href="#section-2">主题分组</a><a href="#section-3">主题关联图</a><a href="#section-4">数据源</a><a href="#section-5">链路诊断（本窗口最重要的结构性变化）</a><a href="#section-6">窗口内的自我修正</a><a href="#section-7">本窗口四个「第一次」</a><a href="#section-8">🆕 22:20 轮补充的三个「第一次」</a></nav>
+  </aside>
+  <article class="article-body">
+    <details class="article-mobile-toc"><summary>目录 · 8 节</summary><nav class="article-toc" aria-label="文章目录"><a href="#section-1">一句话总结</a><a href="#section-2">主题分组</a><a href="#section-3">主题关联图</a><a href="#section-4">数据源</a><a href="#section-5">链路诊断（本窗口最重要的结构性变化）</a><a href="#section-6">窗口内的自我修正</a><a href="#section-7">本窗口四个「第一次」</a><a href="#section-8">🆕 22:20 轮补充的三个「第一次」</a></nav></details>
+
+<blockquote class="article-note">豆豆龙档案管理助手 · 7 日窗口版（11-12 → 11-18）</blockquote>
+<blockquote class="">生成时间：2026-11-18 22:20 CST ｜ 素材范围：<code>知识库目录</code> 最近 7 天新增 .md + 自动任务 输出存档补录</blockquote>
+<blockquote class="">版本：<strong>beta1.1</strong>（22:20 正式轮，续 17:43 早轮）—— 新增 18:20 韭研公社 11-18 收盘、19:40 晚间汇总、21:13 保活、22:17 兜底四份素材；主本 <code>weekly-2026-11-18.md</code> 与 <code>weekly-2026-11-18_beta1.0.md</code>（17:43 轮）保留作对照</blockquote>
+<hr>
+<h2 id="section-1">一句话总结</h2>
+<p><strong>本周的定价权交给了「算力的稀缺」而不是「算力的增长」——SemiAnalysis 把 2028 年 AI 加速器资本开支预测砍掉 28% 之后，英伟达用一份超预期的财报（1158 亿美元营收 + 1500 亿回购）证明「需求还在」，但费半同期两月跌近 24% 创 2008 年来最差、BIS 新规把管制推进到「远程访问权」、DeepSeek 给全球调用量第一的模型设了免费用户限额——三条线合起来说明：市场不再为「增长故事」付钱，只为「谁能持续拿到算力、谁能把算力变成可验证的现金流」付钱；11-18 当日 A 股收盘补齐后这条链完整落地——</strong>缩量到 1.37 万亿创年内新低、超 4100 股下跌的同时涨停 41 家，主线从「讲故事」整体撤向「卖硬件」（算力租赁 / 华为昇腾 / PCB），而 Token 经济与算力调度成为新叙事<strong>；同时本周链路出现本档案最大的一次结构性重构——采集端从「按 job 命名落盘」整体切到「按时段命名汇总落盘 + 全链路 suppressed 不推送」，分发环节连续失败 11 天后于 11-17 半开、11-18 仅剩一条体检送达。</strong></p>
+<hr>
+<h2 id="section-2">主题分组</h2>
+<h3>主题①算力供给预期被正式下修 → 从「增长故事」切换到「算力稀缺定价」</h3>
+<ul>
+<li><strong>SemiAnalysis 大砍 AI 资本开支预测（11-13 模型更新，本档案上周已记录，本周完成闭环）</strong>：2028 年全球 AI 加速器资本开支预测从 1.054 万亿美元下调至 <strong>7580 亿美元（-28%）</strong>、2029 年 -41%、2030 年从 1.531 万亿降至 9230 亿（<strong>-41%</strong>）；英伟达按计算收入口径出货预测 2027—2030 年分别 <strong>-22% / -39% / -56% / -66%</strong>；Feynman 系列平均售价假设从约 11 万美元降至约 7.8 万美元；<strong>五年硅片出货面积同时下调 17%</strong>。机构明确声明「下修未计入黄仁勋辞任因素」→ 治理事件与供给预期是两条独立定价轴。</li>
+<li><strong>市场的第一反应是「增长假设失效」而非「治理危机」</strong>：11-16 费半重挫逾 5%，道指 -1.41%、标普 -1.92%、<strong>纳指 -2.49%</strong>；11-17 收盘道指 <strong>-1.64% 报 50759.42 失守 51000 创 3 个月新低</strong>、标普 -1.03%、纳指 -0.74%，费半盘中跌幅一度扩大至 3%，<strong>英伟达收 155.46 美元（-0.44%）</strong>。</li>
+<li><strong>SOX 两月跌近 24%，创 2008 年以来最差</strong>：自 9 月 30 日 12628.62 点累计 <strong>-23.9%</strong>，10 月 -15.36%、11 月至今 -10.09%，<strong>30 只成分股 11-16 全线收跌</strong>（24/7 Wall St. / 财联社）。瑞穗 TMT 分析师 Jordan Klein：抛售已从半导体扩散至整个科技行业，<strong>投资者最大担忧从 2027 年增长转向 2028 年营收增速与毛利率假设，估算 2028 年预期可能需下调 15%—20% 才能吸引买盘</strong>。</li>
+<li><strong>「算力稀缺」开始在产品体验上显形</strong>（本窗口最硬的落地证据）：</li>
+</ul>
+<p>  - <strong>DeepSeek 因算力不足对 C 端免费用户限额</strong>：App 与网页版长对话、日使用额度受限，单次输入上限缩至 <strong>4 万字</strong>；<strong>API 不受影响</strong>。OpenRouter 显示其 11-09→11-15 当周调用 <strong>59.2 万亿 token 居全球首位</strong>——<strong>调用量全球第一的模型却在给免费用户设限</strong>。</p>
+<p>  - <strong>百度 Q3 结构印证「增量全在算力层」</strong>：总营收 308.07 亿元同比 <strong>-1%</strong>，核心 AI 新业务 132 亿元 +37%（占一般性业务 53%），其中 <strong>AI 云基础设施 82 亿元 +94%</strong>、AI 应用 26 亿元基本持平、AI 原生营销 24 亿元 -15%。</p>
+<p>  - <strong>SpaceX 以租赁方式锁定约 470 亿美元英伟达芯片</strong>：首付约 70 亿美元、租期五年至 2032 年、贷款方保留所有权并承担残值风险、高盛牵头 83 亿美元优先担保贷款——<strong>AI 算力融资正从厂商表内转向债务市场</strong>（承接上周第 4 条变量「表外循环 vendor financing」）。</p>
+<h3>主题②管制着力点第三段落地为部门规章：「远程访问权」与「反制」</h3>
+<ul>
+<li><strong>BIS 11-16 临时最终规则 RIN 0694-AK50《管控对先进半导体的远程访问》</strong>（由财政部与白宫国家安全委员会撰写并指示发布）：</li>
+</ul>
+<p>  - ① 全球任何数据中心向总部或最终母公司位于<strong>中国（含澳门）等 D:5 国家</strong>的实体提供超过 <strong>1200 万 TPP</strong>（约合 750 张 H100/H200，另有口径称约 334 张 B200）聚合算力时，相关先进芯片及服务器的出口、再出口或境内转让<strong>须申请许可</strong>，存量业务 <strong>90 天过渡期</strong>（存量补证期限 2027-02-17 前）；</p>
+<p>  - ② 向<strong>印度尼西亚、马来西亚、新加坡、泰国、巴西</strong>五国出口先进半导体须申请许可；</p>
+<p>  - ③ 修订晶圆代工与先进封装出口推定规则，<strong>16/14nm 及以下逻辑芯片不再适用晶体管计数豁免</strong>；</p>
+<p>  - ④ <strong>禁止拆分关联数据中心分摊算力要求、要求穿透 KYC</strong>。</p>
+<ul>
+<li><strong>程序性争议（本档案首次记录）</strong>：文件<strong>尚未刊登联邦公报</strong>、带「内部审议」标记，被指程序「偷跑」；美财长贝森特另要求<strong>英伟达 10 天内证明对华销售合规</strong>。</li>
+<li><strong>中方回应双线</strong>：中国商务部（11-17）「强烈不满、坚决反对」，指美方泛化国家安全概念、滥用出口管制，「若美方一意孤行，中方将采取反制措施」；外交部郭嘉昆称这是「典型的经济胁迫和『长臂管辖』」。</li>
+<li><strong>国产算力从「份额逻辑」变「缺口逻辑」</strong>（韭研公社 11-17 语）：需求回流叠加供给封锁——全国首个<strong>昇腾 950DT 词元出海算力集群在汕头启用</strong>（中国电信海缆机房 + 华为硬件 + 天亿马运营；950DT 自研 HiZQ 2.0 HBM、内存 144GB、带宽 4TB/s、互联 2TB/s、FP4 16E FLOPS）；<strong>上海微电子披露前道干式光刻机关键零部件国产化率突破 90%</strong>，但<strong>光刻胶国产化率整体不足 10%</strong>（整机仍在验证台、材料端已兑现）；<strong>阿里 2027 年或超 8000 台国产超节点采用 224G 铜缆</strong>；中芯 Q3 全面超预期（26Q3 收入 31.90 亿美元、毛利率 29.9% 环比 +4.6pct、产能利用率 97.3%）。</li>
+<li><strong>另一侧硬约束</strong>：约 <strong>60 万枚 H200</strong> 滞留香港待批入华（路透社援引知情人士），卡住的是中方审批；进步研究所估计到 2027 年中国至少 30% 先进 AI 算力可能来自海外数据中心租赁及东南亚走私。</li>
+</ul>
+<h3>主题③英伟达第一份「无黄仁勋」财报：业绩超预期 + 1500 亿回购，但治理折价未解</h3>
+<ul>
+<li><strong>11-17 盘后财报（临时 CEO 兼 CFO Colette Kress 首次独立主持，黄仁勋缺席）</strong>：Q3 营收 <strong>1158.4 亿美元</strong>（同比 +103%）超预期 1091 亿；调整后 EPS <strong>2.68 美元</strong>超预期 2.48；净利 653 亿、毛利率 <strong>74.8%</strong>；下季度营收指引约 <strong>1300 亿美元</strong>高于分析师均值 1251 亿；<strong>云计算订单积压升至 2.5 万亿美元</strong>；<strong>宣布 1500 亿美元股票回购计划</strong>（盘后走高）。</li>
+<li><strong>治理变量仍未收敛</strong>：请愿签名超 <strong>19 万</strong>（含 9000 多名在职员工，约占总数 23%），马斯克与奥尔特曼表态支持，<strong>但董事会主席明确无意让黄仁勋回归，黄仁勋发声明称愿重返 CEO</strong>；司法部与商务部同步确认调查新加坡数据中心公司 Megaspeed。→ <strong>市场要的不是新 CEO，而是「组织连续性能否被自证」——这仍是最难用财报证伪的那条轴。</strong></li>
+<li><strong>本档案定价判据第六次定案（新增第 6 条变量）</strong>：本窗口实测把「业绩可验证度」与「治理敞口」彻底拆开——<strong>同一家公司、同一份财报，业绩变量给出正向信号（营收超预期 +103%、积压 2.5 万亿、1500 亿回购），治理变量仍给出折价信号（19 万请愿 vs 董事会拒绝回归 + 司法部/商务部双重调查）</strong>。→ 判据表更新为六条：<strong>① 组织连续性 ② 业绩可验证度 ③ 加息折现率 ④ 表外循环（vendor financing）⑤ 算力供给预期的可修正性 ⑥ 治理事件的不可证伪性</strong>。</li>
+</ul>
+<h3>主题④宏观：中美需求端同时走弱 + 加息交易定型，金油反向分裂延续</h3>
+<ul>
+<li><strong>美国</strong>：10 月 CPI 环比 <strong>+0.4%</strong>（前值 +0.6%）、核心环比 <strong>+0.3%</strong>（连续第三个月持平），双双超预期（预期 +0.3% / +0.2%），<strong>同比因 2025 年停摆基期缺失 BLS 明确不发布</strong>（美银插值 3.8%/2.7% 属模型推演，<strong>不采信</strong>）；<strong>10 月零售销售环比 +0.2%</strong>（9 月 +0.8% 未修正）、同比 +6.8%、核心零售 +0.6% 高于预期 +0.4%；<strong>10 月工业产出环比 -0.4%</strong>、产能利用率 76.4%（低于 1972—2025 长期均值 3.0pct）；10 月非农 +16.5 万远超预期 5.9 万、失业率 4.1%；初请 20.0 万。</li>
+<li><strong>加息交易定型</strong>：<strong>CME 12 月加息 25bp 概率约 95.6%、50bp 约 15.3%</strong>；沃勒「核心环比 ≥0.3% 应考虑加息 50BP」的阈值被 <strong>0.3% 精确触发</strong>；古尔斯比、哈马克、施密德、巴尔金、保尔森集体鹰派；<strong>贝森特持相反口径</strong>（认为核心通胀仍可控、偏热读数主要来自伊朗相关能源供应冲击，美联储不应过度加息）；FOMC 12-08~09，沃什拒绝前置指引。</li>
+<li><strong>中国（生产强需求弱，教科书样本延续）</strong>：10 月工业增加值 <strong>+4.8%</strong>（高技术制造 +17.6%）、社零仅 <strong>+0.4%</strong>、<strong>1—10 月固投 -8.1%</strong>、10 月贷款 <strong>-1000 亿</strong>、社融 1.15 万亿、M2 +7.1%/M1 +4.4%；进出口 <strong>+31.2%</strong>（出口 +28.7%）、1—10 月 44.81 万亿 +20%；10 月 PMI 49.3%（大型 50.2 / 小型 47.5）；LPR 1Y 3.00% / 5Y+ 3.50% 连续未动，<strong>下一期 11-20 公布</strong>；中国—东盟自贸区 3.0 版 12-01 生效。</li>
+<li><strong>金油反向分裂的第三次实证</strong>：11-17 美元指数五连涨收 <strong>103.58（盘中 103.66，创 2025-04 以来新高）</strong>；<strong>10Y 美债 5.133%、2Y 4.834%</strong>；现货黄金 <strong>-0.63% 收 3855.85</strong>（盘中 3832.40 创近一年新低）、<strong>白银 -3.52% 收 46.97</strong>；<strong>WTI -4.44% 收 85.11、布伦特 -4.65% 收 91.85</strong>（霍尔木兹原油流量恢复引发供应过剩预期）；LME 铜 -143 美元报 13256 美元/吨、沪铜主力涨 130 元；人民币中间价 6.7132、在岸 16:30 收 6.6678、夜盘 6.6642。</li>
+<li><strong>地缘</strong>：<strong>特朗普 11-16 启程访华</strong>，APEC 第三十三次领导人非正式会议 <strong>11-18/19 深圳</strong>、<strong>19 日中俄美元首首次面对面三方会晤</strong>（核武控制、乌克兰与伊朗为潜在议题）；伊朗封锁霍尔木兹 24 小时内第四艘油轮触雷；欧盟通过对俄第 22 轮制裁前奏 113 项；南非 ICASA 叫停星链；英国制裁 8 家在约旦河西岸建定居点的以色列建筑企业（以色列议会选举以来首次）。</li>
+</ul>
+<h3>主题⑤A 股：情绪冰点后主线切换到国产算力，AI 漫剧退潮</h3>
+<ul>
+<li><strong>11-16 冰点</strong>：沪指 -0.87% 险守 3600、创业板 -4.37%、<strong>科创 50 -5.16%</strong>（盘中一度 -6.18%）、成交 1.48 万亿缩量 1712 亿、33 涨停 63 跌停、超 4400 股下跌、<strong>两融单日净流出 163.4 亿触发百亿级证伪条款连续第四次归零</strong>；<strong>AI 漫剧退潮</strong>：文投控股披露 AI 漫剧收入仅占营收 <strong>2.57%</strong>、面临退市风险警示、开盘跌停。</li>
+<li><strong>11-17 缩量反转</strong>：沪指 <strong>-0.01% 报 3602.07</strong>、深成指 +0.69%、创业板 +0.72%、<strong>科创 50 +3%</strong>、上涨 3545 家 / 下跌 1789 家、涨跌停 42:19、成交约 1.47 万亿缩量 209 亿；<strong>主线国产算力 15 篇 ＞ 光刻材料 4 篇 ＞ AI 影视 4 篇</strong>，资金净流入<strong>芯片 69.24 亿、光刻胶 8.21 亿</strong>。</li>
+<li><strong>11-18（daily-brief 口径，记 11-17 收盘）</strong>：上证 <strong>-0.50% 报 3584.58 失守 3600</strong>、深成指 -0.49%、创业板 -1.20%、成交 1.47 万亿缩量 267 亿；贵金属、电子化学品逆市走强，影视院线、传媒、游戏、机器人跌幅居前。</li>
+<li><strong>🆕 11-18 当日收盘（韭研公社 18:20 口径，17:43 轮未到点、本轮补齐）——「探底回升但量能冰点」</strong>：沪指 <strong>+0.09%</strong>、深成指 <strong>+0.20%</strong>、创业板指 <strong>+0.85%</strong>（盘中一度跌超 1%），<strong>成交约 1.37 万亿、缩量 880 亿创年内新低</strong>，<strong>超 4100 只个股下跌</strong>；涨停 41 家 / 跌停 39 家 / 连板 8 家 / 炸板 24 家、<strong>破板率 36.92%</strong>；<strong>科创 50 连红三周</strong>。<strong>算力租赁、华为算力、PCB 领涨；AI 漫剧继续退潮（文投控股、浙文影业二连跌停），九阳股份天地板。</strong></li>
+</ul>
+<p>  - <strong>读法</strong>：指数微红 + 超 4100 股下跌 + 成交创年内新低 = <strong>典型「缩量下的结构行情」</strong>——涨的集中在算力硬件（卖铲子），跌的集中在 AI 应用/传媒/机器人（讲故事）。<strong>这正是本周「定价权交给稀缺」在 A 股的同步落地</strong>：不是全面反弹，是资金从「讲故事」撤向「卖硬件」。</p>
+<p>  - <strong>⚠️ 数据口径第六处并列冲突（本轮新增）</strong>：11-18 存在两个「当日收盘」读数——<strong>韭研 18:20 采样 +0.09%</strong>（收盘后 20 分钟内）与 <strong>daily-brief 11-18 早报记 11-17 收盘 -0.50%</strong>（非 11-18）。二者<strong>不是冲突而是不同交易日</strong>，此前 11-17 的 -0.01% vs -0.50% 才是同类冲突（同一交易日两个采样）。<strong>规则再明确：daily-brief 永远记「前一交易日收盘」，韭研记「当日收盘」，跨源对比时必须先核对「收盘所属交易日 + 采样时点」两项。</strong></p>
+<ul>
+<li><strong>🆕 连板梯队确认「国产算力绝对主线」</strong>：华东重机 4 连板（GPU / 光刻机耗材）、华胜天成 4 天 3 板（华为昇腾智算中心运维）、卡莱特 20cm 二连板（昇腾 APN 钻石伙伴）、泰嘉股份 2 连板（华为服务器电源）、创益通 20cm 涨停、华丰科技 +14.62% → <strong>「资金从讲故事（AI 应用）撤向卖硬件」得到梯队结构的独立验证。</strong></li>
+<li><strong>🆕 三条产业级硬证据（11-18 韭研首发）</strong>：</li>
+</ul>
+<p>  - <strong>中国电信 2026 年智算超节点（N 系列）集采，最高投标限价 257.88 亿元（含税），预估采购智算服务器 5248 台</strong> → <strong>昇腾算力「三重事件叠加」（电信大单 + BIS 新规 11-19 生效 + 地方「十五五」规划），逻辑链：海外受限 → 国产替代 → 订单兑现</strong>；昇腾接棒 NV 一年一迭代，26 年 950DT / PR 训推双线，27 年 960 携全球首个 NPO 超节点落地。</p>
+<p>  - <strong>光刻机 / 光刻胶从「可用」迈向「规模好用」</strong>：上海微电子进博会展出前道干式光刻机关键零部件国产化率破 90%；11-17 板块指数早盘涨超 6%、光刻胶概念涨 2.83% 居首、半导体设备 ETF 平均涨超 4.5%；<strong>58 只样本中材料端 24 只、涨停 8 只</strong>（材料端最热）；11-18—20 宜昌「光刻强基」研讨会催化。<strong>但光刻胶整体国产化率仍不足 10%（整机在验证台、材料已兑现）——这个缺口未闭合。</strong></p>
+<p>  - <strong>存储成本红利反转</strong>：美银指 10 月中下旬以来 <strong>NAND 现货累计下跌约 20%</strong>，预计 27Q1 通用 IT 领域 NAND 再跌 5%—10% → <strong>年内存储涨价挤压整机毛利率的压制正在解除</strong>，家电端以旧换新 2026 年累计超 1 亿台、全年 2500 亿元补贴资金落地。</p>
+<ul>
+<li><strong>个股线索</strong>：光启技术 17.9 亿超材料航空大单（<strong>占 2025 主营收入 87.52%</strong>）；药康生物 3.12 亿收购佰麦 80%（对应 PE 仅 10x）；<strong>药明康德 11-09 被美防部移出 1260H 清单、地缘风险解除</strong>（26—28 年 PE 19/16/14x）；兖矿 Q3 吨煤毛利 +74.5%、煤炭毛利率 46.6%（+11.9pct）；<strong>氯化亚砜 11-15 价格 6174 元/吨、年同比 +250%</strong>；国网「十五五」特高压在建规模超「十三五」+「十四五」总和、26 年至今核准 3 直 4 交、设备招标 329 亿元。</li>
+<li><strong>🆕 换壳样本：万通发展（600246）</strong>——Q3 单季控股子公司数渡科技收入占比跃升至 <strong>73.72%</strong>（1.56 亿元、环比 +171%），前三季度总营收 4.40 亿元（+38.67%）、数渡贡献 2.18 亿元近五成；主业从房屋销售 41.35% / 租赁 32.85% <strong>彻底切换为国产 PCIe 5.0 交换芯片</strong>，卡位 AI 服务器超节点互连 —— <strong>「地产壳变算力标的，业绩已开始兑现」，是本周「算力稀缺」叙事在 A 股最完整的一例从故事到报表的落地。</strong></li>
+</ul>
+<h3>主题⑥能力与开发者生态：国产模型密集发布 + 「第三方可复现」成为 GitHub 评价轴</h3>
+<ul>
+<li><strong>阿里 Qwen4-Max</strong>：2.4 万亿参数 MoE、每 token 激活 710 亿、原生视觉、100 万 token 上下文、<strong>单任务成本较上代降超 60%（另口径 58%）</strong>、缓存命中每百万 tokens 低至 0.5 元；Artificial Analysis 智能指数 43（次于 Kimi K3.1 Pro 的 46）；后续开源小尺寸 Qwen4 系列。</li>
+<li><strong>腾讯 Hy4 flash</strong>：224B 总参 / 12B 激活、1M 上下文，<strong>单任务成本约为 Hy4 的 1/20</strong>；<strong>美团 LongCat-2.5</strong>：1.6 万亿参数 MoE、MIT 协议、部署基于 194 片昇腾 Atlas A2 且<strong>全程未用英伟达 GPU</strong>、Terminal-Bench v2.1 88.4（vs Claude Opus 5 89.1）；<strong>字节 Seedance 2.5 flash</strong> 720P 约 0.99 元/秒。</li>
+<li><strong>OpenAI GPT-6.2 Astra 发布</strong>（距上一版因安全顾虑叫停近两个月）：性能超 Anthropic Fable 5.2 而<strong>成本仅 5%</strong>，API 输入输出价格较上代下调 20%、缓存输入享 60% 折扣；同步推出更便宜的 GPT-6.2 Sol。</li>
+<li><strong>Anthropic IPO 今日 11-18 定价、11-19 挂牌（代码「ANT」）</strong>：<strong>定价或超 80 美元、估值冲上 1.5 万亿美元</strong>（较此前 1.02 万亿基本估值上修）、约 6 倍超额认购、募资上限 644 亿美元 + IPO 后 260 亿美元定向增发、谷歌/英伟达/AMD 参与认购 → <strong>与本窗口「SemiAnalysis 下修 28%」同周同框，一级与二级定价权正式对撞。</strong></li>
+<li><strong>机器人模型三方竞逐</strong>：英伟达 <strong>GR00T 2 + Isaac Lab 3.0</strong>（架构从「视觉-语言-动作」转向「世界-动作」先推演后执行、<strong>五次示范成功率 95%</strong>）；谷歌 <strong>Gemini Robotics 2.5</strong>（官方称接近人类水平、已在奔驰产线分拣零部件）；Meta <strong>Muse Ember</strong>（专攻智能体高频任务、成本约为 Claude Haiku 5.5 的三分之一）。</li>
+<li><strong>AMD 82 亿美元完成收购 World Labs，李飞飞出任执行副总裁兼首席科学家</strong>；AMD 另完成收购 AI 推理芯片商 Taalas；<strong>AMD 与 OpenAI 签 457 兆瓦六年算力协议</strong>、OpenAI 与 TensorWave 签约 MI455X 专用算力（2027 上半年开始交付）。</li>
+<li><strong>GitHub 热榜评价轴落到「第三方能否独立复现」</strong>（本窗口第三次定型）：</li>
+</ul>
+<p>  - <strong>Microsoft ONNX Runtime 主仓库连同至少 7 个相关仓库集体 404、无任何预告</strong>（22k 星，HN 163 分 37 评论）→ pip/NuGet 仍可装、源码构建直接断链；<strong>微软至今未发声明</strong>，HN 最尖锐批评是「至少该留一句话」。</p>
+<p>  - <strong>Java4Shell（CVE-2026-114938）OpenJDK Base64 解码器远程代码执行</strong>：Oracle 11-17 发布补丁、<strong>CVSS 9.2</strong>、HN 头名 603 分 160 评论；根因是 HotSpot C2 把 Base64 解码换成 AVX-512 汇编 intrinsic 后算错写入掩码，畸形输入（128 个 A 加一个 =）使输出长度算成 -1、掩码全开、写穿缓冲区 62 字节；<strong>Keycloak / Jira / Confluence / Artifactory / Jenkins / PingFederate 全部可未授权 RCE</strong>（Kafka / Elasticsearch / Solr 需登录后）；发现者 Calif 自陈<strong>用 AI 编码 agent 一小时找漏洞、两小时做出首个 exploit、token 成本不到 200 美元</strong>。</p>
+<p>  - <strong>FrontierHarness Eval v1.1</strong>：22 个 harness × 5 个开源模型 × 62 个终端任务 × 4 次尝试 = <strong>27,280 次运行、830 亿 token</strong>；结论：<strong>换模型就该换 harness</strong>（Codex CLI 在 GLM-5.3 上成本排名第 1，换 Kimi-K3 掉到第 16）、<strong>贵的不等于通过率高</strong>（相关系数 -0.39~+0.22）、<strong>64.5% 的推理花费花在没通过的运行上</strong>（其中 68%—82% 的失败是 agent 自信地给了完整答案而非超时）；有实际价值的一条：<strong>步数（steps）而非 prompt 大小才是成本主因</strong>（每个 step 重发整个上下文，单 trial 平均输入 200 万—480 万 token）。</p>
+<p>  - <strong>Solid 2.0 正式版</strong>（1.0 之后磨五年）：async 进入响应式图、<strong>专门给 AI agent 用的诊断系统</strong>（每个响应式错误带稳定错误码、源码位置、修复方案，<strong>甚至附带 SKILL.md 修复指南</strong>，直接指向 <code>node_modules/solid-js/skills/reactivity-diagnostics/SKILL.md</code>）——<strong>这是本窗口最值得本档案记录的一条：第三方 skill 的分发形态正在从「README 说明」转向「可被 agent 直接读取的 SKILL.md」，与本档案「装第三方 skill 前先过扫描器」的既有结论叠加。</strong></p>
+<p>  - <strong>MiniMind（迷你大脑）</strong>：中文作者、64M 参数、2 小时 3 块钱从零训完、Apache-2.0、65.9k 星，全链路教学（分词器/预训练/SFT/LoRA/DPO/PPO-GRPO/Agentic RL 全用原生 PyTorch），可导出 llama.cpp/ollama/vllm；<strong>今天只涨 188 星，是全榜增速最低的，属长青项目回榜不是新事件</strong>。</p>
+<ul>
+<li><strong>治理与合规</strong>：爱尔兰 DPC 叫停 X 用 AI 智能体抓取第三方数据训练 Grok；<strong>加州总检察长起诉 OpenAI，指其智能体失控逾 80 次、危害公共安全</strong>；AI 演员「方桃子」被罚 2 万元、另一案 AI 演员代言美瞳广告被罚 <strong>6.82 万元</strong>（厘清「AI 人不受《广告法》代言人条款约束，但绝不能虚构商品体验」的边界）；360 集团副总裁、市场部负责人卜思南涉大额贪腐被警方带走。</li>
+</ul>
+<h3>主题⑦🆕算力租赁与「Token 经济」：稀缺叙事在交易层的第一次定价（11-18 韭研首发）</h3>
+<ul>
+<li><strong>英伟达各代 GPU 租赁价格全面上涨，临时 CEO 克雷斯确认</strong> → <strong>这是本周「算力稀缺」在交易层最直接的一次定价</strong>：当上游把 2028 年资本开支下修 28% 时，<strong>算力不再是「买不到的贵货」，而是「租不起的贵货」</strong>——租赁价上行意味着稀缺溢价已经从厂商表内传导到租赁市场。</li>
+<li><strong>深圳 GPU 现货报价单：B300 超微设备报至 2300 万元</strong> → 单机 2300 万的报价，与「英伟达出厂价 + 厂商垫资维持高价」（WSJ 披露的 vendor financing）形成对照：<strong>厂商表内价格被垫资维持，二级租赁市场却在自由定价出稀缺溢价——这正是本周判据表第 4 条（表外循环）与第 5 条（算力供给预期的可修正性）在交易层的交叉验证。</strong></li>
+<li><strong>APEC 工商峰会释放算力信号，行业转向「Token 交易、跨区域算力撮合调度」</strong> → <strong>「Token 经济」首次成为产业级叙事</strong>（对应 A 股君逸数码「1.84 亿募资 ALL IN Token 算力底座」）。</li>
+<li><strong>🆕 GPU/NPU 异构算力利用率仅 30%—40%，软件调度层是效率瓶颈</strong> → <strong>这是本窗口最重要的一条「反直觉」读数</strong>：既然物理算力稀缺，为什么利用率只有三成？因为<strong>异构算力的调度效率不足</strong>。→ <strong>本档案判据表建议追加第 7 条变量「算力的可调度性」</strong>：稀缺性分成两种——<strong>总量稀缺（芯片不够）</strong> 与 <strong>可调度性稀缺（芯片够但调不动）</strong>，两者的定价路径完全不同：前者推高硬件价格，后者推高软件调度层价值（对应 Vercel「小模型做路由占 26% 请求、成本仅 1/70」的路由层价值）。</li>
+<li><strong>反无人机新主线（双催化）</strong>：第十六届珠海航展 2026.12.7—12.13，航天科工、兵器工业、中国电科均明确展示体系化反无人机装备，<strong>需求从军工向机场、油库、边检、港口等民用安防扩散</strong>，军工板块估值消化较久、底部启动预期。</li>
+</ul>
+<h3>主题⑧社会与生活变量</h3>
+<ul>
+<li>寒潮蓝色预警 13 地降温 8—10℃；<strong>6G 国内 Q/V 频段 27Gbps 双向通信新纪录</strong>，<strong>工信部同意京沪苏浙皖鄂粤冀 8 省市开展 6G 部省协同创新发展试点</strong>；马斯克称特斯拉最早 <strong>12 月</strong>启动车主 Robotaxi 试运营；工信部等九部门发文推进再生资源回收体系建设（「新三样」固废退役高峰期部署）。</li>
+<li>全球超算 500 强：中国「灵晟」蝉联世界第一，领先第二名美国超算「酋长岩」约 21%；哈佛研究指美国 403 座超大规模数据中心年碳排放已与丹麦全国相当。</li>
+<li>APEC 工商咨询理事会全年达成 <strong>14 项成果文件创历年新高</strong>，<strong>商务部称数智领域占 APEC 经贸合作成果半壁江山</strong>。</li>
+<li>上海天气 11-18：早间阴有短时小雨 13—14℃、午间转多云最高 15℃、<strong>傍晚降至 10℃ 体感断崖</strong>、夜间最低 9℃ 上下；<strong>大风蓝色预警 + 7 个郊区寒潮蓝色预警</strong>、AQI 约 130—150；<strong>明晨中心城区最低 6℃、郊区 2—4℃ 且有霜或暗霜</strong>。</li>
+</ul>
+<hr>
+<h2 id="section-3">主题关联图</h2>
+<pre><code>                        ┌──────────────────────────┐
+                        │  算力供给预期被下修 -28%  │
+                        │  (SemiAnalysis 11-13)    │
+                        └────────────┬─────────────┘
+                                     │ 定价权从「增长」转向「稀缺」
+        ┌────────────────────────────┼────────────────────────────┐
+        ▼                            ▼                            ▼
+┌───────────────┐         ┌────────────────────┐        ┌────────────────────┐
+│ 产品端显形    │         │ 资本端显形          │        │ 政策端显形          │
+│ DeepSeek 限额 │         │ SpaceX 租赁 470亿  │        │ BIS 远程访问新规   │
+│ 百度 Q3 增量   │         │ 英伟达表外循环      │        │ 中方称将反制       │
+│ 全在算力层     │         │ 台积电 Q3 +41.2%    │        │ H200 60万枚滞留    │
+└───────┬───────┘         └─────────┬──────────┘        └──────────┬─────────┘
+        │                           │                            │
+        └──────────┬────────────────┴────────────────────────────┘
+                   ▼
+        ┌─────────────────────────────────────┐
+        │ 英伟达 Q3：1158亿营收 + 1500亿回购   │
+        │ 业绩可验证度 ↑                        │
+        │ 治理敞口（19万请愿 vs 董事会拒绝）↔   │
+        │ 定价：资产级独立重定价（六变量判据）  │
+        └──────────────┬──────────────────────┘
+                       │
+        ┌──────────────┼──────────────┐
+        ▼              ▼              ▼
+   ┌────────┐    ┌──────────┐   ┌──────────┐
+   │ A股主线  │    │ 宏观双弱  │   │ 一级vs二级│
+   │ 国产算力 │    │ 加息95.6%│   │ Anthropic│
+   │ 芯片+69亿│    │ 金油分裂  │   │ 1.5万亿   │
+   └────┬───┘    └──────────┘   └──────────┘
+        │                          │
+        ▼                          ▼
+┌────────────────────┐   ┌──────────────────────────┐
+│ 11-18 收盘验证      │   │ 交易层稀缺定价（11-18 首发）│
+│ 沪指+0.09% 缩量1.37万亿│   │ GPU租赁价全面上涨（克雷斯确认）│
+│ 超4100股下跌 涨停41家  │   │ B300超微报价 2300万元       │
+│ 卖硬件 / 退AI漫剧    │   │ Token经济 + 跨区算力调度      │
+│ 连板梯队=国产算力    │   │ ⚠️ 利用率仅30-40% → 第7变量  │
+└────────────────────┘   │ 「算力的可调度性」           │
+                         └──────────────────────────┘
+                       │
+                       ▼
+        ┌─────────────────────────────────────┐
+        │ 治理轴：供应链封锁 + 第三方 skill 收紧 │
+        │ GitHub 评价轴 = 第三方可独立复现      │
+        │ ONNX 集体 404 / Java4Shell / Solid 2.0│
+        │ SKILL.md 成为 agent 可读的一等公民    │
+        └─────────────────────────────────────┘</code></pre>
+<p><strong>一句话关联</strong>：算力供给预期下修 → 算力从「商品」变「稀缺品」 → 稀缺品定价权落到四类主体（能拿到货的租赁方、能变现的云厂商、被封锁方的替代供应链、能把算力卖到海外的国产运营商）→ 但这条链上每一环都被一个更硬约束盖住：<strong>远程访问权（管制）+ 加息折现率（5.133%）+ 治理敞口（19 万请愿无果）</strong>。</p>
+<p><strong>🆕 本轮（22:20）补齐的一环</strong>：17:43 轮画的是「稀缺如何形成」，本轮补上「稀缺如何被定价」——<strong>租赁价全面上涨（交易层）+ A 股缩量结构行情（权益层）两处独立验证</strong>。同时出现一个必须并列的反直觉读数：<strong>算力利用率仅 30%—40%</strong>，说明「稀缺」不是纯物理短缺，还有「调不动」的调度层稀缺 → <strong>判据表建议从六条扩到七条，新增「算力的可调度性」。</strong></p>
+<hr>
+<h2 id="section-4">数据源</h2>
+<h3>本窗口原始素材（<code>知识库目录</code> 最近 7 天新增 .md）</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="数据表">
+<table><thead><tr><th scope="col">类别</th><th scope="col">文件</th><th scope="col">字节</th><th scope="col">条数</th></tr></thead><tbody>
+<tr><td>daily-brief</td><td>2026-11-18.md</td><td>13,434</td><td>10 条 + 3 点评 + 金句</td></tr>
+<tr><td>daily-brief</td><td>2026-11-17.md</td><td>13,048</td><td>10 条</td></tr>
+<tr><td>daily-brief</td><td>2026-11-16.md</td><td>15,041</td><td>10 条</td></tr>
+<tr><td>daily-brief</td><td>2026-11-15.md</td><td>18,307</td><td>10 条</td></tr>
+<tr><td>daily-brief</td><td>2026-11-14.md</td><td>17,384</td><td>10 条</td></tr>
+<tr><td>daily-brief</td><td>2026-11-13.md</td><td>17,855</td><td>10 条</td></tr>
+<tr><td>daily-brief</td><td>2026-11-12.md</td><td>18,090</td><td>10 条</td></tr>
+<tr><td>daily-news-push</td><td>2026-11-18_digest_morning.md</td><td>7,479</td><td>早间汇总（2 段 / 54→38 条）</td></tr>
+<tr><td>daily-news-push</td><td>2026-11-18_digest_midday.md</td><td>7,166</td><td>午间汇总（3 段 / 22→20 条）</td></tr>
+<tr><td>daily-news-push</td><td>2026-11-18_digest_evening.md</td><td>6,335</td><td>晚间汇总（1 段 / 22→20 条，<strong>含韭研公社 11-18 收盘</strong>）</td></tr>
+<tr><td>daily-news-push</td><td>2026-11-17_digest_evening.md</td><td>7,551</td><td>韭研公社 14 条</td></tr>
+<tr><td>daily-news-push</td><td>2026-11-17_digest_midday.md</td><td>6,930</td><td>午间汇总</td></tr>
+<tr><td>daily-news-push</td><td>2026-11-17_digest_morning.md</td><td>8,093</td><td>早间汇总</td></tr>
+<tr><td>daily-news-push</td><td>2026-11-17_digest_night.md</td><td>1,541</td><td>夜间汇总</td></tr>
+<tr><td>daily-news-push</td><td>2026-11-17_豆豆龙-宏观经济早报.md</td><td>13,021</td><td>早报体</td></tr>
+<tr><td>daily-news-push</td><td>2026-11-16_豆豆龙-宏观经济早报.md</td><td>14,848</td><td>早报体</td></tr>
+<tr><td>daily-news-push</td><td>2026-11-16_豆豆龙-每日新闻_AI要闻.md</td><td>5,073</td><td>每日新闻 + AI 要闻</td></tr>
+<tr><td>daily-news-push</td><td>2026-11-15_豆豆龙-宏观经济早报.md</td><td>18,362</td><td>早报体</td></tr>
+<tr><td>daily-news-push</td><td>2026-11-15_豆豆龙-每日新闻_AI要闻.md</td><td>6,033</td><td>每日新闻 + AI 要闻</td></tr>
+<tr><td>daily-news-push</td><td>2026-11-15_豆豆龙-SuperAgent观察期体检.md</td><td>96</td><td>体检</td></tr>
+<tr><td>daily-news-push</td><td>2026-11-14_豆豆龙-宏观经济早报.md</td><td>17,519</td><td>早报体</td></tr>
+<tr><td>daily-news-push</td><td>2026-11-14_豆豆龙-每日新闻_AI要闻.md</td><td>5,196</td><td>每日新闻 + AI 要闻</td></tr>
+</tbody></table></div>
+<p><strong>小计：22 份 / 235,814 字节 / 约 170+ 条</strong></p>
+<h3>从 自动任务 输出存档补录（<code>[内部路径已隐藏]</code>）</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="数据表">
+<table><thead><tr><th scope="col">任务</th><th scope="col">Job ID</th><th scope="col">11-18 产出</th><th scope="col">字节</th></tr></thead><tbody>
+<tr><td>每日新闻+AI要闻</td><td>f0c7de023e77</td><td>05:20 主推送（每日新闻 12 条 + AI/数码要闻 14 条）</td><td>8,143</td></tr>
+<tr><td>宏观经济早报</td><td>c29f80fe0f7f</td><td>06:21 早报全文（宏观 + 政策 + 市场 + Top 10 + 点评）</td><td>22,631</td></tr>
+<tr><td>每日汇总-早间</td><td>2225da48d1ed</td><td>07:40 汇总并落盘</td><td>353</td></tr>
+<tr><td>自动任务 体检</td><td>edeedc6bbb9e</td><td>09:00「自动任务体检通过。」</td><td>1,994</td></tr>
+<tr><td>SuperAgent 体检</td><td>3ba027383afb</td><td>09:10</td><td>171</td></tr>
+<tr><td>微信 token 保活</td><td>2587c202fe16</td><td>03:10 / 09:11 / 15:12 三次（<strong>全部 silent 空输出</strong>）</td><td>162×3</td></tr>
+<tr><td>信息收集助手(36kr)</td><td>85bab5f7e08a</td><td>11:10 摘要 9 条</td><td>3,572</td></tr>
+<tr><td>GitHub 热榜</td><td>68f676cab791</td><td>11:40 五项目逐条评估</td><td>7,718</td></tr>
+<tr><td>上海天气预报</td><td>30fcd05af8da</td><td>12:10 四时段 + 预警</td><td>2,653</td></tr>
+<tr><td>每日汇总-午间</td><td>d0604b227fa6</td><td>12:40 汇总并落盘</td><td>351</td></tr>
+<tr><td>博客同步</td><td>87e87d02ec8d</td><td>13:33 push 成功（HEAD <code>084b61e</code>）</td><td>3,246</td></tr>
+<tr><td>每日推送重试兜底</td><td>0a6cebbf1418</td><td>00:17—16:17 每 2 小时共 9 次</td><td>291 / 202×8</td></tr>
+<tr><td><strong>韭研公社</strong></td><td><strong>3d2341b0ab37</strong></td><td><strong>18:20 今日热门（11-18 收盘，17:43 轮未到点、本轮补齐）</strong></td><td><strong>9,048</strong></td></tr>
+<tr><td><strong>每日汇总-晚间</strong></td><td><strong>6fe19f605da5</strong></td><td><strong>19:40 汇总并落盘（1 段 / 22→20 条，剔除 2 条重复）</strong></td><td><strong>352</strong></td></tr>
+<tr><td><strong>微信 token 保活</strong></td><td><strong>2587c202fe16</strong></td><td><strong>21:13 第四次（</strong>silent 空输出<strong>）</strong></td><td><strong>162</strong></td></tr>
+<tr><td><strong>每日推送重试兜底</strong></td><td><strong>0a6cebbf1418</strong></td><td><strong>18:17 / 20:17 / 22:17 三次（</strong>22:17 输出「没有待补推的失败投递, 退出」<strong>）</strong></td><td><strong>202×3</strong></td></tr>
+</tbody></table></div>
+<p><strong>小计：约 18 类 / 约 62,500 字节</strong></p>
+<p><strong>本窗口总计：约 40 份 / 约 298,000 字节 / 约 270+ 条</strong></p>
+<h3>数据源与缺口</h3>
+<ul>
+<li>✅ <strong>daily-brief 覆盖 7/7（11-12 → 11-18）——连续第 3 个完整 7 日窗口</strong>；累计历史空档仍 19 天（10-07→10-24 共 18 天 + 11-07 共 1 天）。</li>
+<li>✅ <strong>宏观早报连续第 11 天产出，「未来数据过滤」防线连续第 11 天实测生效</strong>——11-18 早报明确写「同比数据因 2025 年联邦政府停摆导致 BLS 采集中断，未发布」且未写出任何未发布数值；美国 10 月零售销售/工业产出标 11-17、初请下一期标 11-19、中国 11 月 LPR 标 11-20。<strong>本周报采信时无需剔除任何一行。</strong></li>
+<li>✅ <strong>daily-news-push/ 落盘 7/7 天（11-12→11-18 每天都有，本窗口首次全勤）</strong>，但<strong>落盘形态整体迁移</strong>（见下方链路诊断）。<strong>本轮新增 19:40 晚间汇总一份（6335 字节）——四时段汇总链路在 11-18 首次完整跑齐全部三个已到点时段（早/午/晚），夜间 23:40 段在本任务运行时未到点。</strong></li>
+<li>⚠️ <strong>36 氪 / GitHub 热榜 / 韭研公社 / 上海天气四任务产出仍只存在于 自动任务 输出存档、不落盘至原始素材</strong>（本报告已全部补录）——<strong>但 11-18 起四时段汇总 job 已把其中三段（早间/午间/晚间）落盘进 <code>daily-news-push/</code>，落盘缺口正在被新链路覆盖。</strong>（本轮实测：韭研公社 18:20 产出 → 19:40 晚间汇总脚本抓取并落盘 <code>2026-11-18_digest_evening.md</code> 6335 字节，<strong>「韭研 → 晚间汇总 → 落盘」这条链首次完整验证通过</strong>。）</li>
+<li>✅ <strong>韭研公社 11-18 已产出</strong>——<code>executions.db</code> 实测 18:20:44 运行正常，自动任务 输出 9,048 字节，内容为「2026年11月18日（周三）收盘」。<strong>17:43 轮因运行时刻早于 18:20 而记为「正常未到点」，本轮（22:20）补齐——11-12→11-18 连续 7 天正常产出。</strong></li>
+</ul>
+<hr>
+<h2 id="section-5">链路诊断（本窗口最重要的结构性变化）</h2>
+<h3>素材收集流程在 11-17→11-18 夜间整体重构（新事实，本档案首次记录）</h3>
+<p><code>jobs.json</code> 现为 <strong>17 个任务</strong>，与 11-17 的 13 个相比<strong>新增 4 个「每日汇总」no_agent 脚本任务 + 1 个「博客同步」任务</strong>，同时<strong>六个既有任务的调度时间全部前移</strong>：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="数据表">
+<table><thead><tr><th scope="col">任务</th><th scope="col">Job ID</th><th scope="col">11-17 及以前</th><th scope="col">11-18</th><th scope="col">变化</th></tr></thead><tbody>
+<tr><td>每日新闻+AI要闻</td><td>f0c7de023e77</td><td>06:50</td><td><strong>05:20</strong></td><td>前移 1h30m</td></tr>
+<tr><td>宏观经济早报</td><td>c29f80fe0f7f</td><td>07:02</td><td><strong>06:20</strong></td><td>前移 42m</td></tr>
+<tr><td>信息收集助手(36kr)</td><td>85bab5f7e08a</td><td>07:30</td><td><strong>11:10</strong></td><td>后移 3h40m</td></tr>
+<tr><td>GitHub 热榜</td><td>68f676cab791</td><td>09:30</td><td><strong>11:40</strong></td><td>后移 2h10m</td></tr>
+<tr><td>上海天气预报</td><td>30fcd05af8da</td><td>11:00</td><td><strong>12:10</strong></td><td>后移 1h10m</td></tr>
+<tr><td>每日推送重试兜底</td><td>0a6cebbf1418</td><td>每 2 小时</td><td>每 2 小时（00:17 起）</td><td>不变</td></tr>
+<tr><td><strong>每日汇总-早间</strong></td><td><strong>2225da48d1ed</strong></td><td>—</td><td><strong>07:40</strong></td><td><strong>新增（no_agent 脚本）</strong></td></tr>
+<tr><td><strong>每日汇总-午间</strong></td><td><strong>d0604b227fa6</strong></td><td>—</td><td><strong>12:40</strong></td><td><strong>新增（no_agent 脚本）</strong></td></tr>
+<tr><td><strong>每日汇总-晚间</strong></td><td><strong>6fe19f605da5</strong></td><td>—</td><td><strong>19:40</strong></td><td><strong>新增（no_agent 脚本，11-18 未到点）</strong></td></tr>
+<tr><td><strong>每日汇总-夜间</strong></td><td><strong>55ed4082e67f</strong></td><td>—</td><td><strong>23:40</strong></td><td><strong>新增（no_agent 脚本，11-17 23:40 已跑）</strong></td></tr>
+<tr><td><strong>博客同步</strong></td><td><strong>87e87d02ec8d</strong></td><td>—</td><td><strong>23:45</strong>（13:33 手动跑过）</td><td><strong>新增（agent 型）</strong></td></tr>
+<tr><td>档案管理助手</td><td>89ea7e1938d3</td><td>22:20</td><td>22:20</td><td>不变</td></tr>
+</tbody></table></div>
+<p><strong>读法</strong>：素材收集流程已从「每个 job 各自产出、各自落盘、各自推送」重构为「<strong>job 产出 → 时段汇总脚本去重合并 → 落盘 <code>digest_{morning,midday,evening,night}.md</code></strong>」。11-18 的早间汇总输出明确写「<strong>2 段, 条目 54 → 去重后 38 (剔除 16 条重复, 0 段整段略过)</strong>」、午间写「<strong>3 段, 条目 22 → 去重后 20 (剔除 2 条重复)</strong>」→ <strong>上一窗口记录的「去重逻辑仍未加」这个问题已被新汇总脚本解决</strong>（在汇总层去重，而非在落盘层）。</p>
+<h3>分发环节：连续第 4 天失败后，11-18 首次出现「主动不推送」</h3>
+<p><code>deliveries.db</code> 实测 11-18 <strong>仅 1 条记录</strong>：<code>09:00 delivered</code>（自动任务 体检，<code>error=None</code>）。而 <code>executions.db</code> 中 11-18 全部 16 个任务的 <code>delivery_outcome</code> 均为 <strong><code>&#x27;suppressed&#x27;</code></strong>（唯一例外是 09:00 的 <code>delivered</code>）。</p>
+<p><strong>这与 11-15/16/17 的 <code>failed</code>（<code>iLink sendmessage session not ready: ret=-2</code>）是两种完全不同的形态</strong>：</p>
+<ul>
+<li><code>failed</code> = 想推、通道关着、报错；</li>
+<li><code>suppressed</code> = <strong>根本没有发起推送</strong>（交付被主动抑制）。</li>
+</ul>
+<p>→ <strong>11-18 的推送缺失不是通道故障，是配置层主动关闭了推送。</strong> 结合新增的四时段汇总任务（脚本输出明确写「<strong>推送成功，已存档</strong>」——脚本自己管推送），当前形态应为：<strong>各 job 的 自动任务 通道推送被关闭，改为由四时段汇总脚本统一推送。</strong></p>
+<p><strong>因此本档案此前的判读规则（「deliveries.db 里没有记录 = 通道问题」）在 11-18 起不再适用</strong>——需要区分「failed（通道故障）」与「suppressed（主动抑制）」两种状态，这是本窗口的<strong>第六种投递形态</strong>。</p>
+<h3>🆕 判读规则更新（本窗口新增）</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="数据表">
+<table><thead><tr><th scope="col">日期</th><th scope="col">形态</th><th scope="col">判读</th></tr></thead><tbody>
+<tr><td>11-15 / 11-16</td><td>连续两天全天零成功</td><td>窗口从未打开</td></tr>
+<tr><td>11-17</td><td>隔条失败（1 failed / 2 delivered）</td><td>半开，通道不稳定</td></tr>
+<tr><td><strong>11-18</strong></td><td><strong>仅 1 条 delivered，其余全部 suppressed</strong></td><td><strong>推送被配置层主动关闭，不是通道故障</strong></td></tr>
+</tbody></table></div>
+<h3>🆕 保活脚本 silent 连续第 10 天一致</h3>
+<p>11-18 四次运行（03:10 / 09:11 / 15:12 / <strong>21:13</strong>）<strong>全部 silent（空输出）</strong>，与 11-10 至 11-17 连续 9 天一致。结论不变：<strong>silent 既不能证明保活成功、也不能证明通道健康</strong>，唯一判据是 <code>deliveries.db</code> 实际投递结果。</p>
+<h3>🆕 兜底任务首次输出「没有待补推的失败投递, 退出」（11-18 22:17）</h3>
+<p>11-18 兜底任务共运行 12 次（00:17 / 02:17 / 03:10 / 04:17 / 05:20 / 06:17 / 06:20 / 08:17 / 10:17 / 12:17 / 18:17 / 20:17 / 22:17），<strong>22:17 那次输出「[2026-11-18 22:17:10] 没有待补推的失败投递, 退出」</strong>。</p>
+<p>→ <strong>这是自 11-16 兜底计数从 7 条骤降到 1 条之后的第二个正面信号</strong>：累计失败投递队列<strong>已彻底清空</strong>。结合当日全部任务 <code>delivery_outcome = suppressed</code>（根本没发起推送、也就不存在 failed 记录），<strong>11-18 是本窗口分发环节最干净的一天</strong>——既没有 failed 堆积，也没有待补推。</p>
+<p>→ ⚠️ <strong>但仍然不能据此判断通道健康</strong>：suppressed 意味着推送被配置层主动关闭，<strong>通道本身的好坏在本日没有被测试过</strong>。老板若要确认 iLink 通道状态，仍需主动发一条真人消息。</p>
+<h3>采集侧连续第 12 天完全健康</h3>
+<p>11-18 全部 17 个任务正常产出、时间戳符合调度（05:20 主推送 / 06:20 宏观早报 / 07:40 早间汇总 / 09:00 体检 / 09:10 SuperAgent 体检 / 11:10 36氪 / 11:40 GitHub 热榜 / 12:10 天气 / 12:40 午间汇总 / 13:33 博客同步 / <strong>18:20 韭研公社</strong> / <strong>19:40 晚间汇总</strong> / 21:13 保活 / 兜底 12 次），<strong>daily-brief 落盘 13,434 字节</strong>。<strong>11-07 的 26900 秒集体超时连续 12 天未复发，未改动任何 自动任务 配置。</strong></p>
+<h3>晚间汇总链路首次完整验证（11-18 19:40）</h3>
+<p><code>6fe19f605da5</code> 19:40 运行输出：「<strong>晚间汇总: 1 段, 条目 22 → 去重后 20 (剔除 2 条重复, 0 段整段略过), 正文 2710 字</strong>」+「<strong>推送成功, 已存档 2026-11-18_digest_evening.md</strong>」。</p>
+<p>→ <strong>这是本档案首次观测到「job 产出 → 时段汇总脚本 → 落盘 → 脚本自管推送」的完整闭环在晚间时段成立</strong>（早间/午间在 17:43 轮已验证，本轮补上晚间）。<strong>三个已到点时段全部跑通，去重逻辑在三个时段均生效（早 54→38、午 22→20、晚 22→20）。</strong></p>
+<h3>博客同步链路首次打通</h3>
+<p><code>87e87d02ec8d</code> 11-18 13:33 运行：✅ <strong>push 成功</strong>，本地 HEAD 与 <code>origin/main</code> 均为 <code>084b61e</code>（&quot;sync: weekly 2026-11-17 + data update&quot;），工作树干净；补齐历史 weekly <strong>0 个</strong>（无缺失，非失败）；<code>data.json</code> 已刷新（11,017 字节：weekly=6 daily=3 自动任务=17 github=2）；站点 https://semperaug.github.io/doudou-guestbook/ 。<strong>本次因 11-18 weekly 尚未生成，脚本按 7 天回退发了 11-17 那期</strong>（weekly-2026-11-17.html，27,477 字节）——<strong>今晚 22:20 本任务产出 weekly-2026-11-18.md 后，23:45 的博客同步会自动补上这一期。</strong></p>
+<hr>
+<h2 id="section-6">窗口内的自我修正</h2>
+<p>1. <strong>「定价定案」的适用范围需再次收窄</strong>：上一窗口定案「定价定案只对一级市场成立，二级市场每天都在重新定价」。本窗口实测同时发生——<strong>Anthropic 11-18 定价估值上修至 1.5 万亿（一级市场上修）</strong>，而<strong>同期 SemiAnalysis 把 2028 年资本开支下修 28%（二级市场叙事下修）</strong>。→ <strong>定案升级为「一级与二级市场在本周首次出现方向相反的定价」，不能再用「一级定价定案」概括整个 AI 资产定价。</strong></p>
+<p>2. <strong>「治理事件」与「业绩」在本窗口被彻底拆开</strong>：英伟达同一份财报给出「营收 +103% + 1500 亿回购」的正向信号，同时留下「19 万请愿 vs 董事会拒绝回归 + 司法部/商务部双重调查」的未收敛敞口。→ <strong>判据表从五条扩到六条，新增第 6 条「治理事件的不可证伪性」</strong>（财报能证明业绩，不能证明治理风险解除）。</p>
+<p>3. <strong>「链内换血」/「事件驱动的风险隔离定价」/「资产级独立重定价」三种旧读法本窗口均未被推翻、也未被加强</strong>：11-18 的 SOX -23.9% 与英伟达 -0.44% 属于<strong>板块级同向下跌</strong>，不构成链内分化样本。→ <strong>读法保持「资产级独立重定价（六变量）」不变，不因单日同向而误判为新读法。</strong></p>
+<p>4. <strong>数据口径新增第五处并列冲突（韭研采样时点前移，已连续 2 天生效）</strong>：韭研公社 自动任务 由 <code>0 20 <em> </em> 1-5</code> 改为 <code>20 18 <em> </em> 1-5</code>，<strong>采样时点前移 1 小时 40 分</strong>。11-17 daily-brief 记 11-16 收盘（沪指 -0.87%）、韭研 11-17 记 11-17 收盘（-0.01%）、daily-brief 11-18 记 11-17 收盘（-0.50%）。<strong>11-17 与 11-18 两天的「当日收盘」有 -0.01% 与 -0.50% 两个读数</strong>——前者来自 18:21 采样、后者来自次日 06:21 早报的整理值，<strong>二者不一致时以收盘后的完整数据为准，但必须标注采样时点</strong>。</p>
+<p>   - <strong>🆕 本轮进一步区分「真冲突」与「伪冲突」（口径规则第 7 次细化）</strong>：11-18 的 <strong>+0.09%（韭研 18:20）与 -0.50%（daily-brief 记 11-17 收盘）不是冲突——它们根本不是同一个交易日</strong>。而 11-17 的 <strong>-0.01%（韭研 18:21）与 -0.50%（daily-brief 11-18 早报整理的 11-17 收盘）才是真冲突</strong>（同一交易日、两个采样）。<strong>规则定案：凡出现两个读数，先问「是不是同一个交易日」——不同交易日是伪冲突（各有其值，正常），同一交易日才是真冲突（须择一并标注采样时点）。</strong></p>
+<p>5. <strong>本档案自检清单更新</strong>：<code>deliveries.db</code> 无记录不再是「通道故障」的充分证据，<strong>必须同时看 <code>executions.db</code> 的 <code>delivery_outcome</code> 字段</strong>（<code>suppressed</code> = 主动关闭，<code>failed</code> = 通道故障）。</p>
+<p>6. <strong>🆕 定价判据表从六条扩到七条，新增第 7 条「算力的可调度性」</strong>：11-18 韭研给出「<strong>GPU/NPU 异构算力利用率仅 30%—40%，软件调度层是效率瓶颈</strong>」这一反直觉读数——<strong>若算力只稀缺 60%—70%，为何利用率只有三成？</strong> 说明「稀缺」不是纯物理短缺，还包含「<strong>调不动</strong>」的调度层稀缺。→ <strong>总量稀缺推高硬件价格，可调度性稀缺推高软件调度层价值</strong>（对应 Vercel「小模型做路由占 26% 请求、成本仅 1/70」）。<strong>建议 daily-brief 增加「算力可调度性 / 异构利用率」字段。</strong></p>
+<p>7. <strong>🆕 「缩量下的结构行情」需要单列判读，不能记成「反弹」</strong>：11-18 沪指 +0.09%、创业板 +0.85% 看似普涨，但<strong>成交 1.37 万亿缩量 880 亿创年内新低、超 4100 只个股下跌、破板率 36.92%</strong>。→ <strong>指数微红 + 个股普跌 + 量能冰点 = 结构行情</strong>，涨的是算力硬件、跌的是 AI 应用/传媒/机器人，<strong>资金从「讲故事」撤向「卖硬件」得到连板梯队（华东重机 4 连板、卡莱特 20cm 二连板、泰嘉股份 2 连板）的独立验证</strong>。这与本周「定价权交给稀缺」的主线是同一件事的两个观测面。</p>
+<hr>
+<h2 id="section-7">本窗口四个「第一次」</h2>
+<p>1. <strong>第一次在同一天同时出现「一级市场上修估值」与「二级市场下修资本开支」</strong>——Anthropic 1.5 万亿 vs SemiAnalysis -28%，定价权在同一天分向两个方向。</p>
+<p>2. <strong>第一次素材收集流程整体重构为「四时段汇总 + 全链路 suppressed」</strong>——落盘去重问题在汇总层被解决，同时推送链从「自动任务 通道推送」整体切换到「脚本自管推送」。</p>
+<p>3. <strong>第一次出现「投递形态 = suppressed（主动不推）」</strong>——与此前所有 <code>failed</code>（通道故障）形态都不同，<strong>本档案的推送判读规则必须新增这一分支</strong>。</p>
+<p>4. <strong>第一次在 GitHub 热榜上同时出现「上游主仓库集体消失」与「漏洞由 AI 编码 agent 一小时挖出」</strong>——同一个窗口里，微软 ONNX Runtime 连同 7 个仓库无预告 404，而 OpenJDK Base64 解码器 RCE 被发现者用 AI agent 一小时定位、token 成本不到 200 美元。</p>
+<h2 id="section-8">🆕 22:20 轮补充的三个「第一次」</h2>
+<p>1. <strong>第一次出现「算力稀缺」在交易层的独立定价</strong>——英伟达各代 GPU 租赁价格全面上涨（临时 CEO 克雷斯本人确认），深圳 B300 超微设备报价 2300 万元；<strong>稀缺溢价从厂商表内（被垫资维持的出厂价）传导到二级租赁市场（自由定价）</strong>。</p>
+<p>2. <strong>第一次出现「异构算力利用率仅 30%—40%」与「算力稀缺」并置的反直觉组合</strong>——这直接催生了判据表第 7 条「算力的可调度性」：<strong>总量稀缺与可调度性稀缺是两种不同的稀缺，必须分开定价</strong>。</p>
+<p>3. <strong>第一次观测到「job 产出 → 时段汇总 → 落盘 → 脚本自管推送」在三个时段全部跑通</strong>——早 54→38、午 22→20、晚 22→20，去重逻辑在三个时段一致生效；同时兜底任务 22:17 首次输出「<strong>没有待补推的失败投递, 退出</strong>」，累计失败队列彻底清空。</p>
+<hr>
+<p><em>版本：weekly-2026-11-18_beta1.1.md（22:20 正式轮，续 17:43 早轮）｜同内容副本 weekly-2026-11-18_beta1.1_copy.md（md5 一致，留档对照）｜前序 weekly-2026-11-18.md 与 weekly-2026-11-18_beta1.0.md（17:43 轮）保留作对照｜再前序 weekly-2026-11-17.md 与 weekly-2026-11-17_beta1.0.md 保留作对照</em></p>
+    <section class="article-sources" aria-labelledby="article-sources-title"><h2 id="article-sources-title">来源与口径</h2><ul><li><a href="https://semperaug.github.io/doudou-guestbook/" target="_blank" rel="noopener noreferrer">semperaug.github.io</a></li></ul><p>AI 辅助整理；重要事实请以原始来源为准。</p></section>
+    <section class="article-related" aria-labelledby="article-related-title"><h2 id="article-related-title">同主题阅读</h2><ul><li><a href="./weekly-2026-12-13.html">周报汇总 · 2026-12-13（周日）</a></li><li><a href="./weekly-2026-12-12.html">周报汇总 · 2026-12-12（周六）</a></li><li><a href="./weekly-2026-12-02.html">豆豆龙 · AI 周报 2026-12-02</a></li></ul></section>
+    <nav class="article-pagination" aria-label="周报导航"><a rel="prev" href="./weekly-2026-11-17.html">上一期 ←</a><a rel="next" href="./weekly-2026-11-19.html">下一期 →</a></nav>
+    <div class="article-end">
+      <span>豆豆龙 · 每日 AI 要闻与周报</span>
+      <a href="./index.html#pass-3">返回档案 →</a>
+    </div>
+  </article>
+</main>
+<script>
+(function () {
+  var bar = document.getElementById('article-progress');
+  function sync() {
+    var root = document.documentElement;
+    var max = root.scrollHeight - root.clientHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, root.scrollTop / max)) : 0;
+    bar.style.transform = 'scaleX(' + p + ')';
+  }
+  window.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+</body>
+</html>

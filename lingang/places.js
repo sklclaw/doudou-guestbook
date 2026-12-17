@@ -1,0 +1,172 @@
+export const places = [
+  {
+    "id": "metro",
+    "number": "01",
+    "name": "滴水湖地铁站",
+    "short": "地铁站",
+    "english": "DISHUI LAKE METRO",
+    "category": "交通起点 · 15 分钟",
+    "icon": "navigation",
+    "address": "临港新片区滴水湖商圈",
+    "position": [
+      0,
+      3,
+      700
+    ],
+    "lead": "从城市轨道，切入湖城尺度。",
+    "description": "16 号线滴水湖站是认识临港的方便起点，周边道路宽阔，建筑分布疏朗。",
+    "fact": "轨道交通",
+    "area": "临港新城",
+    "source": "https://www.shlingang.gov.cn/",
+    "sourceLabel": "查看官方资料 ↗",
+    "content": "<div class=\"editorial-quote\">从城市轨道，切入湖城尺度。<span>DISHUI LAKE METRO</span></div><div class=\"small-heading\">在这里慢下来</div><ul class=\"reading-list\"><li>先确认公交、骑行或打车方案。</li><li>从站点步行即可接近滴水湖北岸。</li><li>临港跨度较大，不建议全程靠步行。</li></ul><p class=\"detail-note\">路线、建筑体量与开放信息为编辑整理，出行前请以官方公告为准。</p>",
+    "next": "pier",
+    "previous": null
+  },
+  {
+    "id": "pier",
+    "number": "02",
+    "name": "滴水湖北岸",
+    "short": "北岸码头",
+    "english": "NORTH SHORE OF DISHUI LAKE",
+    "category": "滨水漫步 · 30 分钟",
+    "icon": "landmark",
+    "address": "滴水湖北岸",
+    "position": [
+      0,
+      3,
+      500
+    ],
+    "lead": "先看湖，再看城。",
+    "description": "北岸码头适合作为认识滴水湖的第一站，湖面、步道和远处建筑共同形成新城界面。",
+    "fact": "城市湖泊",
+    "area": "临港新城",
+    "source": "https://www.shlingang.gov.cn/",
+    "sourceLabel": "查看官方资料 ↗",
+    "content": "<div class=\"editorial-quote\">先看湖，再看城。<span>NORTH SHORE OF DISHUI LAKE</span></div><div class=\"small-heading\">在这里慢下来</div><ul class=\"reading-list\"><li>沿湖岸步道慢慢走一段。</li><li>晴天注意防晒，水边风通常更大。</li><li>这里适合作为骑行路线的休息点。</li></ul><p class=\"detail-note\">路线、建筑体量与开放信息为编辑整理，出行前请以官方公告为准。</p>",
+    "next": "maritime",
+    "previous": "metro"
+  },
+  {
+    "id": "maritime",
+    "number": "03",
+    "name": "中国航海博物馆",
+    "short": "航海博物馆",
+    "english": "CHINA MARITIME MUSEUM",
+    "category": "文化展览 · 60 分钟",
+    "icon": "landmark",
+    "address": "临港新城申港大道 197 号",
+    "position": [
+      -650,
+      3,
+      80
+    ],
+    "lead": "一艘船，装下海洋文明。",
+    "description": "中国航海博物馆以船舶、航海技术与海洋文化为主题，是临港重要的公共文化地标。",
+    "fact": "航海文化",
+    "area": "临港新城",
+    "source": "https://www.mmuse.org.cn/",
+    "sourceLabel": "查看官方资料 ↗",
+    "content": "<div class=\"editorial-quote\">一艘船，装下海洋文明。<span>CHINA MARITIME MUSEUM</span></div><div class=\"small-heading\">在这里慢下来</div><ul class=\"reading-list\"><li>留出至少一小时看展。</li><li>博物馆开放与预约规则以官方公告为准。</li><li>从北岸到馆建议骑行或短途打车。</li></ul><p class=\"detail-note\">路线、建筑体量与开放信息为编辑整理，出行前请以官方公告为准。</p>",
+    "next": "astronomy",
+    "previous": "pier"
+  },
+  {
+    "id": "astronomy",
+    "number": "04",
+    "name": "上海天文馆",
+    "short": "天文馆",
+    "english": "SHANGHAI ASTRONOMY MUSEUM",
+    "category": "科普展览 · 60 分钟",
+    "icon": "landmark",
+    "address": "临港大道 380 号",
+    "position": [
+      580,
+      3,
+      -120
+    ],
+    "lead": "把视线，从湖面移向宇宙。",
+    "description": "上海天文馆建筑本身就像一段宇宙旅程，适合与航海博物馆组成文化双馆路线。",
+    "fact": "天文科普",
+    "area": "临港新城",
+    "source": "https://www.sstm-sam.org.cn/",
+    "sourceLabel": "查看官方资料 ↗",
+    "content": "<div class=\"editorial-quote\">把视线，从湖面移向宇宙。<span>SHANGHAI ASTRONOMY MUSEUM</span></div><div class=\"small-heading\">在这里慢下来</div><ul class=\"reading-list\"><li>提前查看预约与入场时段。</li><li>建筑外观和螺旋体量是拍照重点。</li><li>两馆之间建议预留交通时间。</li></ul><p class=\"detail-note\">路线、建筑体量与开放信息为编辑整理，出行前请以官方公告为准。</p>",
+    "next": "avenue",
+    "previous": "maritime"
+  },
+  {
+    "id": "avenue",
+    "number": "05",
+    "name": "临港大道",
+    "short": "临港大道",
+    "english": "LINGANG AVENUE",
+    "category": "城市界面 · 20 分钟",
+    "icon": "landmark",
+    "address": "临港大道沿线",
+    "position": [
+      420,
+      3,
+      420
+    ],
+    "lead": "宽路、绿带与新城天际线。",
+    "description": "临港大道展示了新城的规划尺度：宽阔道路、绿化带和分散的现代建筑群。",
+    "fact": "新城主干道",
+    "area": "临港新城",
+    "source": "https://www.shlingang.gov.cn/",
+    "sourceLabel": "查看官方资料 ↗",
+    "content": "<div class=\"editorial-quote\">宽路、绿带与新城天际线。<span>LINGANG AVENUE</span></div><div class=\"small-heading\">在这里慢下来</div><ul class=\"reading-list\"><li>适合乘车观察城市界面。</li><li>步行请走人行道和指定过街设施。</li><li>这里不是传统古镇，防晒与补水更重要。</li></ul><p class=\"detail-note\">路线、建筑体量与开放信息为编辑整理，出行前请以官方公告为准。</p>",
+    "next": "nanhuizui",
+    "previous": "astronomy"
+  },
+  {
+    "id": "nanhuizui",
+    "number": "06",
+    "name": "南汇嘴观海公园",
+    "short": "南汇嘴",
+    "english": "NANHUIZUI COASTAL PARK",
+    "category": "看海收尾 · 40 分钟",
+    "icon": "landmark",
+    "address": "临港滴水湖以南",
+    "position": [
+      0,
+      3,
+      -800
+    ],
+    "lead": "湖的尽头，是海风。",
+    "description": "南汇嘴观海公园位于长江与钱塘江入海汇合区域，适合作为临港路线的开阔收尾。",
+    "fact": "滨海公园",
+    "area": "临港新城",
+    "source": "https://www.shlingang.gov.cn/",
+    "sourceLabel": "查看官方资料 ↗",
+    "content": "<div class=\"editorial-quote\">湖的尽头，是海风。<span>NANHUIZUI COASTAL PARK</span></div><div class=\"small-heading\">在这里慢下来</div><ul class=\"reading-list\"><li>海边风大，建议带一件外套。</li><li>留意天气与现场开放提示。</li><li>回程提前安排车辆，避免夜间滞留。</li></ul><p class=\"detail-note\">路线、建筑体量与开放信息为编辑整理，出行前请以官方公告为准。</p>",
+    "next": "finish",
+    "previous": "avenue"
+  },
+  {
+    "id": "finish",
+    "number": "07",
+    "name": "春花秋色公园",
+    "short": "春花秋色",
+    "english": "SPRING & AUTUMN PARK",
+    "category": "绿地慢行 · 30 分钟",
+    "icon": "landmark",
+    "address": "临港新城西侧",
+    "position": [
+      -720,
+      3,
+      -500
+    ],
+    "lead": "在花与树之间，结束湖城漫步。",
+    "description": "春花秋色公园为大尺度绿地路线提供柔软收尾，适合季节性地观察临港的植物与公共空间。",
+    "fact": "城市公园",
+    "area": "临港新城",
+    "source": "https://www.shlingang.gov.cn/",
+    "sourceLabel": "查看官方资料 ↗",
+    "content": "<div class=\"editorial-quote\">在花与树之间，结束湖城漫步。<span>SPRING & AUTUMN PARK</span></div><div class=\"small-heading\">在这里慢下来</div><ul class=\"reading-list\"><li>公园范围较大，按体力选择入口。</li><li>春秋季体验通常更舒适。</li><li>返程前确认末班公共交通。</li></ul><p class=\"detail-note\">路线、建筑体量与开放信息为编辑整理，出行前请以官方公告为准。</p>",
+    "next": null,
+    "previous": "nanhuizui"
+  }
+];
+
+export const arrivalGuide = "<div class=\"arrival-entry\"><strong>地铁到达</strong><span class=\"metro-lines\">16 号线 · 滴水湖站</span><p>站点位于滴水湖北侧。湖区跨度大，建议组合地铁、公交、骑行与短途打车。</p></div><div class=\"arrival-entry\"><strong>推荐方式</strong><span class=\"metro-lines\">骑行 / 自驾 · 分站游览</span><p>本路线为文化地标串联示意，不是连续步行路线。滴水湖、两馆、南汇嘴之间请预留交通时间。</p></div>";

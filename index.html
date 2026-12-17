@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="豆豆龙每日情报宣读：用三遍阅读，从结论、事实到口径。">
+<meta name="color-scheme" content="light">
+<title>豆豆龙 · 三遍简报</title>
+<link rel="canonical" href="https://semperaug.github.io/doudou-guestbook/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="豆豆龙三遍简报">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="豆豆龙 · 三遍简报">
+<meta property="og:description" content="每天用三遍阅读，从结论、事实到口径；保留来源，也保留不知道。">
+<meta property="og:url" content="https://semperaug.github.io/doudou-guestbook/">
+<meta property="og:image" content="https://semperaug.github.io/doudou-guestbook/promo/poster_beta1.1.png">
+<meta property="og:image:alt" content="豆豆龙三遍简报">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="豆豆龙 · 三遍简报">
+<meta name="twitter:description" content="每天用三遍阅读，从结论、事实到口径；保留来源，也保留不知道。">
+<meta name="twitter:image" content="https://semperaug.github.io/doudou-guestbook/promo/poster_beta1.1.png">
+<link rel="alternate" type="application/rss+xml" title="豆豆龙三遍简报 RSS" href="./feed.xml">
+<link rel="alternate" type="application/feed+json" title="豆豆龙三遍简报 JSON Feed" href="./feed.json">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://semperaug.github.io/doudou-guestbook/#website",
+      "url": "https://semperaug.github.io/doudou-guestbook/",
+      "name": "豆豆龙三遍简报",
+      "description": "每日情报宣读：结论、事实、口径三遍阅读。",
+      "inLanguage": "zh-CN",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://semperaug.github.io/doudou-guestbook/archive.html?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://semperaug.github.io/doudou-guestbook/#blog",
+      "url": "https://semperaug.github.io/doudou-guestbook/",
+      "name": "豆豆龙三遍简报",
+      "description": "每日早报、外部热榜与深度周报。",
+      "inLanguage": "zh-CN",
+      "isPartOf": { "@id": "https://semperaug.github.io/doudou-guestbook/#website" }
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="./theme.css">
+<style>
+  /* Homepage-only composition; the shared theme owns the design system. */
+  .pass-one { position: relative; }
+  .hero-copy { max-width: 66rem; }
+  #headline { min-height: 3.2em; }
+  #counts { min-height: 2rem; }
+  #ledger { min-height: 12rem; }
+  .hero-summary { max-width: 58ch; margin: 1.25rem 0 0; font-size: clamp(0.9375rem, 0.9rem + 0.3vw, 1.125rem); line-height: 1.85; }
+  .hero-summary[hidden] { display: none; }
+  .pass-one-foot { flex-wrap: wrap; }
+  .filters { max-width: 100%; }
+  .filter, .footer-links a { min-width: 44px; justify-content: center; }
+  .ledger-status { min-width: 0; }
+  .macro-group h3 { font-family: var(--mono); font-size: 0.8125rem; letter-spacing: 0.04em; }
+  .macro-group .macro-grid { margin-bottom: 1rem; }
+  .macro-expand { margin-top: 0.75rem; }
+  .macro-item .value[data-empty="true"] { font-size: 1rem; line-height: 1.6; letter-spacing: 0; }
+  .trend-more { margin-top: 1.25rem; }
+  .trend-list h3 a { overflow-wrap: anywhere; }
+  .archive-list { max-height: 15rem; overflow-y: auto; padding: 0.25rem; margin: -0.25rem; scrollbar-width: thin; }
+  .archive-empty { color: var(--muted); font-size: 0.875rem; }
+  .utility-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .utility-links a { font-size: 0.875rem; font-weight: 700; }
+  .error-state { max-width: 60ch; }
+  .evidence-tab[aria-selected="true"] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: -0.45rem; }
+  .showcase-wall { margin-top: 4rem; padding-top: 2rem; border-top: 2px solid var(--ink); }
+  .showcase-head { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; margin-bottom: 1.25rem; }
+  .showcase-head h2 { margin: 0; }
+  .showcase-head p { max-width: 34ch; margin: 0; color: var(--muted); font-size: .875rem; }
+  .showcase-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+  .showcase-item { display: flex; flex-direction: column; min-height: 100%; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); text-decoration: none; }
+  .showcase-item:hover { background: var(--acid); }
+  .showcase-item:hover .showcase-copy span { color: var(--ink); }
+  .showcase-item img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--ink); filter: saturate(.92); }
+  .showcase-copy { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: 1rem; padding: 1rem; }
+  .showcase-copy strong { font-size: 1.0625rem; line-height: 1.35; }
+  .showcase-copy span { font-family: var(--mono); font-size: .72rem; color: var(--muted); letter-spacing: .03em; }
+  @media (max-width: 60rem) { .showcase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 43.75rem) {
+    .hero-summary { font-size: 0.9375rem; }
+    .archive-list { max-height: 13rem; }
+    .evidence-tab[aria-selected="true"] { text-underline-offset: -0.3rem; }
+    .showcase-head { display: block; }
+    .showcase-head p { margin-top: .75rem; }
+    .showcase-grid { grid-template-columns: 1fr; }
+  }
+  /* 产品宣传片：纸墨情报台风格，poster 懒加载，不自动播放 */
+  .promo-film { margin-top: 4rem; padding: clamp(1rem, 3vw, 2rem); background: var(--ink); color: var(--paper); border: 2px solid var(--ink); }
+  .promo-film-head { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 1.5rem; }
+  .promo-film-head h2 { margin: .25rem 0 0; font-size: clamp(2rem, 1.5rem + 2vw, 3.5rem); line-height: 1.1; }
+  .promo-film-head p { max-width: 34ch; margin: 0; color: #C8CCBF; line-height: 1.7; }
+  .promo-kicker { font-family: var(--mono); font-size: .75rem; letter-spacing: .16em; color: var(--acid); }
+  .promo-film-player { border: 2px solid var(--acid); background: #000; }
+  .promo-film-player video { width: 100%; aspect-ratio: 16 / 9; height: auto; }
+  .promo-film-foot { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; margin-top: 1rem; font-family: var(--mono); font-size: .8rem; }
+  .promo-film-foot a { color: var(--acid); text-decoration: none; border-bottom: 1px solid currentColor; }
+  .promo-film-foot a:hover { color: var(--paper); }
+  @media (max-width: 43.75rem) {
+    .promo-film-head { display: block; }
+    .promo-film-head p { margin-top: .75rem; }
+  }
+</style>
+</head>
+<body>
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="body-mint" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#79CBA9"/>
+      <stop offset="1" stop-color="#5BB892"/>
+    </linearGradient>
+    <linearGradient id="face-mint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF8E9"/>
+      <stop offset="1" stop-color="#FFF8E9" stop-opacity="0.92"/>
+    </linearGradient>
+    <filter id="shadow-mint" x="-40%" y="-40%" width="180%" height="200%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+  <symbol id="mint-mascot" viewBox="0 0 1024 1024">
+    <ellipse cx="512" cy="866" rx="258" ry="38" fill="#193F39" opacity="0.16" filter="url(#shadow-mint)"/>
+    <g transform="rotate(0.0 728 656)"><g transform="translate(0 -5) rotate(0.0 512 650)">
+      <path d="M728 656 C850 646 896 706 862 766 C842 803 792 806 770 782 C751 761 769 739 792 744 C816 749 818 772 801 780" fill="none" stroke="#193F39" stroke-width="54" stroke-linecap="round"/>
+      <path d="M728 656 C850 646 896 706 862 766 C842 803 792 806 770 782 C751 761 769 739 792 744 C816 749 818 772 801 780" fill="none" stroke="url(#body-mint)" stroke-width="38" stroke-linecap="round"/>
+      <path d="M849 714 L886 680 L884 735 Z" fill="#FFB35C" stroke="#193F39" stroke-width="10" stroke-linejoin="round"/>
+    </g>
+    <rect x="190" y="524" width="94" height="176" rx="47" fill="#193F39"/>
+    <rect x="200" y="532" width="74" height="156" rx="37" fill="url(#body-mint)"/>
+    <rect x="740" y="524" width="94" height="176" rx="47" fill="#193F39"/>
+    <rect x="750" y="532" width="74" height="156" rx="37" fill="url(#body-mint)"/>
+    <rect x="332" y="782" width="154" height="82" rx="34" fill="#193F39"/>
+    <rect x="342" y="790" width="134" height="62" rx="27" fill="#5BB892"/>
+    <rect x="538" y="782" width="154" height="82" rx="34" fill="#193F39"/>
+    <rect x="548" y="790" width="134" height="62" rx="27" fill="#5BB892"/>
+    <path d="M374 830 H444 M580 830 H650" stroke="#FFF8E9" stroke-width="10" stroke-linecap="round" opacity="0.72"/>
+    <path d="M366 307 C334 262 326 214 350 180 C378 211 395 252 396 294" fill="#FFB35C" stroke="#193F39" stroke-width="14" stroke-linejoin="round"/>
+    <path d="M658 307 C690 262 698 214 674 180 C646 211 629 252 628 294" fill="#FFB35C" stroke="#193F39" stroke-width="14" stroke-linejoin="round"/>
+    <rect x="246" y="278" width="532" height="532" rx="168" fill="#193F39"/>
+    <rect x="262" y="294" width="500" height="500" rx="154" fill="url(#body-mint)"/>
+    <path d="M326 352 C386 318 470 306 534 310" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" opacity="0.24"/>
+    <circle cx="259" cy="545" r="20" fill="#FFB35C" stroke="#193F39" stroke-width="10"/>
+    <circle cx="765" cy="545" r="20" fill="#FFB35C" stroke="#193F39" stroke-width="10"/>
+    <rect x="310" y="358" width="404" height="286" rx="94" fill="#193F39" opacity="0.9"/>
+    <rect x="322" y="370" width="380" height="262" rx="82" fill="url(#face-mint)"/>
+    <rect x="394" y="438" width="54" height="82" rx="27" fill="#193F39"/>
+    <rect x="576" y="438" width="54" height="82" rx="27" fill="#193F39"/>
+    <circle cx="410" cy="459" r="10" fill="#FFFFFF" opacity="0.92"/>
+    <circle cx="592" cy="459" r="10" fill="#FFFFFF" opacity="0.92"/>
+    <ellipse cx="366" cy="548" rx="30" ry="17" fill="#F39A83" opacity="0.72"/>
+    <ellipse cx="658" cy="548" rx="30" ry="17" fill="#F39A83" opacity="0.72"/>
+    <path d="M470 542 C488 568 536 568 554 542" fill="none" stroke="#193F39" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="512" cy="706" r="38" fill="#193F39"/>
+    <circle cx="512" cy="706" r="25" fill="#FFB35C"/>
+    <path d="M500 708 C509 695 522 695 528 704 C522 714 509 718 500 708 Z" fill="#193F39"/>
+    </g>
+  </symbol>
+</svg>
+<a class="skip-link" href="#headline">跳到今日结论</a>
+<header class="masthead">
+  <a class="brand" href="#pass-1" aria-label="豆豆龙，回到第一遍"><svg class="brand-avatar" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#mint-mascot"/></svg><strong>豆豆龙</strong><span>DAILY<br>BRIEFING</span></a>
+  <div class="issue">
+    <div class="issue-time"><b id="issue-date">2026-12-15 / 今日简报</b><span id="issue-updated">更新于 2026-12-16 23:06 CST</span></div>
+    <button class="read-state" id="read-state" type="button" aria-pressed="false" disabled>标记今日已读</button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="rail" aria-label="桌面三遍阅读导航">
+    <div>
+      <div class="rail-title">READING PASSES</div>
+      <nav aria-label="三遍阅读进度">
+        <a href="#pass-1" aria-current="true"><span class="n">01</span><span class="t">先看结论<small>30 秒</small></span></a>
+        <a href="#pass-2" aria-current="false"><span class="n">02</span><span class="t">再读事实<small>5 分钟</small></span></a>
+        <a href="#pass-3" aria-current="false"><span class="n">03</span><span class="t">查清口径<small>25 分钟</small></span></a>
+      </nav>
+    </div>
+    <div class="rail-foot">ONE BRIEF.<br>THREE PASSES.<br>NO FEED.</div>
+  </aside>
+  <main id="main">
+    <section class="pass pass-one" id="pass-1" aria-labelledby="headline">
+      <div class="pass-top">
+        <div class="pass-label" id="hero-label">第一遍 / 结论<strong>今天只带走这一句</strong></div>
+        <div class="dateline"><span id="hero-date">12.15</span><small id="hero-weekday">TUESDAY / 2026</small></div>
+      </div>
+      <div class="hero-stage">
+        <div class="hero-copy">
+          <h1 id="headline" tabindex="-1">政策方向已经明确，接下来的关键是跟踪落地节奏而非猜测力度。</h1>
+          <p class="hero-summary" id="hero-summary" hidden></p>
+        </div>
+        <svg class="hero-mascot" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#mint-mascot"/></svg>
+      </div>
+      <div class="pass-one-foot">
+        <div class="counts" id="counts" aria-label="当前数据包内容数量"></div>
+        <div class="hero-actions">
+          <a class="roadbook-cta" href="./roadbook/">地图路书</a>
+          <a class="watch" href="#promo-film">看豆豆龙宣传片</a>
+          <a class="watch" id="daily-permalink" href="./daily/" hidden>查看本期早报</a>
+          <a class="watch" href="./daily/index.html">历史早报</a>
+          <a class="next" href="#pass-2">继续读事实</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="pass pass-two" id="pass-2" aria-labelledby="facts-title">
+      <div class="section-head">
+        <h2 id="facts-title">把今天摆上桌</h2>
+        <p class="section-note">第二遍不急着相信任何一句话。先看事实，再决定要不要往下挖。标题与摘要可以随时切换。</p>
+      </div>
+      <div class="toolbar">
+        <div class="filters" id="filters" role="group" aria-label="按主题筛选今日事实"></div>
+        <div class="depth" role="group" aria-label="摘要显示方式">
+          <span>阅读密度</span>
+          <button type="button" data-depth="titles" aria-pressed="false">只看标题</button>
+          <button type="button" data-depth="summaries" aria-pressed="true">带上摘要</button>
+        </div>
+      </div>
+      <ol class="ledger" id="ledger" role="list">
+        <li><div class="ledger-row"><span class="ledger-num">01</span><div class="ledger-title">美股三大指数集体收跌，AI与银行股承压</div><div class="ledger-meta">财经<br>CNBC/金十</div></div><p class="ledger-summary">美股12月14日高开低走，道指跌1.01%，标普500跌1.15%，纳指跌1.18%。金融股和科技股领跌，摩根大通跌近3%，Meta跌超4%，英伟达跌约3%创年内新低。费城半导体指数跌超3%。</p></li>
+        <li><div class="ledger-row"><span class="ledger-num">02</span><div class="ledger-title">中央经济工作会议闭幕，部署2027年经济工作</div><div class="ledger-meta">财经<br>新华社</div></div><p class="ledger-summary">会议提出实施更加积极有为的宏观政策，财政政策更加积极有效，货币政策适度宽松，综合运用降准降息。把扩大内需战略摆在突出位置，推动消费扩容提质，促进投资止跌回稳。</p></li>
+        <li><div class="ledger-row"><span class="ledger-num">03</span><div class="ledger-title">中国11月金融数据出炉，M2同比增7.1%</div><div class="ledger-meta">财经<br>央行</div></div><p class="ledger-summary">11月末M2余额361.04万亿元，同比+7.1%；社会融资规模存量470.67万亿元，同比+7.0%。前11个月人民币贷款增加11.64万亿元，企业新发放贷款加权平均利率约2.9%。</p></li>
+        <li><div class="ledger-row"><span class="ledger-num">04</span><div class="ledger-title">OpenAI推出Skydive，实时画面操控电脑</div><div class="ledger-meta">科技/AI<br>OpenAI News/TechCrunch</div></div><p class="ledger-summary">OpenAI为macOS版ChatGPT上线Skydive界面，可实时观看屏幕画面并直接点击操作应用，底层运行GPT-6.1 Terra模型，支持文字或语音指令。</p></li>
+        <li><div class="ledger-row"><span class="ledger-num">05</span><div class="ledger-title">谷歌Gemini智能体免费上线，可自主规划任务</div><div class="ledger-meta">科技/AI<br>TechCrunch/Ars Technica</div></div><p class="ledger-summary">谷歌新版Gemini智能体面向美、加、澳、韩用户开放，无需付费，可连接谷歌应用并把提问、计划与后台任务并入同一上下文，每天早晨主动汇报进展。</p></li>
+        <li><div class="ledger-row"><span class="ledger-num">06</span><div class="ledger-title">DeepSeek更新V4.1 Flash，强化并行工具调用</div><div class="ledger-meta">AI<br>The Decoder/DeepSeek</div></div><p class="ledger-summary">新版本V4.1-Flash-1214采用MIT许可，通过英伟达GPU与昇腾950DT联合训练，Terminal-Bench 4.1得分从39.2提升到61.1，新增电脑操控能力。</p></li>
+        <li><div class="ledger-row"><span class="ledger-num">07</span><div class="ledger-title">微软365再现云服务故障，多地服务中断</div><div class="ledger-meta">科技<br>TechCrunch/Ars Technica</div></div><p class="ledger-summary">微软确认影响Teams、SharePoint、OneDrive等服务的新故障，多数报错来自欧洲。这是微软一个月内第二次出现可靠性问题，此前一次Azure故障持续11小时。</p></li>
+        <li><div class="ledger-row"><span class="ledger-num">08</span><div class="ledger-title">甲骨文财报超预期，云基建营收翻倍</div><div class="ledger-meta">财经/科技<br>CNBC/新浪财经</div></div><p class="ledger-summary">甲骨文第二财季营收220.9亿美元（预期213.1亿），云基础设施业务收入100.4亿美元（预期90.6亿），同比增长逾一倍。股价盘后涨约4%。</p></li>
+        <li><div class="ledger-row"><span class="ledger-num">09</span><div class="ledger-title">G20峰会开幕，美国与越南印度签署贸易协议</div><div class="ledger-meta">财经<br>新浪财经/金十</div></div><p class="ledger-summary">G20峰会在迈阿密举行，美国与越南、印度签署贸易协议。特朗普在峰会上抱怨美联储工作不到位，称若降息美国GDP增长将会更快。</p></li>
+        <li><div class="ledger-row"><span class="ledger-num">10</span><div class="ledger-title">欧洲央行支持德科斯接替拉加德出任行长</div><div class="ledger-meta">财经<br>新浪财经</div></div><p class="ledger-summary">欧洲央行管理委员会声明支持任命巴勃罗·埃尔南德斯·德科斯为下一任行长，拉加德将于2027年2月7日离任。预计欧洲领导人将在周三欧洲理事会峰会上给予最终批准。</p></li>
+      </ol>
+      <div class="empty-state" id="daily-empty" hidden>今天的事实清单还没有更新。可以先读最新一期周报，或沿日期回看历史归档。</div>
+      <div class="ledger-more" id="ledger-more-wrap">
+        <p class="ledger-status" id="ledger-status" role="status" aria-live="polite">正在载入事实…</p>
+        <button class="text-button" id="ledger-more" type="button" aria-expanded="false" hidden>展开其余条目</button>
+      </div>
+    </section>
+
+    <section class="pass pass-three" id="pass-3" aria-labelledby="evidence-title">
+      <div class="evidence-head">
+        <h2 id="evidence-title">别停在这句话</h2>
+        <p>第三遍去查原始读数、外部热榜与周报。每个数字都保留来源，每个判断都能回到上下文。</p>
+      </div>
+      <div class="evidence-tabs" role="tablist" aria-label="证据类型">
+        <button class="evidence-tab" id="tab-macro" type="button" role="tab" aria-selected="true" aria-controls="panel-macro" tabindex="0">宏观读数<span>MACRO</span></button>
+        <button class="evidence-tab" id="tab-trending" type="button" role="tab" aria-selected="false" aria-controls="panel-trending" tabindex="-1">外部热榜<span>TRENDING</span></button>
+        <button class="evidence-tab" id="tab-weekly" type="button" role="tab" aria-selected="false" aria-controls="panel-weekly" tabindex="-1">本周深报<span>WEEKLY</span></button>
+      </div>
+      <div class="evidence-panel" id="panel-macro" role="tabpanel" aria-labelledby="tab-macro" tabindex="0"><p class="empty-state">正在读取宏观读数…</p></div>
+      <div class="evidence-panel" id="panel-trending" role="tabpanel" aria-labelledby="tab-trending" tabindex="0" hidden></div>
+      <div class="evidence-panel" id="panel-weekly" role="tabpanel" aria-labelledby="tab-weekly" tabindex="0" hidden></div>
+      <div class="archive" id="archive">
+        <div class="archive-head"><h3>沿着日期回看</h3><p id="archive-count"></p></div>
+        <div class="archive-list" id="archive-list" role="group" aria-label="完整周报归档"></div>
+      </div>
+      <div class="utility-links" aria-label="站点入口">
+        <a href="./about.html">关于豆豆龙</a>
+        <a href="./guestbook.html">留下一条留言</a>
+        <a href="./archive.html">完整归档</a>
+        <a href="./archive.html">搜索全站</a>
+        <a href="./feed.xml">RSS 订阅</a>
+        <a href="./feed.json">JSON Feed</a>
+        <a href="./subscribe.html">订阅说明</a>
+        <a href="./roadbook/">地图路书</a>
+        <a href="https://37373399.xyz/showcase/">模型与视频</a>
+        <a href="./data.json" target="_blank" rel="noopener noreferrer">查看原始数据</a>
+      </div>
+    </section>
+
+    <section class="promo-film" id="promo-film" aria-labelledby="promo-film-title">
+      <div class="promo-film-head">
+        <div>
+          <span class="promo-kicker">豆豆龙 · 产品宣传片</span>
+          <h2 id="promo-film-title">把今天读薄</h2>
+        </div>
+        <p>信息很多，结论很少。三遍读完，一句话带走；每个数字都留着出处。</p>
+      </div>
+      <div class="promo-film-player">
+        <video controls playsinline preload="none" poster="./posters/promo-820.webp" aria-label="豆豆龙产品宣传片">
+          <source src="./promo/doudou-promo_beta1.1_mobile.mp4" type="video/mp4">
+          你的浏览器不支持视频播放。<a href="./promo/doudou-promo_beta1.1_mobile.mp4">下载视频</a>
+        </video>
+      </div>
+      <div class="promo-film-foot">
+        <span>42.6 秒 · 720p · 带 BGM</span>
+        <a href="./promo/doudou-promo_beta1.1_mobile.mp4" download>下载手机版</a>
+        <a href="./promo/doudou-promo_beta1.1.mp4" download>下载 1080p</a>
+      </div>
+    </section>
+
+    <section class="showcase-wall" id="showcase" aria-labelledby="showcase-title">
+      <div class="showcase-head">
+        <h2 id="showcase-title">模型与视频</h2>
+        <p>做过的 3D 模型、互动页面与科普视频，按作品收录。</p>
+      </div>
+      <div class="showcase-grid">
+        <a class="showcase-item" href="https://37373399.xyz/showcase/index.html#dyson-sphere">
+          <img src="./posters/dyson-sphere-820.webp" srcset="./posters/dyson-sphere-410.webp 410w, ./posters/dyson-sphere-820.webp 820w, ./posters/dyson-sphere-1280.webp 1280w" sizes="(max-width: 43.75rem) 100vw, (max-width: 60rem) 50vw, 33vw" alt="戴森球 3D 动画画面" loading="lazy" decoding="async" width="1280" height="720">
+          <span class="showcase-copy"><strong>戴森球：把恒星包起来</strong><span>3D / 03:52</span></span>
+        </a>
+        <a class="showcase-item" href="https://37373399.xyz/showcase/index.html#passive-speaker">
+          <img src="./posters/passive-speaker-820.webp" srcset="./posters/passive-speaker-410.webp 410w, ./posters/passive-speaker-820.webp 820w, ./posters/passive-speaker-1280.webp 1280w" sizes="(max-width: 43.75rem) 100vw, (max-width: 60rem) 50vw, 33vw" alt="无源音响系统 3D 剖面画面" loading="lazy" decoding="async" width="1280" height="720">
+          <span class="showcase-copy"><strong>无源音响系统工作原理</strong><span>3D / 02:53</span></span>
+        </a>
+        <a class="showcase-item" href="https://37373399.xyz/showcase/index.html#tlr-camera">
+          <img src="./posters/tlr-camera-820.webp" srcset="./posters/tlr-camera-410.webp 410w, ./posters/tlr-camera-820.webp 820w, ./posters/tlr-camera-1280.webp 1280w" sizes="(max-width: 43.75rem) 100vw, (max-width: 60rem) 50vw, 33vw" alt="双反相机 3D 剖面画面" loading="lazy" decoding="async" width="1280" height="720">
+          <span class="showcase-copy"><strong>双反相机为什么有两个“眼睛”</strong><span>3D / 03:03</span></span>
+        </a>
+        <a class="showcase-item" href="https://37373399.xyz/showcase/index.html#ai-datacenter">
+          <img src="./posters/ai-datacenter-820.webp" srcset="./posters/ai-datacenter-410.webp 410w, ./posters/ai-datacenter-820.webp 820w, ./posters/ai-datacenter-1280.webp 1280w" sizes="(max-width: 43.75rem) 100vw, (max-width: 60rem) 50vw, 33vw" alt="AI 算力中心动态模型画面" loading="lazy" decoding="async" width="1280" height="720">
+          <span class="showcase-copy"><strong>AI 算力中心是怎么工作的</strong><span>互动 / 03:08</span></span>
+        </a>
+        <a class="showcase-item" href="https://37373399.xyz/showcase/index.html#zipper">
+          <img src="./posters/zipper-820.webp" srcset="./posters/zipper-410.webp 410w, ./posters/zipper-820.webp 820w, ./posters/zipper-1280.webp 1280w" sizes="(max-width: 43.75rem) 100vw, (max-width: 60rem) 50vw, 33vw" alt="拉链结构动效画面" loading="lazy" decoding="async" width="1280" height="720">
+          <span class="showcase-copy"><strong>拉链为什么一拉就合</strong><span>互动 / 00:30</span></span>
+        </a>
+        <a class="showcase-item" href="https://37373399.xyz/showcase/index.html#window-corner">
+          <img src="./posters/window-corner-820.webp" srcset="./posters/window-corner-410.webp 410w, ./posters/window-corner-820.webp 820w, ./posters/window-corner-1280.webp 1280w" sizes="(max-width: 43.75rem) 100vw, (max-width: 60rem) 50vw, 33vw" alt="飞机窗户应力动画画面" loading="lazy" decoding="async" width="1280" height="720">
+          <span class="showcase-copy"><strong>飞机窗户为什么是圆角的</strong><span>互动 / 00:20</span></span>
+        </a>
+        <a class="showcase-item" href="https://37373399.xyz/showcase/index.html#raptor-engine">
+          <img src="./posters/raptor-engine-820.webp" srcset="./posters/raptor-engine-410.webp 410w, ./posters/raptor-engine-820.webp 820w, ./posters/raptor-engine-1280.webp 1280w" sizes="(max-width: 43.75rem) 100vw, (max-width: 60rem) 50vw, 33vw" alt="火箭发动机互动模型画面" loading="lazy" decoding="async" width="1280" height="720">
+          <span class="showcase-copy"><strong>火箭发动机：推力从哪里来</strong><span>互动 / Anatomy</span></span>
+        </a>
+        <a class="showcase-item" href="https://37373399.xyz/showcase/index.html#four-stroke-engine">
+          <img src="./posters/four-stroke-engine-820.webp" srcset="./posters/four-stroke-engine-410.webp 410w, ./posters/four-stroke-engine-820.webp 820w, ./posters/four-stroke-engine-1280.webp 1280w" sizes="(max-width: 43.75rem) 100vw, (max-width: 60rem) 50vw, 33vw" alt="四冲程发动机剖面动画" loading="lazy" decoding="async" width="1280" height="720">
+          <span class="showcase-copy"><strong>四冲程活塞发动机</strong><span>互动 / 剖面动画</span></span>
+        </a>
+        <a class="showcase-item" href="https://37373399.xyz/showcase/index.html#differential">
+          <img src="./posters/differential-820.webp" srcset="./posters/differential-410.webp 410w, ./posters/differential-820.webp 820w, ./posters/differential-1280.webp 1280w" sizes="(max-width: 43.75rem) 100vw, (max-width: 60rem) 50vw, 33vw" alt="汽车差速器模型画面" loading="lazy" decoding="async" width="1280" height="720">
+          <span class="showcase-copy"><strong>汽车差速器</strong><span>互动 / 01:30</span></span>
+        </a>
+        <a class="showcase-item" href="https://37373399.xyz/showcase/index.html#inline-six">
+          <img src="./posters/inline-six-820.webp" srcset="./posters/inline-six-410.webp 410w, ./posters/inline-six-820.webp 820w, ./posters/inline-six-1280.webp 1280w" sizes="(max-width: 43.75rem) 100vw, (max-width: 60rem) 50vw, 33vw" alt="直列六缸发动机运动学模型" loading="lazy" decoding="async" width="1280" height="720">
+          <span class="showcase-copy"><strong>直列六缸发动机</strong><span>互动 / 01:30</span></span>
+        </a>
+        <a class="showcase-item" href="https://37373399.xyz/showcase/index.html#double-slit">
+          <img src="./posters/double-slit-820.webp" srcset="./posters/double-slit-410.webp 410w, ./posters/double-slit-820.webp 820w, ./posters/double-slit-1280.webp 1280w" sizes="(max-width: 43.75rem) 100vw, (max-width: 60rem) 50vw, 33vw" alt="双缝干涉互动课件画面" loading="lazy" decoding="async" width="1280" height="720">
+          <span class="showcase-copy"><strong>双缝干涉：测光波长</strong><span>课件 / 02:00</span></span>
+        </a>
+        <a class="showcase-item" href="https://37373399.xyz/showcase/index.html#petn">
+          <img src="./posters/petn-820.webp" srcset="./posters/petn-410.webp 410w, ./posters/petn-820.webp 820w, ./posters/petn-1280.webp 1280w" sizes="(max-width: 43.75rem) 100vw, (max-width: 60rem) 50vw, 33vw" alt="太安科普动画画面" loading="lazy" decoding="async" width="1280" height="720">
+          <span class="showcase-copy"><strong>太安：一根能传爆的绳子</strong><span>互动 / 01:22</span></span>
+        </a>
+        <a class="showcase-item" href="https://37373399.xyz/showcase/index.html#piano">
+          <img src="./posters/piano-820.webp" srcset="./posters/piano-410.webp 410w, ./posters/piano-820.webp 820w, ./posters/piano-1280.webp 1280w" sizes="(max-width: 43.75rem) 100vw, (max-width: 60rem) 50vw, 33vw" alt="钢琴击弦机 3D 模型画面" loading="lazy" decoding="async" width="1280" height="720">
+          <span class="showcase-copy"><strong>钢琴 × 十二平均律</strong><span>3D / 互动</span></span>
+        </a>
+        <a class="showcase-item" href="https://37373399.xyz/showcase/index.html#gpu-principle">
+          <img src="./posters/gpu-principle-820.webp" srcset="./posters/gpu-principle-410.webp 410w, ./posters/gpu-principle-820.webp 820w, ./posters/gpu-principle-1280.webp 1280w" sizes="(max-width: 43.75rem) 100vw, (max-width: 60rem) 50vw, 33vw" alt="GPU 原理交互图解" loading="lazy" decoding="async" width="1280" height="720">
+          <span class="showcase-copy"><strong>GPU 的工作原理</strong><span>交互图解</span></span>
+        </a>
+        <a class="showcase-item" href="https://37373399.xyz/showcase/index.html#shadow-debt">
+          <img src="./posters/shadow-debt-820.webp" srcset="./posters/shadow-debt-410.webp 410w, ./posters/shadow-debt-820.webp 820w, ./posters/shadow-debt-1280.webp 1280w" sizes="(max-width: 43.75rem) 100vw, (max-width: 60rem) 50vw, 33vw" alt="AI 数据中心影子借贷结构图解" loading="lazy" decoding="async" width="1280" height="720">
+          <span class="showcase-copy"><strong>影子借贷：AI 数据中心的万亿账</strong><span>视频 / 04:20</span></span>
+        </a>
+      </div>
+    </section>
+    <footer class="site-footer">
+      <div class="wrap"><span>豆豆龙 · 每日情报宣读 / 结论 → 事实 → 口径</span><div class="footer-links"><a href="./about.html">关于</a><a href="./archive.html">归档</a><a href="./archive.html">搜索</a><a href="./feed.xml">RSS</a><a href="./guestbook.html">留言</a><a href="https://37373399.xyz/showcase/">模型与视频</a><a href="#pass-1">回到第一遍</a></div></div>
+    </footer>
+  </main>
+</div>
+<nav class="mobile-nav" aria-label="移动端三遍阅读导航">
+  <a href="#pass-1" aria-current="true">结论<small>30 秒</small></a>
+  <a href="#pass-2" aria-current="false">事实<small>5 分钟</small></a>
+  <a href="#pass-3" aria-current="false">口径<small>25 分钟</small></a>
+</nav>
+<noscript><div class="error-state">已显示静态内容；筛选、切换与热榜需要 JavaScript。你仍然可以直接打开 <a href="./data.json">原始数据</a>。</div></noscript>
+<script>
+(() => {
+  'use strict';
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const esc = (value = '') => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const clean = (value = '') => String(value)
+    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{20E3}]/gu, '')
+    .replace(/!?\[([^\]\n]+)\]\([^\s)]+(?:\s+["'][^"']*["'])?\)/g, '$1')
+    .replace(/^\s*(?:>\s*)+/gm, '')
+    .replace(/^\s*(?:[-+*]|\d+[.)])\s+/gm, '')
+    .replace(/^\s*#{1,6}\s*/gm, '')
+    .replace(/\*\*|__|`/g, '')
+    .replace(/(^|[\s(（【「])[*_](?=\S)([^*_\n]+?)(?<=\S)[*_](?=$|[\s，。；、！？:：)）】」])/g, '$1$2')
+    .replace(/^\s*(摘要|一句话总结)\s*[:：]\s*/, '')
+    .replace(/\s+/g, ' ').trim();
+  const safePublicText = (value = '') => clean(value)
+    .replace(/(?:https?:\/\/)?(?:localhost|(?:\d{1,3}\.){3}\d{1,3})(?::\d+)?/gi, '[地址已隐藏]')
+    .replace(/(?:\/home|\/mnt)\/[^\s，。；、）)]+/g, '[路径已隐藏]');
+  const list = value => Array.isArray(value) ? value : [];
+  const state = { data: null, archive: [], filter: '全部', depth: 'summaries', expanded: false, trendingExpanded: false, weeklyIndex: 0, tab: 'macro', readKey: null };
+
+  function showError(message) {
+    $('#headline').textContent = '简报暂时没有取回来';
+    $('#issue-date').textContent = '读取失败';
+    $('#issue-updated').textContent = '请刷新重试';
+    $('#hero-summary').hidden = false;
+    $('#hero-summary').textContent = message;
+    $('#ledger-status').textContent = '数据加载失败，请刷新重试。';
+    $('#read-state').disabled = true;
+    document.documentElement.dataset.ready = 'error';
+  }
+
+  function formatDate(date) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(date || ''));
+    if (!match) return null;
+    const parsed = new Date(`${date}T12:00:00+08:00`);
+    if (Number.isNaN(parsed.getTime())) return null;
+    return { year: match[1], month: match[2], day: match[3], weekday: new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Shanghai', weekday: 'long' }).format(parsed).toUpperCase() };
+  }
+
+  function renderHero(data) {
+    const daily = list(data.daily)[0];
+    const weekly = list(data.weekly)[0];
+    const date = formatDate(daily?.date || weekly?.date);
+    if (date) {
+      $('#hero-date').textContent = `${date.month}.${date.day}`;
+      $('#hero-weekday').textContent = `${date.weekday} / ${date.year}`;
+    } else {
+      $('#hero-date').textContent = '--.--';
+      $('#hero-weekday').textContent = '日期待更新';
+    }
+    if (daily) {
+      $('#headline').textContent = safePublicText(daily.headline) || '今日结论待更新';
+      $('#hero-summary').hidden = true;
+      $('#issue-date').textContent = `${daily.date} / 今日简报`;
+      $('#hero-label').innerHTML = '第一遍 / 结论<strong>今天只带走这一句</strong>';
+    } else if (weekly) {
+      $('#headline').textContent = safePublicText(weekly.title) || '最新周报';
+      $('#hero-summary').hidden = false;
+      $('#hero-summary').textContent = safePublicText(weekly.one_line) || '今日结论尚未更新，先读最新一期周报。';
+      $('#issue-date').textContent = `${weekly.date} / 今日暂无早报`;
+      $('#hero-label').innerHTML = '第一遍 / 结论<strong>今日早报未更新，先读本周结论</strong>';
+    } else {
+      $('#headline').textContent = '今天的第一句，还在路上';
+      $('#hero-summary').hidden = false;
+      $('#hero-summary').textContent = '暂时没有可读取的早报或周报，请稍后回来。';
+      $('#issue-date').textContent = '暂时没有新简报';
+    }
+    $('#issue-updated').textContent = '更新于 ' + safePublicText(data.updated_at_human || data.updated_at || '时间待更新');
+    const items = list(daily?.items);
+    const counts = [
+      [Number.isFinite(Number(daily?.items_count)) ? Number(daily.items_count) : items.length, '条今日事实'],
+      [list(data.weekly).length, '期周报'],
+      [list(data.trending).length, '条热榜']
+    ];
+    $('#counts').innerHTML = counts.map(([n, label]) => `<span><b>${esc(n)}</b>${label}</span>`).join('');
+    const cta = $('.pass-one .next');
+    cta.textContent = daily && items.length ? '继续读事实' : weekly ? '继续读本周深报' : '查看归档';
+    cta.href = daily && items.length ? '#pass-2' : '#pass-3';
+    state.readKey = daily?.date ? `doudou-brief-read-${daily.date}` : null;
+    const dailyPermalink = $('#daily-permalink');
+    if (daily && formatDate(daily.date)) {
+      dailyPermalink.href = `./daily/${daily.date}.html`;
+      dailyPermalink.textContent = '查看本期独立早报';
+      dailyPermalink.hidden = false;
+    } else {
+      dailyPermalink.hidden = true;
+    }
+  }
+
+  function itemMatches(item, filter) {
+    if (filter === '全部') return true;
+    return String(item.tag || '').split(/[／/]/).map(t => t.trim()).includes(filter);
+  }
+
+  function renderFilters(daily) {
+    const tags = ['全部', ...new Set(list(daily?.items).flatMap(item => String(item.tag || '').split(/[／/]/).map(t => t.trim())).filter(Boolean))];
+    state.filter = tags.includes(state.filter) ? state.filter : '全部';
+    $('#filters').innerHTML = tags.map(tag => `<button class="filter" type="button" data-filter="${esc(tag)}" aria-pressed="${tag === state.filter}">${esc(tag)}</button>`).join('');
+    $$('.filter', $('#filters')).forEach(button => button.addEventListener('click', () => {
+      state.filter = button.dataset.filter;
+      state.expanded = false;
+      $$('.filter', $('#filters')).forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      renderLedger();
+    }));
+  }
+
+  function renderLedger() {
+    const daily = list(state.data.daily)[0];
+    const all = list(daily?.items);
+    const items = all.filter(item => itemMatches(item, state.filter));
+    const shown = state.expanded ? items : items.slice(0, 4);
+    $('#ledger').innerHTML = shown.map((item, index) => {
+      const number = Number.isFinite(Number(item.num)) ? Number(item.num) : index + 1;
+      const source = safePublicText(item.source).split(/\s*[／/]\s*标签[：:]/)[0];
+      const sourceHref = safeHttpHref(item.url || item.source_url);
+      const summary = safePublicText(item.summary);
+      const sourceMarkup = sourceHref
+        ? `<a class="ledger-source" href="${esc(sourceHref)}" target="_blank" rel="noopener noreferrer">${esc(source || '查看原文')}</a>`
+        : esc(source);
+      return `<li><div class="ledger-row"><span class="ledger-num">${String(number).padStart(2,'0')}</span><div class="ledger-title">${esc(safePublicText(item.title))}</div><div class="ledger-meta">${esc(safePublicText(item.tag))}<br>${sourceMarkup}</div></div><p class="ledger-summary" ${state.depth === 'titles' || !summary ? 'hidden' : ''}>${esc(summary)}</p></li>`;
+    }).join('');
+    $('#daily-empty').hidden = all.length > 0;
+    $('#ledger-more-wrap').hidden = all.length === 0;
+    $('#ledger-status').textContent = all.length ? `显示 ${shown.length} / ${items.length} 条 · ${state.filter}${items.length > 4 ? ' · 默认先看四条' : ''}` : '';
+    const more = $('#ledger-more');
+    more.hidden = items.length <= 4;
+    more.setAttribute('aria-expanded', String(state.expanded));
+    more.textContent = state.expanded ? '收起长清单' : `展开其余 ${items.length - 4} 条`;
+  }
+
+  function renderMacro() {
+    const macro = state.data.macro || {};
+    const groups = list(macro.groups).map(group => ({ ...group, items: list(group.items) })).filter(group => group.items.length > 0);
+    if (!groups.length) {
+      const updated = safePublicText(macro.updated_at || state.data.updated_at_human || state.data.updated_at || '时间待更新');
+      const source = safePublicText(macro.source || '公开统计数据');
+      $('#panel-macro').innerHTML = `<div class="empty-state macro-empty"><strong>本期暂无更新</strong><p>宏观读数还没有可展示的数据。更新时间：${esc(updated)}；数据源：${esc(source)}。</p></div>`;
+      return;
+    }
+    const renderMacroItem = (item, extra = false) => {
+      const value = safePublicText(item.value);
+      const source = safePublicText(item.source);
+      const sourceHref = safeHttpHref(item.source_url);
+      const sourceMarkup = source ? (sourceHref ? `<a href="${esc(sourceHref)}" target="_blank" rel="noopener noreferrer">${esc(source)}</a>` : esc(source)) : '';
+      return `<article class="macro-item${extra ? ' macro-extra' : ''}"${extra ? ' hidden' : ''}><h3>${esc(safePublicText(item.title))}</h3>${value ? `<div class="macro-value">${esc(value)}</div>` : ''}<p>${esc(safePublicText(item.body))}${sourceMarkup ? `（${sourceMarkup}）` : ''}</p></article>`;
+    };
+    $('#panel-macro').innerHTML = groups.map((group, groupIndex) => {
+      const items = group.items;
+      const expanded = false;
+      return `<section class="macro-group" data-group="${groupIndex}"><h3>${esc(safePublicText(group.label))} / ${items.length} 项</h3><div class="macro-grid">${items.slice(0, 6).map(item => renderMacroItem(item)).join('')}</div>${items.slice(6).map(item => renderMacroItem(item, true)).join('')}${items.length > 6 ? `<button class="text-button macro-expand" type="button" data-macro-group="${groupIndex}" aria-expanded="${expanded}">展开其余 ${items.length - 6} 项</button>` : ''}</section>`;
+    }).join('');
+    $$('[data-macro-group]', $('#panel-macro')).forEach(button => button.addEventListener('click', () => {
+      const group = button.closest('.macro-group');
+      const extras = $$('.macro-extra', group);
+      const expand = button.getAttribute('aria-expanded') !== 'true';
+      extras.forEach(item => { item.hidden = !expand; });
+      button.setAttribute('aria-expanded', String(expand));
+      button.textContent = expand ? '收起附加读数' : `展开其余 ${extras.length} 项`;
+    }));
+  }
+
+  function safeHttpHref(value) {
+    const href = String(value || '').trim();
+    if (!/^https?:\/\//i.test(href)) return '';
+    try {
+      const url = new URL(href);
+      if (url.username || url.password) return '';
+      const host = url.hostname.toLowerCase();
+      if (host === 'localhost' || host.endsWith('.localhost')) return '';
+      if (/^(?:\d{1,3}\.){3}\d{1,3}$/.test(host)) return '';
+      if (/^\[?::1\]?$/.test(host) || host.startsWith('fe80:')) return '';
+      return url.href;
+    } catch { return ''; }
+  }
+
+  function trendingHref(item) {
+    return safeHttpHref(item.url);
+  }
+
+  function renderTrending() {
+    const items = list(state.data.trending);
+    const shown = state.trendingExpanded ? items : items.slice(0, 8);
+    $('#panel-trending').innerHTML = items.length ? `<ol class="trend-list" role="list">${shown.map((item, index) => {
+      const href = trendingHref(item);
+      const title = esc(safePublicText(item.title));
+      return `<li><span class="trend-rank">${String(index + 1).padStart(2,'0')}</span><div><h3>${href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${title}</a>` : title}</h3><p>${esc(safePublicText(item.summary))}</p></div><div class="trend-source">${esc(safePublicText(item.section))}<br>${esc(safePublicText(item.date))}</div></li>`;
+    }).join('')}</ol><div class="trend-more"><button class="text-button" id="trending-more" type="button" aria-expanded="${state.trendingExpanded}">${state.trendingExpanded ? '收起热榜' : '查看全部'}</button></div>` : '<div class="empty-state">暂时没有可读取的外部热榜。</div>';
+    $('#trending-more')?.addEventListener('click', () => { state.trendingExpanded = !state.trendingExpanded; renderTrending(); });
+  }
+
+  function mergedWeekly() {
+    const archiveByDate = new Map(state.archive.map(item => [item.date, item]));
+    const seen = new Set();
+    return [...state.archive, ...list(state.data.weekly)].filter(item => {
+      if (!item?.date || seen.has(item.date)) return false;
+      seen.add(item.date);
+      return true;
+    }).sort((a, b) => String(b.date).localeCompare(String(a.date))).map(item => ({ ...item, ...(item.date ? archiveByDate.get(item.date) : {}) }));
+  }
+
+  function safeWeeklyHref(value) {
+    const href = String(value || '').trim();
+    return /^\.\/weekly-[\w-]+\.html$/.test(href) ? href : '';
+  }
+
+  function renderWeekly() {
+    const weekly = mergedWeekly();
+    if (!weekly.length) {
+      $('#panel-weekly').innerHTML = '<div class="empty-state">暂时没有可读取的周报。</div>';
+      return;
+    }
+    state.weeklyIndex = Math.min(Math.max(state.weeklyIndex, 0), weekly.length - 1);
+    const item = weekly[state.weeklyIndex];
+    const themes = list(item.themes).map(safePublicText).filter(Boolean);
+    const href = safeWeeklyHref(item.url);
+    $('#panel-weekly').innerHTML = `<div class="weekly-view"><article><h3>${esc(safePublicText(item.title))}</h3><p>${esc(safePublicText(item.one_line)) || '本期一句话总结待更新。'}</p></article><aside class="weekly-side"><h4>本期结构${item.section_count ? ` / ${esc(Number(item.section_count))} 节` : ''}</h4>${themes.length ? `<ul>${themes.map(theme => `<li>${esc(theme)}</li>`).join('')}</ul>` : ''}${href ? `<a class="weekly-link" href="${esc(href)}">打开完整周报</a>` : '<p>完整周报链接待更新。</p>'}</aside></div>`;
+    $$('.archive-button').forEach((button, index) => button.setAttribute('aria-pressed', String(index === state.weeklyIndex)));
+  }
+
+  function renderArchive() {
+    const weekly = mergedWeekly();
+    $('#archive-count').textContent = `完整归档 / ${weekly.length} 期`;
+    $('#archive-list').innerHTML = weekly.length ? weekly.map((item, index) => `<button class="archive-button" type="button" data-weekly="${index}" aria-pressed="${index === state.weeklyIndex}" aria-label="阅读 ${esc(safePublicText(item.date))} 周报">${esc(safePublicText(item.date).slice(5))}</button>`).join('') : '<p class="archive-empty">暂时没有周报归档。</p>';
+    $$('.archive-button').forEach(button => button.addEventListener('click', () => {
+      state.weeklyIndex = Number(button.dataset.weekly);
+      if (isTabAvailable('weekly')) {
+        selectTab('weekly');
+        renderWeekly();
+      } else {
+        selectTab(state.tab);
+      }
+      $$('.archive-button').forEach((b, index) => b.setAttribute('aria-pressed', String(index === state.weeklyIndex)));
+    }));
+  }
+
+  function isTabAvailable(name) {
+    const tab = document.getElementById(`tab-${name}`);
+    return Boolean(tab && !tab.hidden && !tab.disabled && tab.getAttribute('aria-disabled') !== 'true');
+  }
+
+  function selectTab(requestedName) {
+    const visibleTabs = $$('.evidence-tab').filter(tab => isTabAvailable(tab.id.replace('tab-', '')));
+    const name = isTabAvailable(requestedName) ? requestedName : visibleTabs[0]?.id.replace('tab-', '');
+    if (!name) return;
+    state.tab = name;
+    $$('.evidence-tab').forEach(tab => {
+      const active = tab.id === `tab-${name}`;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+    });
+    ['macro','trending','weekly'].forEach(key => { $(`#panel-${key}`).hidden = key !== name; });
+    if (name === 'weekly') renderWeekly();
+  }
+
+  function setupTabs() {
+    const tabs = $$('.evidence-tab').filter(tab => isTabAvailable(tab.id.replace('tab-', '')));
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => selectTab(tab.id.replace('tab-', '')));
+      tab.addEventListener('keydown', event => {
+        if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+        event.preventDefault();
+        const index = tabs.indexOf(tab);
+        let next = index;
+        if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+        if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+        if (event.key === 'Home') next = 0;
+        if (event.key === 'End') next = tabs.length - 1;
+        tabs[next].focus();
+        selectTab(tabs[next].id.replace('tab-', ''));
+      });
+    });
+  }
+
+  function setupDepth() {
+    $$('[data-depth]').forEach(button => button.addEventListener('click', () => {
+      state.depth = button.dataset.depth;
+      $$('[data-depth]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      renderLedger();
+    }));
+    $('#ledger-more').addEventListener('click', () => { state.expanded = !state.expanded; renderLedger(); });
+  }
+
+  function setupReadState() {
+    const button = $('#read-state');
+    if (!state.readKey) { button.disabled = true; button.textContent = '今日暂无早报'; return; }
+    const update = read => { button.setAttribute('aria-pressed', String(read)); button.textContent = read ? '今日已读' : '标记今日已读'; };
+    let saved = false;
+    try { saved = localStorage.getItem(state.readKey) === '1'; } catch {}
+    update(saved);
+    button.disabled = false;
+    button.addEventListener('click', () => {
+      const next = button.getAttribute('aria-pressed') !== 'true';
+      update(next);
+      try { localStorage.setItem(state.readKey, next ? '1' : '0'); } catch {}
+    });
+  }
+
+  function setupActiveNavigation() {
+    const links = $$('.rail nav a, .mobile-nav a');
+    const sections = ['pass-1','pass-2','pass-3'].map(id => document.getElementById(id));
+    const setActive = id => links.forEach(link => link.setAttribute('aria-current', String(link.getAttribute('href') === `#${id}`)));
+    const updateFromPosition = () => {
+      const marker = window.scrollY + window.innerHeight * 0.4;
+      const current = sections.filter(section => section.offsetTop <= marker).at(-1) || sections[0];
+      setActive(current.id);
+    };
+    const fromHash = () => { if (location.hash) setActive(location.hash.slice(1)); };
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+    if (!('IntersectionObserver' in window)) {
+      window.addEventListener('scroll', updateFromPosition, { passive: true });
+      return;
+    }
+    const observer = new IntersectionObserver(updateFromPosition, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+    sections.forEach(section => observer.observe(section));
+    window.addEventListener('scroll', updateFromPosition, { passive: true });
+    window.addEventListener('resize', updateFromPosition);
+  }
+
+  async function loadJSON(path) {
+    const response = await fetch(path, { cache: 'default' });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response.json();
+  }
+
+  async function init() {
+    try {
+      const [dataResult, archiveResult] = await Promise.allSettled([
+        loadJSON('./data.json'),
+        loadJSON('./archive.json')
+      ]);
+      if (dataResult.status === 'rejected') throw dataResult.reason;
+      const data = dataResult.value;
+      if (!data || typeof data !== 'object') throw new Error('数据格式不正确');
+      state.data = data;
+      state.archive = archiveResult.status === 'fulfilled' && Array.isArray(archiveResult.value) ? archiveResult.value : [];
+      const archiveWarning = archiveResult.status === 'fulfilled' && Array.isArray(archiveResult.value) ? '' : '完整归档暂时不可用，当前显示最近周报。';
+      renderHero(data);
+      renderFilters(list(data.daily)[0]);
+      renderLedger();
+      renderMacro();
+      renderTrending();
+      const weeklyAvailable = mergedWeekly().length > 0;
+      $('#tab-weekly').hidden = !weeklyAvailable;
+      $('#panel-weekly').hidden = !weeklyAvailable;
+      if (!weeklyAvailable) state.weeklyIndex = 0;
+      renderWeekly();
+      renderArchive();
+      if (!weeklyAvailable && state.tab === 'weekly') selectTab('macro');
+      setupTabs();
+      setupDepth();
+      setupReadState();
+      setupActiveNavigation();
+      if (archiveWarning) $('#archive-count').textContent += ` / ${archiveWarning}`;
+      document.documentElement.dataset.ready = 'true';
+    } catch (error) {
+      showError('数据没有成功读取。请检查网络后刷新；也可以直接查看原始数据。');
+    }
+  }
+  init();
+})();
+</script>
+</body>
+</html>
