@@ -9,3 +9,4 @@ _test*.html
 # 数字资产清单 —— 含本地绝对路径与案卷名，绝不公开
 assets.json
 assets.html
+__pycache__/
