@@ -3,7 +3,7 @@
 
 职责（全部幂等、仅标准库、零网络）：
 1. search/index.html  ← 从 search-index.json 生成嵌入快照（兼容流水线的 one_line/kind 字段）
-2. archive/index.html ← 从 data.json 的 weekly 数组生成嵌入快照
+2. search/search-index.json ← 页面 schema 的映射副本（HTTP 模式 fetch 目标）
 3. 打印缺可点击来源统计（sources.sources_missing_scan，非致命）
 
 约定：本脚本必须在 blog-sync-work 仓库根目录运行。
