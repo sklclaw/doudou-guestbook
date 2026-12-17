@@ -32,7 +32,7 @@ jobs:
           RATE_LIMIT: "3"
         with:
           script: |
-            const core = require('@actions/core');
+            // github-script 已注入 core/github/context，不能重复声明。
             const issue = context.payload.issue;
             if (!issue) { core.info('No issue in event; nothing to do.'); return; }
             const cfg = {
