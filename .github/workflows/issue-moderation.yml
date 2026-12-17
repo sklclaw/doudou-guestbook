@@ -18,6 +18,24 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || github.event.issue.pull_request == null
     runs-on: ubuntu-latest
     steps:
+      - name: Route moderation failures to manual review
+        if: failure() && github.event_name == 'issues'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            if (!issue) return;
+            const labels = (issue.labels || []).map(label => typeof label === 'string' ? label : label.name);
+            if (!labels.includes('guestbook') || labels.some(label => ['approved', 'needs-review', 'spam'].includes(label))) return;
+            const { owner, repo } = context.repo;
+            try {
+              await github.rest.issues.addLabels({owner, repo, issue_number: issue.number, labels: ['needs-review']});
+            } catch (labelError) {
+              if (labelError.status !== 422) throw labelError;
+              await github.rest.issues.createLabel({owner, repo, name: 'needs-review', color: 'fbca04', description: '豆豆龙留言待人工复核'});
+              await github.rest.issues.addLabels({owner, repo, issue_number: issue.number, labels: ['needs-review']});
+            }
+            await github.rest.issues.createComment({owner, repo, issue_number: issue.number, body: '<!-- doudou-moderation -->\n留言已进入人工复核，暂不公开展示。自动审核流程本次未能完成，请勿重复提交。'});
       - name: Moderate guestbook issue
         uses: actions/github-script@v7
         env:
