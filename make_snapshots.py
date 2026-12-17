@@ -55,9 +55,100 @@ def refresh_search() -> int:
     return len(entries)
 
 
+def refresh_guestbook() -> str:
+    """用本机凭据抓一次已审核留言，写成同源静态快照（best-effort，失败保留旧文件）。
+
+    留言板页面实时数据走访客自己的匿名 api.github.com；一旦 GitHub 账号被
+    风控/限流或访客网络受限，页面会整块失明。发布链里预抓一份 approved
+    快照，页面在实时失败时降级到它（guestbook.html 的 catch 分支）。
+    """
+    from datetime import datetime, timezone
+    import subprocess
+    import urllib.parse
+    import urllib.request
+    try:
+        cfg = subprocess.run(["git", "config", "remote.origin.url"],
+                             capture_output=True, text=True, cwd=ROOT, timeout=10).stdout.strip()
+        split = urllib.parse.urlsplit(cfg) if cfg else None
+        token = split.password if split and split.password else None
+        req = urllib.request.Request(
+            "https://api.github.com/repos/semperaug/doudou-guestbook/issues?state=all&labels=guestbook&per_page=100",
+            headers={"User-Agent": "doudou-snapshot/1.0", "Accept": "application/vnd.github+json"})
+        if token:
+            req.add_header("Authorization", "Bearer " + token)
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        with opener.open(req, timeout=25) as resp:
+            raw = json.loads(resp.read().decode("utf-8"))
+        if not raw:
+            # 账号被风控时 list 端点可能被清空，但单条 issue 仍可读：逐号扫描兜底。
+            raw = []
+            for num in range(1, 31):
+                ireq = urllib.request.Request(
+                    f"https://api.github.com/repos/semperaug/doudou-guestbook/issues/{num}",
+                    headers={"User-Agent": "doudou-snapshot/1.0", "Accept": "application/vnd.github+json"})
+                if token:
+                    ireq.add_header("Authorization", "Bearer " + token)
+                try:
+                    with opener.open(ireq, timeout=15) as iresp:
+                        one = json.loads(iresp.read().decode("utf-8"))
+                    names = [l.get("name", "") if isinstance(l, dict) else str(l)
+                             for l in (one.get("labels") or [])]
+                    if isinstance(one, dict) and "guestbook" in names:
+                        raw.append(one)
+                except Exception:
+                    continue
+        keep = []
+        for issue in raw:
+            if not isinstance(issue, dict) or issue.get("pull_request"):
+                continue
+            labels = [l if isinstance(l, str) else l.get("name", "") for l in issue.get("labels") or []]
+            show = False
+            if "approved" in labels:
+                show = True
+            elif issue.get("state") == "closed" and int(issue.get("comments") or 0) > 0:
+                # 与前端同规则：closed 且有人工（非 Bot、非本人）回复也展示
+                creq = urllib.request.Request(
+                    issue["comments_url"] + "?per_page=100",
+                    headers={"User-Agent": "doudou-snapshot/1.0", "Accept": "application/vnd.github+json"})
+                if token:
+                    creq.add_header("Authorization", "Bearer " + token)
+                try:
+                    with opener.open(creq, timeout=25) as cresp:
+                        comments = json.loads(cresp.read().decode("utf-8"))
+                    author = (issue.get("user") or {}).get("login", "")
+                    show = any(
+                        c.get("user") and c["user"].get("type") != "Bot"
+                        and c["user"].get("login") != author
+                        and "<!-- doudou-moderation -->" not in (c.get("body") or "")
+                        and (c.get("body") or "").strip()
+                        for c in comments)
+                except Exception:
+                    show = False
+            if not show:
+                continue
+            user = issue.get("user") or {}
+            keep.append({
+                "number": issue.get("number"), "title": issue.get("title", ""),
+                "body": issue.get("body", ""), "created_at": issue.get("created_at", ""),
+                "html_url": issue.get("html_url", ""), "state": issue.get("state", "open"),
+                "labels": labels,
+                "user": {"login": user.get("login", ""), "name": user.get("name"),
+                         "avatar_url": user.get("avatar_url", "")},
+            })
+        keep.sort(key=lambda x: x.get("created_at", ""), reverse=True)
+        payload = {"generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                   "issues": keep[:20]}
+        (ROOT / "guestbook-snapshot.json").write_text(
+            json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        return f"guestbook approved={len(keep)}"
+    except Exception as exc:
+        return f"guestbook 快照跳过（保留旧文件）: {str(exc)[:80]}"
+
+
 def main() -> int:
     n_search = refresh_search()
     print(f"[snapshots] search entries={n_search}")
+    print(f"[snapshots] {refresh_guestbook()}")
     try:
         data = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
         missing = sources_missing_scan(data)
