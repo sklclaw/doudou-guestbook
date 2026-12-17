@@ -118,7 +118,7 @@ img { display: block; max-width: 100%; }
 .hero-image {
   position: absolute;
   inset: -4%;
-  background: url("assets/qingming-original.jpg") center 53% / cover no-repeat;
+  background: url("assets/qingming-original.webp") center 53% / cover no-repeat;
   filter: sepia(.28) saturate(.7) contrast(.95) brightness(.72);
   transform: scale(1.04);
   animation: heroDrift 22s ease-in-out infinite alternate;

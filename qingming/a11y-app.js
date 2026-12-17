@@ -5,15 +5,15 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
   /* ---------- Reveal on scroll ---------- */
-  const revealObserver = new IntersectionObserver((entries) => {
+  const revealObserver = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add("visible");
         revealObserver.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12, rootMargin: "0px 0px -40px" });
-  $$(".reveal").forEach((el) => revealObserver.observe(el));
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px" }) : null;
+  $$(".reveal").forEach((el) => revealObserver ? revealObserver.observe(el) : el.classList.add("visible"));
 
   /* ---------- Scene data ---------- */
   const stops = {
@@ -71,6 +71,9 @@
   let tourTimer = null;
   let tourIndex = 2;
   let hasInteracted = false;
+  let lastTrigger = null;
+  const sceneStatus = $("#sceneStatus");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const stopOrder = ["country", "river", "bridge", "city"];
 
@@ -99,19 +102,27 @@
     const stop = stops[id];
     if (!stop) return;
     activeStop = id;
-    if (openPanel) hasInteracted = true;
+    if (openPanel) { hasInteracted = true; lastTrigger = document.activeElement; }
     const { maxX, center } = metrics();
     targetX = clamp(stop.x * baseScale * zoom - center, 0, maxX);
-    if (openPanel) showInfo(id);
+    if (openPanel) showInfo(id, true);
     updateActiveStop();
   }
 
   function updateActiveStop() {
-    $$("[data-stop]").forEach((el) => el.classList.toggle("active", el.dataset.stop === activeStop));
-    $$(".scene-nav [data-go]").forEach((el) => el.classList.toggle("active", el.dataset.go === activeStop));
+    $$("[data-stop]").forEach((el) => {
+      const active = el.dataset.stop === activeStop;
+      el.classList.toggle("active", active);
+      el.setAttribute("aria-pressed", String(active));
+    });
+    $$(".scene-nav [data-go]").forEach((el) => {
+      const active = el.dataset.go === activeStop;
+      el.classList.toggle("active", active);
+      el.setAttribute("aria-pressed", String(active));
+    });
   }
 
-  function showInfo(id) {
+  function showInfo(id, moveFocus = false) {
     const data = stops[id];
     $("#infoIndex").textContent = data.index;
     $("#infoKicker").textContent = data.kicker;
@@ -120,12 +131,25 @@
     $("#infoEvidence").textContent = data.evidence;
     $("#infoInference").textContent = data.inference;
     infoPanel.classList.add("open");
+    infoPanel.removeAttribute("inert");
+    infoPanel.setAttribute("aria-hidden", "false");
     stage.classList.add("panel-open");
+    if (sceneStatus) sceneStatus.textContent = `已打开知识点：${data.title}`;
+    if (moveFocus && lastTrigger?.matches("button")) {
+      window.setTimeout(() => {
+        if (infoPanel.classList.contains("open")) $("#infoClose").focus({ preventScroll: true });
+      }, 0);
+    }
   }
 
   function closeInfo() {
+    const restore = infoPanel.contains(document.activeElement);
     infoPanel.classList.remove("open");
+    infoPanel.setAttribute("aria-hidden", "true");
+    infoPanel.setAttribute("inert", "");
     stage.classList.remove("panel-open");
+    if (sceneStatus) sceneStatus.textContent = "知识点已关闭";
+    if (restore && lastTrigger?.isConnected) lastTrigger.focus({ preventScroll: true });
   }
 
   function setZoom(nextZoom) {
@@ -136,6 +160,7 @@
     targetX = clamp(focusWorldX * baseScale * zoom - center, 0, newMaxX);
     currentX = clamp(currentX, 0, newMaxX);
     zoomValue.textContent = `${Math.round(zoom * 100)}%`;
+    if (sceneStatus) sceneStatus.textContent = `缩放 ${Math.round(zoom * 100)}%`;
   }
 
   function animateScene() {
@@ -188,10 +213,10 @@
 
   $$("[data-stop]").forEach((button) => button.addEventListener("click", () => goToStop(button.dataset.stop)));
   $$(".scene-nav [data-go]").forEach((button) => button.addEventListener("click", () => goToStop(button.dataset.go)));
-  $$(".scene-card").forEach((card) => card.addEventListener("click", () => {
-    const id = card.dataset.go;
-    stage.scrollIntoView({ behavior: "smooth", block: "center" });
-    setTimeout(() => goToStop(id), 420);
+  $$(".scene-card-hit").forEach((button) => button.addEventListener("click", () => {
+    const id = button.dataset.go;
+    stage.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
+    setTimeout(() => goToStop(id), reducedMotion ? 0 : 420);
   }));
 
   $("#zoomIn").addEventListener("click", () => setZoom(zoom + 0.15));
@@ -203,7 +228,7 @@
   $$("[data-light]").forEach((button) => button.addEventListener("click", () => {
     const dusk = button.dataset.light === "dusk";
     stage.classList.toggle("dusk", dusk);
-    $$("[data-light]").forEach((b) => b.classList.toggle("active", b === button));
+    $$("[data-light]").forEach((b) => { b.classList.toggle("active", b === button); b.setAttribute("aria-pressed", String(b === button)); });
   }));
 
   /* Fullscreen */
@@ -238,6 +263,7 @@
 
   tourToggle.addEventListener("click", () => tourTimer ? stopTour() : startTour());
   stage.addEventListener("pointerdown", () => { if (tourTimer) stopTour(); });
+  stage.addEventListener("keydown", event => { if (tourTimer && ["ArrowLeft", "ArrowRight", "+", "=", "-"].includes(event.key)) stopTour(); });
   stage.addEventListener("wheel", () => { if (tourTimer) stopTour(); }, { passive: true });
 
   /* ---------- Ambient river sound (Web Audio, user initiated) ---------- */
@@ -304,7 +330,7 @@
   $("#originalReset").addEventListener("click", () => {
     originalWidth = window.innerWidth < 760 ? 280 : 220;
     applyOriginalWidth();
-    originalViewer.scrollTo({ left: 0, behavior: "smooth" });
+    originalViewer.scrollTo({ left: 0, behavior: reducedMotion ? "auto" : "smooth" });
   });
 
   originalViewer.addEventListener("pointerdown", (event) => {

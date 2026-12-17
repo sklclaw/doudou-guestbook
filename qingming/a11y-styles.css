@@ -1,0 +1,63 @@
+/* Qingming accessibility overlay. Load after styles.css; no new fonts or CDN assets. */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -6rem;
+  z-index: 1000;
+  padding: .75rem 1rem;
+  color: #f4eddf;
+  background: #202a24;
+  border: 2px solid #f4eddf;
+}
+.skip-link:focus { top: 1rem; }
+:where(a, button, [tabindex]):focus-visible {
+  outline: 3px solid #fff4df;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #174f43;
+}
+.main-nav a, .sound-toggle, .segmented button, .tool-button,
+.zoom-controls button, .info-top button, .original-tools button { min-height: 44px; }
+.main-nav a { display: inline-flex; align-items: center; }
+.sound-toggle, .segmented button, .tool-button, .zoom-controls button,
+.info-top button, .original-tools button { min-width: 44px; }
+.original-tools button { height: 44px; border-color: rgba(234, 224, 204, .58); }
+.scene-stage:focus-visible { outline-offset: -6px; }
+.original-viewer:focus-visible { outline-offset: -6px; }
+.scene-card { position: relative; }
+.scene-card-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.scene-card-hit:focus-visible { outline-offset: -5px; }
+/* Do not hide content when JavaScript or IntersectionObserver is unavailable. */
+.reveal { opacity: 1; transform: none; }
+.js .reveal { opacity: 0; transform: translateY(22px); }
+.js .reveal.visible { opacity: 1; transform: translateY(0); }
+.info-panel[aria-hidden="true"] { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .js .reveal { opacity: 1; transform: none; }
+}

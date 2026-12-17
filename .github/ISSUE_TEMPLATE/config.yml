@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 查看全部留言与举报
+    url: https://github.com/semperaug/doudou-guestbook/issues
+    about: 新留言请使用“写留言”模板，举报请使用“举报留言”模板。

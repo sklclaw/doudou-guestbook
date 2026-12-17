@@ -247,3 +247,14 @@ body {
 }
 .site-footer a { color: var(--ink); text-decoration: none; }
 .site-footer strong { color: var(--ink); margin-right: .5rem; }
+
+/* Accessibility additions: visible focus and non-colour state cues. */
+.skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 1000; padding: .75rem 1rem; background: var(--ink); color: var(--paper); }
+.skip-link:focus { top: 1rem; }
+:where(a, button, [tabindex]):focus-visible { outline: 3px solid #174f43; outline-offset: 3px; box-shadow: 0 0 0 2px #fff8e8; }
+.map-container:focus-visible { outline-offset: -5px; }
+.roadbook-card.active::after { content: "当前"; display: inline-block; margin-left: .5rem; color: #7e3528; font-size: .75rem; border: 1px solid currentColor; padding: 0 .3rem; }
+.roadbook-card.coming-soon { opacity: 1; color: #625948; }
+.leaflet-control-attribution a:focus-visible, .leaflet-popup-content a:focus-visible { outline: 3px solid #174f43; outline-offset: 2px; }
+.leaflet-marker-icon:focus-visible { outline: 3px solid #174f43; outline-offset: 3px; border-radius: 50%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }

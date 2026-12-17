@@ -4,19 +4,21 @@
 
   const frame = document.querySelector(".map-frame");
   const status = document.getElementById("mapStatus");
+  const SITE_ROOT = new URL("../", document.baseURI);
   const sites = [
-    { name: "清明上河图 · 汴京一日", coords: [34.797, 114.348], href: "../qingming/", kicker: "北宋 · 汴京" },
-    { name: "新场古镇的千年慢行", coords: [31.053, 121.649], href: "../xinchang/", kicker: "上海 · 新场" },
-    { name: "一日迪士尼", coords: [31.144, 121.657], href: "../disney/", kicker: "上海 · 迪士尼" },
-    { name: "湖城临港", coords: [30.90, 121.92], href: "../lingang/", kicker: "上海 · 临港" },
-    { name: "小陆家嘴天际线", coords: [31.236, 121.502], href: "../lujiazui/", kicker: "上海 · 浦东" },
-    { name: "世博 · 前滩", coords: [31.18, 121.48], href: "../shibo-qiantan/", kicker: "上海 · 世博前滩" },
-    { name: "衡复 · 新天地", coords: [31.21, 121.44], href: "../hengfu-xintiandi/", kicker: "上海 · 衡复新天地" },
-    { name: "龙华 · 西岸", coords: [31.17, 121.46], href: "../longhua-westbund/", kicker: "上海 · 龙华西岸" },
+    { name: "清明上河图 · 汴京一日", coords: [34.797, 114.348], href: new URL("qingming/", SITE_ROOT).href, kicker: "北宋 · 汴京" },
+    { name: "新场古镇的千年慢行", coords: [31.053, 121.649], href: new URL("xinchang/", SITE_ROOT).href, kicker: "上海 · 新场" },
+    { name: "一日迪士尼", coords: [31.144, 121.657], href: new URL("disney/", SITE_ROOT).href, kicker: "上海 · 迪士尼" },
+    { name: "湖城临港", coords: [30.90, 121.92], href: new URL("lingang/", SITE_ROOT).href, kicker: "上海 · 临港" },
+    { name: "小陆家嘴天际线", coords: [31.236, 121.502], href: new URL("lujiazui/", SITE_ROOT).href, kicker: "上海 · 浦东" },
+    { name: "世博 · 前滩", coords: [31.18, 121.48], href: new URL("shibo-qiantan/", SITE_ROOT).href, kicker: "上海 · 世博前滩" },
+    { name: "衡复 · 新天地", coords: [31.21, 121.44], href: new URL("hengfu-xintiandi/", SITE_ROOT).href, kicker: "上海 · 衡复新天地" },
+    { name: "龙华 · 西岸", coords: [31.17, 121.46], href: new URL("longhua-westbund/", SITE_ROOT).href, kicker: "上海 · 龙华西岸" },
   ];
 
   function showFallback(message) {
     frame.classList.remove("map-ready");
+    frame.querySelector(".map-fallback")?.removeAttribute("aria-hidden");
     if (status) status.textContent = message;
   }
 
@@ -32,7 +34,7 @@
     maxZoom: 9,
   });
   map.attributionControl.setPrefix(false);
-  map.attributionControl.addAttribution('© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>');
+  map.attributionControl.addAttribution('© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" aria-label="OpenStreetMap 版权说明（新窗口）">OpenStreetMap</a>');
 
   let settled = false;
   const resourceTimeout = window.setTimeout(() => {
@@ -50,18 +52,32 @@
     settled = true;
     window.clearTimeout(resourceTimeout);
     frame.classList.add("map-ready");
+    frame.querySelector(".map-fallback")?.setAttribute("aria-hidden", "true");
     if (status) status.textContent = "地图已加载；也可使用下方路书卡片。";
   };
   baseImage.onerror = () => {
-    if (!baseImage.src.endsWith('.png')) {
-      baseImage.src = "./vendor/map-base.png";
-      return;
-    }
+    // 按 IMAGE-POLICY：失败时不再自动拉取 3.6 MB PNG，直接降级到卡片。
     window.clearTimeout(resourceTimeout);
-    showFallback("地图图片加载失败。请使用下方路书卡片。");
+    showFallback("地图图片加载失败。请使用下方路书卡片。如需高清原图，可在下方链接手动下载。");
   };
   baseImage.src = "./vendor/map-base.webp";
   map.setMaxBounds(mapBounds.pad(0.05));
+  // Leaflet owns the generated zoom anchors: give them stable accessible names.
+  map.getContainer().setAttribute("aria-label", "路书分布地图，可用方向键平移，加减键缩放");
+  map.on("zoomleveladd", () => {
+    map.getContainer().querySelectorAll(".leaflet-control-zoom a").forEach((link, index) => {
+      link.setAttribute("aria-label", index ? "放大地图" : "缩小地图");
+    });
+  });
+  map.getContainer().addEventListener("keydown", event => {
+    if (event.target !== map.getContainer()) return;
+    if (event.key === "+" || event.key === "=") { event.preventDefault(); map.zoomIn(); }
+    else if (event.key === "-" || event.key === "_") { event.preventDefault(); map.zoomOut(); }
+    else if (event.key.startsWith("Arrow")) {
+      event.preventDefault();
+      map.panBy({ x: event.key === "ArrowRight" ? -80 : event.key === "ArrowLeft" ? 80 : 0, y: event.key === "ArrowDown" ? -80 : event.key === "ArrowUp" ? 80 : 0 }, { animate: true });
+    }
+  });
 
   const markerEntries = [];
   const candidateOffsets = [[0, 0]];
@@ -75,7 +91,7 @@
   function markerIcon(index, offset) {
     return L.divIcon({
       className: "roadbook-marker",
-      html: `<span class="map-marker">${index + 1}</span>`,
+      html: `<span class="map-marker" aria-hidden="true">${index + 1}</span>`,
       iconSize: [44, 44],
       iconAnchor: [22 - offset[0], 22 - offset[1]],
     });
@@ -89,6 +105,12 @@
       alt: `${index + 1}. ${site.name}`,
       keyboard: true,
     }).addTo(map).bindPopup(popupHtml);
+    const markerElement = marker.getElement();
+    if (markerElement) {
+      markerElement.setAttribute("role", "button");
+      markerElement.setAttribute("aria-label", `${index + 1}. ${site.name}，按回车查看路书`);
+      markerElement.setAttribute("tabindex", "0");
+    }
 
     const leader = L.polyline([site.coords, site.coords], {
       color: "#b04a2f",
@@ -103,6 +125,10 @@
       marker.getElement()?.classList.add("active");
     });
     marker.on("popupclose", () => marker.getElement()?.classList.remove("active"));
+    marker.on("popupopen", () => {
+      const title = marker.getElement()?.querySelector(".map-marker");
+      if (title) title.setAttribute("aria-label", `${index + 1}. ${site.name}，已选中`);
+    });
 
     markerEntries.push({ marker, leader, coords: site.coords, index });
   });

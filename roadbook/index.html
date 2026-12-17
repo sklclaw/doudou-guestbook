@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-site-depth="1">
 <head>
+
 
 
 
@@ -10,9 +11,9 @@
 <meta property="og:title" content="地图路书 · 故事地图">
 <meta property="og:description" content="地图路书系列：从千年古画到江南古镇，边走边看的故事地图。">
 <meta property="og:url" content="https://semperaug.github.io/doudou-guestbook/roadbook/index.html">
-<meta property="og:image" content="https://semperaug.github.io/doudou-guestbook/promo/poster_beta1.1.png">
+<meta property="og:image" content="../promo/poster_beta1.1.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "地图路书 · 故事地图", "description": "地图路书系列：从千年古画到江南古镇，边走边看的故事地图。", "url": "https://semperaug.github.io/doudou-guestbook/roadbook/index.html", "image": "https://semperaug.github.io/doudou-guestbook/promo/poster_beta1.1.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "地图路书 · 故事地图", "description": "地图路书系列：从千年古画到江南古镇，边走边看的故事地图。", "url": "https://semperaug.github.io/doudou-guestbook/roadbook/index.html", "image": "../promo/poster_beta1.1.png"}</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#e9dfca" />
@@ -22,6 +23,7 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">跳到正文</a>
   <header class="site-header">
     <a class="brand" href="./">
       <span class="brand-seal">图</span>
@@ -32,7 +34,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="hero">
       <div class="hero-content">
         <p class="eyebrow"><span></span> 边走边看</p>
@@ -45,18 +47,19 @@
       <div class="map-frame" role="region" aria-labelledby="mapTitle">
         <h2 id="mapTitle" class="visually-hidden">路书分布地图</h2>
         <div class="map-surface">
-          <div class="map-fallback" aria-hidden="true">
+          <div class="map-fallback">
             <strong>静态路书分布</strong>
             <span>地图暂不可用，请使用下方路书卡片。</span>
+            <a href="./vendor/map-base.png" download="map-base.png">下载高清地图原图（PNG，约 3.6 MB）</a>
           </div>
-          <div id="map" class="map-container" aria-describedby="mapStatus"></div>
+          <div id="map" class="map-container" role="group" aria-label="路书分布地图，可用方向键平移，加减键缩放" aria-describedby="mapStatus mapKeyboardHelp" tabindex="0"></div>
         </div>
         <p class="map-status" id="mapStatus" role="status">地图正在加载；如未显示，请使用下方路书卡片。</p>
-        <p class="map-help">地图仅供定位，路书卡片是主要入口。</p>
+        <p class="map-help" id="mapKeyboardHelp">地图仅供定位，路书卡片是主要入口。键盘：Tab 进入地图，方向键平移，+ / − 缩放，Tab 逐个访问地点标记。</p>
       </div>
 
       <div class="roadbook-list">
-        <a class="roadbook-card active" href="../qingming/">
+        <a class="roadbook-card active" href="../qingming/" aria-current="true">
           <span class="card-index">01</span>
           <div class="card-body">
             <p class="card-kicker">北宋 · 汴京</p>
@@ -138,5 +141,16 @@
 
   <script src="./vendor/leaflet/leaflet.js"></script>
   <script src="./app.js"></script>
+<script>
+// Resolve the deployment root from the current pathname at any mount point.
+(() => {
+  const parts = location.pathname.split("/").filter(Boolean);
+  const depth = Number(document.documentElement.dataset.siteDepth || 0);
+  const root = new URL("/" + parts.slice(0, Math.max(0, parts.length - depth)).join("/") + (parts.length > depth ? "/" : ""), location.origin);
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical && location.protocol.startsWith("http")) canonical.href = new URL("roadbook/index.html", root).href;
+  document.querySelectorAll('meta[property="og:url"]').forEach(el => { if (location.protocol.startsWith("http")) el.content = new URL("roadbook/index.html", root).href; });
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,124 @@
+name: Issue moderation
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: issue-moderation-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  moderate:
+    if: github.event_name == 'workflow_dispatch' || github.event.issue.pull_request == null
+    runs-on: ubuntu-latest
+    steps:
+      - name: Moderate guestbook issue
+        uses: actions/github-script@v7
+        env:
+          # Maintain the rule table here. Values are JSON; edit rules, not the script.
+          REVIEW_TERMS: '["广告合作","代开发票","博彩","刷粉","办证","私人侦探"]'
+          SPAM_TERMS: '["viagra","casino bonus","crypto giveaway","whatsapp +1","telegram 群发"]'
+          SPAM_URL_LIMIT: "4"
+          SPAM_MAX_CHARS: "120"
+          REVIEW_NEW_ACCOUNT_DAYS: "14"
+          REVIEW_MIN_PUBLIC_REPOS: "1"
+          RATE_WINDOW_MINUTES: "60"
+          RATE_LIMIT: "3"
+        with:
+          script: |
+            const core = require('@actions/core');
+            const issue = context.payload.issue;
+            if (!issue) { core.info('No issue in event; nothing to do.'); return; }
+            const cfg = {
+              reviewTerms: JSON.parse(process.env.REVIEW_TERMS).map(x => x.toLowerCase()),
+              spamTerms: JSON.parse(process.env.SPAM_TERMS).map(x => x.toLowerCase()),
+              spamUrlLimit: Number(process.env.SPAM_URL_LIMIT),
+              spamMaxChars: Number(process.env.SPAM_MAX_CHARS),
+              newAccountDays: Number(process.env.REVIEW_NEW_ACCOUNT_DAYS),
+              minPublicRepos: Number(process.env.REVIEW_MIN_PUBLIC_REPOS),
+              rateWindowMinutes: Number(process.env.RATE_WINDOW_MINUTES),
+              rateLimit: Number(process.env.RATE_LIMIT)
+            };
+            const marker = '<!-- doudou-moderation -->';
+            const labels = (issue.labels || []).map(x => typeof x === 'string' ? x : x.name);
+            if (!labels.includes('guestbook')) { core.info('Not a guestbook issue; skipped.'); return; }
+            const { owner, repo } = context.repo;
+            const text = `${issue.title || ''}\n${issue.body || ''}`.toLowerCase();
+            const urls = text.match(/https?:\/\/[^\s)）]+/g) || [];
+            const hits = cfg.reviewTerms.filter(term => text.includes(term));
+            const spamHits = cfg.spamTerms.filter(term => text.includes(term));
+
+            // Respect an existing human review label; never auto-approve over it.
+            const reviewLocked = labels.includes('needs-review');
+            let decision = 'approved';
+            let reasons = [];
+            if (spamHits.length >= 2 || (urls.length >= cfg.spamUrlLimit && text.length <= cfg.spamMaxChars)) {
+              decision = 'spam';
+              reasons.push(`明显垃圾特征：敏感垃圾词 ${spamHits.length} 个；链接 ${urls.length} 个；长度 ${text.length}`);
+            } else if (hits.length) {
+              decision = 'needs-review';
+              reasons.push(`敏感词命中：${hits.join('、')}`);
+            } else if (reviewLocked) {
+              decision = 'needs-review';
+              reasons.push('已有人工/此前审核标记，保留待复核');
+            } else {
+              const created = new Date(issue.user.created_at);
+              const ageDays = (Date.now() - created.getTime()) / 86400000;
+              if (ageDays < cfg.newAccountDays && Number(issue.user.public_repos) < cfg.minPublicRepos) {
+                decision = 'needs-review';
+                reasons.push('新账号信号：账号不足 14 天且公开仓库为 0');
+              }
+              if (!reviewLocked) {
+                const since = new Date(Date.now() - cfg.rateWindowMinutes * 60000).toISOString();
+                const recent = await github.paginate(github.rest.issues.listForRepo, {
+                  owner, repo, state: 'all', since, per_page: 100
+                });
+                const count = recent.filter(x => !x.pull_request && x.user && x.user.login === issue.user.login).length;
+                if (count > cfg.rateLimit) {
+                  decision = 'needs-review';
+                  reasons.push(`频率限制：最近 ${cfg.rateWindowMinutes} 分钟提交 ${count} 条，超过 ${cfg.rateLimit} 条`);
+                }
+              }
+            }
+
+            // Labels are idempotently created/added; manual labels are never removed.
+            const wanted = decision === 'approved' ? ['approved'] : [decision];
+            for (const name of wanted) {
+              try {
+                await github.rest.issues.addLabels({ owner, repo, issue_number: issue.number, labels: [name] });
+              } catch (error) {
+                if (error.status !== 422) throw error; // Label may not exist yet; create it below.
+                const color = name === 'approved' ? '0e8a16' : name === 'spam' ? 'b60205' : 'fbca04';
+                try { await github.rest.issues.getLabel({ owner, repo, name }); }
+                catch (labelError) {
+                  if (labelError.status !== 404) throw labelError;
+                  await github.rest.issues.createLabel({ owner, repo, name, color, description: '豆豆龙留言自动审核' });
+                }
+                await github.rest.issues.addLabels({ owner, repo, issue_number: issue.number, labels: [name] });
+              }
+            }
+
+            // Avoid duplicate bot comments on edits/re-runs; the marker is machine-readable.
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner, repo, issue_number: issue.number, per_page: 100
+            });
+            const existing = comments.find(x => x.user && x.user.type === 'Bot' && (x.body || '').includes(marker));
+            const message = decision === 'approved'
+              ? '留言已通过自动审核并公开显示。感谢分享。'
+              : decision === 'spam'
+                ? '该留言包含明显垃圾信息，已自动关闭并移出公开展示。如为误判，请提交新的 Issue 说明情况。'
+                : '留言已进入人工复核，暂不公开展示。审核通过后会显示；如需补充，请编辑原 Issue，无需重复提交。';
+            const body = `${marker}\n${message}\n\n审核依据：${reasons.join('；') || '规则未命中风险项'}。`;
+            if (!existing) await github.rest.issues.createComment({ owner, repo, issue_number: issue.number, body });
+            else await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+
+            if (decision === 'spam') {
+              await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: 'closed', state_reason: 'not_planned' });
+            }
+            core.info(`Decision: ${decision}. ${reasons.join('; ')}`);

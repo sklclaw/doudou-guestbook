@@ -575,87 +575,87 @@
         "items": [
           {
             "body": "环比 +0.4%（预期 0.2%，前值 0.0%）；同比 +4.9%（预期 5.1%，前值 4.7%）[BLS，12-16] [Flash Finance US](https://flashfinanceusa.com/economic-calendar/)",
+            "value": "环比 +0.4%（预期 0.2%",
             "source": "",
-            "title": "12月16日已发布数据（12月15日美东收盘后公布）： · 核心PPI（11月）",
-            "value": "环比 +0.4%（预期 0.2%"
+            "title": "12月16日已发布数据（12月15日美东收盘后公布）： · 核心PPI（11月）"
           },
           {
             "body": "环比 -0.1%（预期 -0.1%，前值 +0.1%）；同比 +5.7%（预期 5.9%，前值 6.3%）[BLS，12-16]",
+            "value": "环比 -0.1%（预期 -0.1%",
             "source": "",
-            "title": "PPI（11月）",
-            "value": "环比 -0.1%（预期 -0.1%"
+            "title": "PPI（11月）"
           },
           {
             "body": "环比 0.0%（预期 -0.1%，前值 +0.6%）[BLS，12-16]",
+            "value": "环比 0.0%（预期 -0.1%",
             "source": "",
-            "title": "核心零售销售（11月）",
-            "value": "环比 0.0%（预期 -0.1%"
+            "title": "核心零售销售（11月）"
           },
           {
             "body": "环比 -0.1%（预期 +0.1%，前值 -0.4%）；同比 +1.84%[BLS，12-16]",
+            "value": "环比 -0.1%（预期 +0.1%",
             "source": "",
-            "title": "工业产出（11月）",
-            "value": "环比 -0.1%（预期 +0.1%"
+            "title": "工业产出（11月）"
           },
           {
             "body": "76.7%（预期 76.7%，前值 76.9%）[BLS，12-16]",
+            "value": "76.7%（预期 76.7%",
             "source": "",
-            "title": "产能利用率（11月）",
-            "value": "76.7%（预期 76.7%"
+            "title": "产能利用率（11月）"
           },
           {
             "body": "52.2（预期 54.0，前值 53.8）[S&P Global，12-16]",
+            "value": "52.2（预期 54.0",
             "source": "",
-            "title": "S&P Global制造业PMI初值（12月）",
-            "value": "52.2（预期 54.0"
+            "title": "S&P Global制造业PMI初值（12月）"
           },
           {
             "body": "51.7（预期 54.5，前值 53.8）[S&P Global，12-16]",
+            "value": "51.7（预期 54.5",
             "source": "",
-            "title": "S&P Global服务业PMI初值（12月）",
-            "value": "51.7（预期 54.5"
+            "title": "S&P Global服务业PMI初值（12月）"
           },
           {
             "body": "51.3（前值 53.7），创2021年以来最大单月跌幅，预示四季度GDP年化增速约1.0%[S&P Global，12-16]",
+            "value": "51.3（前值 53.7）",
             "source": "",
-            "title": "S&P Global综合PMI初值（12月）",
-            "value": "51.3（前值 53.7）"
+            "title": "S&P Global综合PMI初值（12月）"
           },
           {
             "body": "15.90（预期 10.40，前值 7.80）[纽约联储，12-16]",
+            "value": "15.90（预期 10.40",
             "source": "",
-            "title": "纽约联储制造业指数（12月）",
-            "value": "15.90（预期 10.40"
+            "title": "纽约联储制造业指数（12月）"
           },
           {
             "body": "初请失业金人数（预期 195K，前值 193K）[Investing.com](https://www.investing.com/news/stock-market-news/pending-home-sales-jobless-claims-and-philly-fed-among-key-data-due-thursday-93CH-5090743)",
+            "value": "",
             "source": "",
-            "title": "12月17日今日关注（北京时间今晚21:30发布）：",
-            "value": ""
+            "title": "12月17日今日关注（北京时间今晚21:30发布）："
           },
           {
             "body": "费城联储制造业指数（预期 12.3，前值 6.3）",
+            "value": "",
             "source": "",
-            "title": "12月17日今日关注（北京时间今晚21:30发布）：",
-            "value": ""
+            "title": "12月17日今日关注（北京时间今晚21:30发布）："
           },
           {
             "body": "新屋开工（预期 126万，前值 131万）",
+            "value": "",
             "source": "",
-            "title": "12月17日今日关注（北京时间今晚21:30发布）：",
-            "value": ""
+            "title": "12月17日今日关注（北京时间今晚21:30发布）："
           },
           {
             "body": "营建许可（预期 131万，前值 129.7万）",
+            "value": "",
             "source": "",
-            "title": "12月17日今日关注（北京时间今晚21:30发布）：",
-            "value": ""
+            "title": "12月17日今日关注（北京时间今晚21:30发布）："
           },
           {
             "body": "成屋签约销售指数环比（预期 +0.2%，前值 -4.7%）",
+            "value": "",
             "source": "",
-            "title": "12月17日今日关注（北京时间今晚21:30发布）：",
-            "value": ""
+            "title": "12月17日今日关注（北京时间今晚21:30发布）："
           }
         ]
       },
@@ -664,57 +664,57 @@
         "items": [
           {
             "body": "同比 +0.6%（前值 +0.7%）；核心CPI同比 +0.8%（前值 +0.8%）；环比 -0.2%[国家统计局，12-09] [ccmacro](https://ccmacro.byliyz.com/en/daily.html)",
+            "value": "同比 +0.6%（前值 +0.7%）",
             "source": "",
-            "title": "CPI（11月）",
-            "value": "同比 +0.6%（前值 +0.7%）"
+            "title": "CPI（11月）"
           },
           {
             "body": "同比 +5.3%（前值 +5.7%）；环比 -0.3%；生产资料PPI同比 +6.8%；消费品PPI同比 -0.4%[国家统计局，12-09]",
+            "value": "同比 +5.3%（前值 +5.7%）",
             "source": "",
-            "title": "PPI（11月）",
-            "value": "同比 +5.3%（前值 +5.7%）"
+            "title": "PPI（11月）"
           },
           {
             "body": "49.4（前值 49.3），连续第二个月处于收缩区间[国家统计局，11-30]",
+            "value": "49.4（前值 49.3）",
             "source": "",
-            "title": "制造业PMI（11月）",
-            "value": "49.4（前值 49.3）"
+            "title": "制造业PMI（11月）"
           },
           {
             "body": "",
+            "value": "",
             "source": "",
-            "title": "11月经济活动数据（12月15日发布）",
-            "value": ""
+            "title": "11月经济活动数据（12月15日发布）"
           },
           {
             "body": "",
+            "value": "",
             "source": "",
-            "title": "社会消费品零售总额同比 +0.5%（前值 +0.4%）[",
-            "value": ""
+            "title": "社会消费品零售总额同比 +0.5%（前值 +0.4%）["
           },
           {
             "body": "",
+            "value": "",
             "source": "",
-            "title": "规模以上工业增加值同比 +4.6%（前值 +4.8%）；",
-            "value": ""
+            "title": "规模以上工业增加值同比 +4.6%（前值 +4.8%）；"
           },
           {
             "body": "",
+            "value": "",
             "source": "",
-            "title": "房地产开发投资累计同比 -22.1%",
-            "value": ""
+            "title": "房地产开发投资累计同比 -22.1%"
           },
           {
             "body": "",
+            "value": "",
             "source": "",
-            "title": "固定资产投资累计同比 -8.9%",
-            "value": ""
+            "title": "固定资产投资累计同比 -8.9%"
           },
           {
             "body": "",
+            "value": "",
             "source": "",
-            "title": "商品房销售面积同比 -14.6%（前值 -13.7%）[",
-            "value": ""
+            "title": "商品房销售面积同比 -14.6%（前值 -13.7%）["
           }
         ]
       },
@@ -724,26 +724,24 @@
           {
             "body": "中央经济工作会议（12月9-10日）明确2027年继续实施\"适度宽松\"货币政策，综合运用降准降息工具保持流动性充裕，保持人民币汇率基本稳定；市场预期2027年初降准可能性大于降息[央行，12-10] [中国新闻网](https://www.chinanews.com.cn/cj/2026/12-10/10746558.shtml)",
             "source": "",
-            "title": "中国货币政策",
-            "value": ""
+            "title": "中国货币政策"
           },
           {
             "body": "高盛12月16日将本轮最后一次加息的预期时点从3月提前至1月，当前市场定价1月加息25bp概率约80.4%；纽约联储主席威廉姆斯表示通胀趋势\"持续处于过高水平\"，暗示可能需要进一步加息[新浪财经](https://finance.sina.com.cn/stock/zqgd/2026-12-16/doc-inkekaee6788226.shtml)",
             "source": "",
-            "title": "美联储",
-            "value": ""
+            "title": "美联储"
           },
           {
             "body": "12月17日预计加息25bp至2.75%（存款利率），拉加德表示当前发展与预期一致，但不保证一定行动；市场定价2027年3月可能再加息一次[ING，12-14]",
+            "value": "",
             "source": "",
-            "title": "欧央行",
-            "value": ""
+            "title": "欧央行"
           },
           {
             "body": "12月17日预计加息25bp至4.25%（当前4.00%），ING预测投票6:3，可能是本轮最后一次加息[ING，12-14]",
+            "value": "",
             "source": "",
-            "title": "英国央行",
-            "value": ""
+            "title": "英国央行"
           }
         ]
       },
@@ -752,75 +750,75 @@
         "items": [
           {
             "body": "47,916.42（+0.42%）[Investing.com](https://www.investing.com/news/stock-market-news/us-stocks-higher-at-close-of-trade-dow-jones-industrial-average-up-042-5091056)",
+            "value": "",
             "source": "",
-            "title": "道琼斯",
-            "value": ""
+            "title": "道琼斯"
           },
           {
             "body": "6,974.08（+1.17%）[MarketWatch](https://www.marketwatch.com/story/u-s-stocks-rise-after-tech-deals-ease-ai-fears-8a95158a)",
+            "value": "",
             "source": "",
-            "title": "标普500",
-            "value": ""
+            "title": "标普500"
           },
           {
             "body": "23,448.50（+1.48%）",
+            "value": "",
             "source": "",
-            "title": "纳斯达克",
-            "value": ""
+            "title": "纳斯达克"
           },
           {
             "body": "+5.99%，创逾三周最大涨幅，存储/光通信板块领涨[财联社，12-17]",
+            "value": "",
             "source": "",
-            "title": "费城半导体指数",
-            "value": ""
+            "title": "费城半导体指数"
           },
           {
             "body": "上证指数 3,622.14（-0.15%）；深证成指 10,806.19（+0.32%）；创业板指 2,359.21（+1.29%）；CPO、智能音箱、能源金属概念走强[东方财富](https://www.eastmoney.com) [界面新闻](https://www.jiemian.com)",
+            "value": "",
             "source": "",
-            "title": "A股（12月16日收盘）",
-            "value": ""
+            "title": "A股（12月16日收盘）"
           },
           {
             "body": "恒生指数 21,956.81（-0.77%）[东方财富](https://www.eastmoney.com)",
+            "value": "",
             "source": "",
-            "title": "港股",
-            "value": ""
+            "title": "港股"
           },
           {
             "body": "",
+            "value": "",
             "source": "",
-            "title": "大宗商品",
-            "value": ""
+            "title": "大宗商品"
           },
           {
             "body": "约3,638-3,672美元/盎司（-1.7%~-2.7%），触及两周低点；美元走强及加息预期施压[NewsPim](https://global.newspim.com/news/view/20261217000045)",
+            "value": "",
             "source": "",
-            "title": "COMEX黄金期货",
-            "value": ""
+            "title": "COMEX黄金期货"
           },
           {
             "body": "78.34美元/桶（+2.97%）；布伦特原油：86.18美元/桶（+3.62%），受中东油轮遇袭及美国原油库存意外大降210万桶推动[NewsPim](https://global.newspim.com/news/view/20261217000045)",
+            "value": "",
             "source": "",
-            "title": "WTI原油",
-            "value": ""
+            "title": "WTI原油"
           },
           {
             "body": "106.58（接近21个月高点）[FXBus](https://www.fxbus.com/cn/markets)",
+            "value": "",
             "source": "",
-            "title": "美元指数",
-            "value": ""
+            "title": "美元指数"
           },
           {
             "body": "6.7130（+0.16%）[FXBus](https://www.fxbus.com/cn/markets)",
+            "value": "",
             "source": "",
-            "title": "美元/人民币",
-            "value": ""
+            "title": "美元/人民币"
           },
           {
             "body": "比特币跌5.36%至42,778美元[界面新闻](https://www.jiemian.com)",
+            "value": "",
             "source": "",
-            "title": "加密货币",
-            "value": ""
+            "title": "加密货币"
           }
         ]
       }

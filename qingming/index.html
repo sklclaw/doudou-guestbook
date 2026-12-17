@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-site-depth="1">
 <head>
+
 
 
 
@@ -10,9 +11,9 @@
 <meta property="og:title" content="清明上河图 · 汴京一日">
 <meta property="og:description" content="以史实为依据，走进《清明上河图》里的北宋汴京：虹桥、漕船、街市与市井生活。">
 <meta property="og:url" content="https://semperaug.github.io/doudou-guestbook/qingming/index.html">
-<meta property="og:image" content="https://semperaug.github.io/doudou-guestbook/promo/poster_beta1.1.png">
+<meta property="og:image" content="../promo/poster_beta1.1.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "清明上河图 · 汴京一日", "description": "以史实为依据，走进《清明上河图》里的北宋汴京：虹桥、漕船、街市与市井生活。", "url": "https://semperaug.github.io/doudou-guestbook/qingming/index.html", "image": "https://semperaug.github.io/doudou-guestbook/promo/poster_beta1.1.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "清明上河图 · 汴京一日", "description": "以史实为依据，走进《清明上河图》里的北宋汴京：虹桥、漕船、街市与市井生活。", "url": "https://semperaug.github.io/doudou-guestbook/qingming/index.html", "image": "../promo/poster_beta1.1.png"}</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#e9dfca" />
@@ -20,8 +21,11 @@
   <title>清明上河图 · 汴京一日</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="a11y-styles.css" />
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
+  <a class="skip-link" href="#main">跳到正文</a>
   <div class="paper-grain" aria-hidden="true"></div>
 
   <header class="site-header" id="top">
@@ -41,7 +45,7 @@
     </button>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-image" role="img" aria-label="张择端《清明上河图》全卷"></div>
       <div class="hero-wash" aria-hidden="true"></div>
@@ -101,15 +105,17 @@
         </div>
         <div class="experience-tools reveal">
           <div class="segmented" role="group" aria-label="光线模式">
-            <button class="active" type="button" data-light="day">晨光</button>
-            <button type="button" data-light="dusk">暮色</button>
+            <button class="active" type="button" data-light="day" aria-pressed="true">晨光</button>
+            <button type="button" data-light="dusk" aria-pressed="false">暮色</button>
           </div>
           <button class="tool-button" id="tourToggle" type="button" aria-pressed="false">自动漫游</button>
           <button class="tool-button icon-button" id="fullscreenBtn" type="button" aria-label="全屏观看">⛶</button>
         </div>
       </div>
 
-      <div class="scene-stage dusk-ready" id="sceneStage" tabindex="0" aria-label="可拖动的汴京复原场景">
+      <div class="scene-stage dusk-ready" id="sceneStage" tabindex="0" role="group" aria-label="可拖动的汴京复原场景" aria-describedby="sceneKeyboardHelp">
+          <p class="visually-hidden" id="sceneKeyboardHelp">左右方向键移动画面，加减键缩放，Escape 关闭知识点。也可使用下方四个场景按钮。</p>
+          <p class="visually-hidden" id="sceneStatus" role="status" aria-live="polite"></p>
         <div class="scene-world" id="sceneWorld">
           <svg class="scene-svg" viewBox="0 0 4200 1100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="北宋汴京河岸、虹桥、舟船和街市的艺术复原">
             <defs>
@@ -327,7 +333,7 @@
             <rect class="dusk-overlay" width="4200" height="1100" fill="#b95f3f" opacity="0" pointer-events="none" />
           </svg>
 
-          <div class="hotspot-layer" aria-label="场景知识点">
+          <div class="hotspot-layer" role="group" aria-label="场景知识点">
             <button class="hotspot" type="button" data-stop="country" style="left:430px;top:610px"><span>1</span><b>郊野春色</b></button>
             <button class="hotspot" type="button" data-stop="river" style="left:1130px;top:585px"><span>2</span><b>汴河漕运</b></button>
             <button class="hotspot main" type="button" data-stop="bridge" style="left:2110px;top:610px"><span>3</span><b>虹桥争渡</b></button>
@@ -344,7 +350,7 @@
         </div>
         <button class="scene-close" id="sceneClose" type="button" aria-label="关闭知识点">×</button>
 
-        <aside class="info-panel" id="infoPanel" aria-live="polite">
+        <aside class="info-panel" id="infoPanel" role="region" aria-labelledby="infoTitle" aria-live="polite" aria-hidden="true" inert>
           <div class="info-top"><span id="infoIndex">03</span><button type="button" id="infoClose" aria-label="关闭">×</button></div>
           <p class="info-kicker" id="infoKicker">画眼 · 虹桥</p>
           <h3 id="infoTitle">一桥飞跨，百舸争渡</h3>
@@ -355,10 +361,10 @@
       </div>
 
       <div class="scene-nav section-shell" role="group" aria-label="场景导航">
-        <button type="button" data-go="country"><span>01</span><strong>郊野春色</strong><small>疏柳 · 农舍 · 归人</small></button>
-        <button type="button" data-go="river"><span>02</span><strong>汴河漕运</strong><small>粮船 · 码头 · 纤夫</small></button>
-        <button type="button" data-go="bridge" class="active"><span>03</span><strong>虹桥争渡</strong><small>编木拱 · 落桅 · 人潮</small></button>
-        <button type="button" data-go="city"><span>04</span><strong>城门街市</strong><small>商铺 · 车马 · 百业</small></button>
+        <button type="button" data-go="country" aria-pressed="false"><span>01</span><strong>郊野春色</strong><small>疏柳 · 农舍 · 归人</small></button>
+        <button type="button" data-go="river" aria-pressed="false"><span>02</span><strong>汴河漕运</strong><small>粮船 · 码头 · 纤夫</small></button>
+        <button type="button" data-go="bridge" class="active" aria-pressed="true"><span>03</span><strong>虹桥争渡</strong><small>编木拱 · 落桅 · 人潮</small></button>
+        <button type="button" data-go="city" aria-pressed="false"><span>04</span><strong>城门街市</strong><small>商铺 · 车马 · 百业</small></button>
       </div>
     </section>
 
@@ -368,22 +374,22 @@
         <div><p class="kicker">FOUR MOMENTS</p><h2>长卷里的四束光</h2></div>
       </div>
       <div class="scene-cards">
-        <button class="scene-card reveal" type="button" data-go="country">
+        <article class="scene-card reveal"><button class="scene-card-hit" type="button" data-go="country" aria-label="走近郊野春色，查看场景考据"></button>
           <div class="card-image"><img src="assets/countryside.webp" alt="《清明上河图》郊野段" loading="lazy" /><span>01</span></div>
           <div class="card-body"><p>郊野 · 晨雾</p><h3>春色从柳枝头开始</h3><span>农舍、薄雾、驮炭毛驴与踏春归人，构成入城的序曲。</span><b>走近郊野 ↗</b></div>
-        </button>
-        <button class="scene-card reveal" type="button" data-go="river">
+        </article>
+        <article class="scene-card reveal"><button class="scene-card-hit" type="button" data-go="river" aria-label="走近汴河漕运，查看场景考据"></button>
           <div class="card-image"><img src="assets/bridge.webp" alt="《清明上河图》汴河与舟船段" loading="lazy" /><span>02</span></div>
           <div class="card-body"><p>汴河 · 舟楫</p><h3>一条河养活一座城</h3><span>汴河是北宋都城漕运命脉，粮货与人口随水路汇聚汴京。</span><b>走近汴河 ↗</b></div>
-        </button>
-        <button class="scene-card reveal" type="button" data-go="bridge">
+        </article>
+        <article class="scene-card reveal"><button class="scene-card-hit" type="button" data-go="bridge" aria-label="走近虹桥争渡，查看场景考据"></button>
           <div class="card-image"><img src="assets/bridge.webp" alt="《清明上河图》虹桥段" loading="lazy" /><span>03</span></div>
           <div class="card-body"><p>虹桥 · 正午</p><h3>全卷最紧张的一分钟</h3><span>大船欲过桥洞，船工落桅、撑篙、拉绳，桥上行人驻足惊呼。</span><b>走近虹桥 ↗</b></div>
-        </button>
-        <button class="scene-card reveal" type="button" data-go="city">
+        </article>
+        <article class="scene-card reveal"><button class="scene-card-hit" type="button" data-go="city" aria-label="走近城门街市，查看场景考据"></button>
           <div class="card-image"><img src="assets/city.webp" alt="《清明上河图》城门与街市段" loading="lazy" /><span>04</span></div>
           <div class="card-body"><p>街市 · 人声</p><h3>城门之后，百业烟火</h3><span>酒肆、茶坊、食摊、药铺与车马交织，城市日常在此展开。</span><b>走近街市 ↗</b></div>
-        </button>
+        </article>
       </div>
     </section>
 
@@ -391,10 +397,11 @@
       <div class="section-shell original-head">
         <div class="section-heading compact reveal"><span class="section-no">04</span><div><p class="kicker">THE ORIGINAL SCROLL</p><h2>展开原画</h2></div></div>
         <div class="original-tools reveal">
-          <button type="button" id="originalOut">−</button><button type="button" id="originalReset">复位</button><button type="button" id="originalIn">＋</button>
+          <button type="button" id="originalOut" aria-label="缩小原画">−</button><button type="button" id="originalReset" aria-label="复位原画">复位</button><button type="button" id="originalIn" aria-label="放大原画">＋</button>
         </div>
       </div>
-      <div class="original-viewer reveal" id="originalViewer" tabindex="0" aria-label="原画长卷，可横向滚动">
+      <div class="original-viewer reveal" id="originalViewer" tabindex="0" role="region" aria-label="原画长卷，可横向滚动" aria-describedby="originalKeyboardHelp">
+        <p class="visually-hidden" id="originalKeyboardHelp">获得焦点后可用左右方向键滚动，也可使用上方缩小、复位和放大按钮。</p>
         <img src="assets/qingming-original.webp" alt="张择端《清明上河图》全卷，从右向左由郊野、虹河到城市" id="originalImage" loading="lazy" />
         <div class="original-guide"><span>郊野</span><i></i><span>汴河 · 虹桥</span><i></i><span>城市</span></div>
       </div>
@@ -428,6 +435,19 @@
     <a href="#top">回到卷首 ↑</a>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="a11y-app.js"></script>
+<script>
+(() => {
+  const parts = location.pathname.split("/").filter(Boolean);
+  const depth = Number(document.documentElement.dataset.siteDepth || 0);
+  const root = new URL("/" + parts.slice(0, Math.max(0, parts.length - depth)).join("/") + (parts.length > depth ? "/" : ""), location.origin);
+  if (location.protocol.startsWith("http")) {
+    const page = new URL("qingming/index.html", root);
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.href = page.href;
+    document.querySelectorAll('meta[property="og:url"]').forEach(el => { el.content = page.href; });
+  }
+})();
+</script>
 </body>
 </html>
