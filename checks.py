@@ -241,6 +241,49 @@ def check_site(root: Path) -> dict:
             elif target is not None and not target.exists():
                 error("dead-link", path, f"CSS url({ref!r}) -> {target.relative_to(root).as_posix()} not found")
 
+    # Inline <script> syntax gate: an HTML-embedded JS typo silently kills the
+    # whole page logic (2026-12-17 real incident: unbalanced brace in guestbook
+    # fallback shipped broken because nothing parsed inline JS).
+    node_bin = None
+    import shutil
+    for cand in (str(Path.home() / ".hermes/tools/node-26.12.1-linux-x64/bin/node"), "node"):
+        resolved = shutil.which(cand) if not str(cand).startswith("/") or Path(cand).exists() else None
+        if resolved:
+            node_bin = resolved
+            break
+    if node_bin:
+        import subprocess
+        import tempfile
+        for path in files:
+            if path.suffix.lower() not in {".html", ".htm"}:
+                continue
+            text = path.read_text(encoding="utf-8", errors="replace")
+            for idx, block in enumerate(re.finditer(r"<script(?![^>]*\bsrc=)([^>]*)>(.*?)</script>", text, re.S | re.I)):
+                attrs = block.group(1) or ""
+                type_match = re.search(r"type\s*=\s*['\"]?([\w/+-]+)", attrs, re.I)
+                if type_match and type_match.group(1).lower() not in {
+                        "text/javascript", "application/javascript", "module"}:
+                    continue  # importmap / ld+json / templates are data, not JS
+                body = block.group(2)
+                if not body.strip():
+                    continue
+                with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as tmp:
+                    tmp.write(body)
+                    tmp_path = tmp.name
+                try:
+                    r = subprocess.run([node_bin, "--check", tmp_path], capture_output=True, text=True, timeout=20)
+                    if r.returncode != 0:
+                        lines = [l for l in (r.stderr or "").splitlines() if l.strip() and not l.startswith("Node.js")]
+                        detail = next((l for l in lines if "SyntaxError" in l or "Error" in l), lines[0] if lines else "node --check failed")
+                        error("inline-js", path, f"script#{idx} syntax error: {detail[:160]}")
+                except (subprocess.TimeoutExpired, OSError):
+                    pass
+                finally:
+                    try:
+                        Path(tmp_path).unlink()
+                    except OSError:
+                        pass
+
     # Public JSON and feeds: secrets + required data schema.
     for path in files:
         if path.suffix.lower() not in {".json", ".xml"}:
