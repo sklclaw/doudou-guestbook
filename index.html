@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="豆豆龙每日情报宣读：用三遍阅读，从结论、事实到口径。">
@@ -13,12 +14,12 @@
 <meta property="og:title" content="豆豆龙 · 三遍简报">
 <meta property="og:description" content="每天用三遍阅读，从结论、事实到口径；保留来源，也保留不知道。">
 <meta property="og:url" content="https://semperaug.github.io/doudou-guestbook/">
-<meta property="og:image" content="https://semperaug.github.io/doudou-guestbook/promo/poster_beta1.1.png">
+<meta property="og:image" content="./promo/poster_beta1.1-1280.webp">
 <meta property="og:image:alt" content="豆豆龙三遍简报">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="豆豆龙 · 三遍简报">
 <meta name="twitter:description" content="每天用三遍阅读，从结论、事实到口径；保留来源，也保留不知道。">
-<meta name="twitter:image" content="https://semperaug.github.io/doudou-guestbook/promo/poster_beta1.1.png">
+<meta name="twitter:image" content="./promo/poster_beta1.1-1280.webp">
 <link rel="alternate" type="application/rss+xml" title="豆豆龙三遍简报 RSS" href="./feed.xml">
 <link rel="alternate" type="application/feed+json" title="豆豆龙三遍简报 JSON Feed" href="./feed.json">
 <script type="application/ld+json">
@@ -27,25 +28,25 @@
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://semperaug.github.io/doudou-guestbook/#website",
-      "url": "https://semperaug.github.io/doudou-guestbook/",
+      "@id": "./#website",
+      "url": "./",
       "name": "豆豆龙三遍简报",
       "description": "每日情报宣读：结论、事实、口径三遍阅读。",
       "inLanguage": "zh-CN",
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "https://semperaug.github.io/doudou-guestbook/search/?q={search_term_string}",
+        "target": "./search/?q={search_term_string}",
         "query-input": "required name=search_term_string"
       }
     },
     {
       "@type": "Blog",
-      "@id": "https://semperaug.github.io/doudou-guestbook/#blog",
-      "url": "https://semperaug.github.io/doudou-guestbook/",
+      "@id": "./#blog",
+      "url": "./",
       "name": "豆豆龙三遍简报",
       "description": "每日早报、外部热榜与深度周报。",
       "inLanguage": "zh-CN",
-      "isPartOf": { "@id": "https://semperaug.github.io/doudou-guestbook/#website" }
+      "isPartOf": { "@id": "./#website" }
     }
   ]
 }
@@ -67,6 +68,13 @@
   .macro-group h3 { font-family: var(--mono); font-size: 0.8125rem; letter-spacing: 0.04em; }
   .macro-group .macro-grid { margin-bottom: 1rem; }
   .macro-expand { margin-top: 0.75rem; }
+  .macro-empty { max-width: 68ch; padding: 1.25rem; border: 1px solid var(--line); }
+  .macro-empty h3, .macro-item h4 { margin: 0 0 .6rem; }
+  .macro-context { margin-bottom: 1.25rem; padding: 1rem; border-left: 4px solid var(--ink); background: var(--paper); }
+  .macro-update-note, .macro-history-links { margin: 0; line-height: 1.8; }
+  .macro-history-links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: .5rem; }
+  .macro-missing { color: var(--muted); }
+  .macro-group-updated { margin: -.25rem 0 .75rem; color: var(--muted); font-size: .875rem; }
   .macro-item .value[data-empty="true"] { font-size: 1rem; line-height: 1.6; letter-spacing: 0; }
   .trend-more { margin-top: 1.25rem; }
   .trend-list h3 a { overflow-wrap: anywhere; }
@@ -171,7 +179,7 @@
 <header class="masthead">
   <a class="brand" href="#pass-1" aria-label="豆豆龙，回到第一遍"><svg class="brand-avatar" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#mint-mascot"/></svg><strong>豆豆龙</strong><span>DAILY<br>BRIEFING</span></a>
   <div class="issue">
-    <div class="issue-time"><b id="issue-date">2026-12-17 / 今日简报</b><span id="issue-updated">更新于 2026-12-17 10:28 CST</span></div>
+    <div class="issue-time"><b id="issue-date">2026-12-17 / 今日简报</b><span id="issue-updated">更新于 2026-12-17 11:58 CST</span></div>
     <button class="read-state" id="read-state" type="button" aria-pressed="false" disabled>标记今日已读</button>
   </div>
 </header>
@@ -395,6 +403,9 @@
     .replace(/(?:https?:\/\/)?(?:localhost|(?:\d{1,3}\.){3}\d{1,3})(?::\d+)?/gi, '[地址已隐藏]')
     .replace(/(?:\/home|\/mnt)\/[^\s，。；、）)]+/g, '[路径已隐藏]');
   const list = value => Array.isArray(value) ? value : [];
+  // Deployment root is derived from the current pathname, not a hard-coded repository prefix.
+  const SITE_ROOT = new URL('./', window.location.href);
+  const MACRO_UPDATE_SCHEDULE = '宏观读数随每日简报发布，数据抓取完成后更新（通常 10:30 前，CST）；未发布或抓取失败时不填占位数。各指标按来源发布时间更新，不是实时行情。';
   const state = { data: null, archive: [], filter: '全部', depth: 'summaries', expanded: false, trendingExpanded: false, weeklyIndex: 0, tab: 'macro', readKey: null };
 
   function showError(message) {
@@ -507,26 +518,54 @@
     more.textContent = state.expanded ? '收起长清单' : `展开其余 ${items.length - 4} 条`;
   }
 
+  function hasText(value) {
+    return value !== undefined && value !== null && String(value).trim() !== '';
+  }
+
+  function safeInternalHref(value, fallback) {
+    const href = String(value || '').trim();
+    if (!href || href.startsWith('//') || /^[a-z][a-z0-9+.-]*:/i.test(href)) return fallback;
+    try {
+      const url = new URL(href, SITE_ROOT);
+      return url.origin === SITE_ROOT.origin ? url.href : fallback;
+    } catch { return fallback; }
+  }
+
   function renderMacro() {
-    const macro = state.data.macro || {};
-    const groups = list(macro.groups).map(group => ({ ...group, items: list(group.items) })).filter(group => group.items.length > 0);
+    const rawMacro = state.data && state.data.macro;
+    const macro = rawMacro && typeof rawMacro === 'object' && !Array.isArray(rawMacro) ? rawMacro : {};
+    const groups = list(macro.groups).filter(group => group && typeof group === 'object').map(group => ({
+      ...group,
+      items: list(group.items).filter(item => item && typeof item === 'object')
+    })).filter(group => group.items.length > 0);
+    const updated = safePublicText(macro.updated_at || state.data.updated_at_human || state.data.updated_at || '时间待更新');
+    const published = hasText(macro.date) ? safePublicText(macro.date) : '发布日期待更新';
+    const source = safePublicText(macro.source || '公开统计数据');
+    const schedule = safePublicText(macro.update_schedule || MACRO_UPDATE_SCHEDULE);
+    const historyHref = safeInternalHref(macro.history_url, new URL('archive.html#pass-3', SITE_ROOT).href);
+    const rawHref = new URL('data.json', SITE_ROOT).href;
+    const note = `<p class="macro-update-note"><strong>何时更新：</strong>${esc(schedule)}<br><strong>上一次更新时间：</strong>${esc(updated)}${hasText(macro.date) ? `（宏观发布日期：${esc(published)}）` : ''}。<br><strong>数据来源：</strong>${esc(source)}。</p><p class="macro-history-links"><a href="${esc(historyHref)}">查看历史宏观读数</a><a href="${esc(rawHref)}" target="_blank" rel="noopener noreferrer">查看本期原始数据</a></p>`;
+
     if (!groups.length) {
-      const updated = safePublicText(macro.updated_at || state.data.updated_at_human || state.data.updated_at || '时间待更新');
-      const source = safePublicText(macro.source || '公开统计数据');
-      $('#panel-macro').innerHTML = `<div class="empty-state macro-empty"><strong>本期暂无更新</strong><p>宏观读数还没有可展示的数据。更新时间：${esc(updated)}；数据源：${esc(source)}。</p></div>`;
+      $('#panel-macro').innerHTML = `<div class="empty-state macro-empty" role="status"><h3>本期暂无宏观读数</h3><p>当前数据没有可展示的指标。这里不会用 0、估算值或上期数字冒充本期数据。</p>${note}</div>`;
       return;
     }
+
     const renderMacroItem = (item, extra = false) => {
       const value = safePublicText(item.value);
       const source = safePublicText(item.source);
       const sourceHref = safeHttpHref(item.source_url);
-      const sourceMarkup = source ? (sourceHref ? `<a href="${esc(sourceHref)}" target="_blank" rel="noopener noreferrer">${esc(source)}</a>` : esc(source)) : '';
-      return `<article class="macro-item${extra ? ' macro-extra' : ''}"${extra ? ' hidden' : ''}><h3>${esc(safePublicText(item.title))}</h3>${value ? `<div class="macro-value">${esc(value)}</div>` : ''}<p>${esc(safePublicText(item.body))}${sourceMarkup ? `（${sourceMarkup}）` : ''}</p></article>`;
+      const sourceMarkup = source ? (sourceHref ? `<a href="${esc(sourceHref)}" target="_blank" rel="noopener noreferrer">${esc(source)}</a>` : esc(source)) : '<span class="macro-missing">来源待补充</span>';
+      const title = safePublicText(item.title) || '指标名称待更新';
+      const body = safePublicText(item.body) || '该指标本次未发布读数；请按上方更新时间回看，或从历史入口查阅上一期。';
+      const valueMarkup = value ? `<div class="macro-value">${esc(value)}</div>` : '<div class="macro-value" data-empty="true">数值暂未发布</div>';
+      return `<article class="macro-item${extra ? ' macro-extra' : ''}"${extra ? ' hidden' : ''}><h4>${esc(title)}</h4>${valueMarkup}<p>${esc(body)}（${sourceMarkup}）</p></article>`;
     };
-    $('#panel-macro').innerHTML = groups.map((group, groupIndex) => {
+    $('#panel-macro').innerHTML = `<div class="macro-context">${note}</div>` + groups.map((group, groupIndex) => {
       const items = group.items;
-      const expanded = false;
-      return `<section class="macro-group" data-group="${groupIndex}"><h3>${esc(safePublicText(group.label))} / ${items.length} 项</h3><div class="macro-grid">${items.slice(0, 6).map(item => renderMacroItem(item)).join('')}</div>${items.slice(6).map(item => renderMacroItem(item, true)).join('')}${items.length > 6 ? `<button class="text-button macro-expand" type="button" data-macro-group="${groupIndex}" aria-expanded="${expanded}">展开其余 ${items.length - 6} 项</button>` : ''}</section>`;
+      const label = safePublicText(group.label) || '宏观读数';
+      const groupUpdated = hasText(group.updated_at) ? `<p class="macro-group-updated">本组更新时间：${esc(safePublicText(group.updated_at))}</p>` : '';
+      return `<section class="macro-group" data-group="${groupIndex}"><h3>${esc(label)} / ${items.length} 项</h3>${groupUpdated}<div class="macro-grid">${items.slice(0, 6).map(item => renderMacroItem(item)).join('')}</div>${items.slice(6).map(item => renderMacroItem(item, true)).join('')}${items.length > 6 ? `<button class="text-button macro-expand" type="button" data-macro-group="${groupIndex}" aria-expanded="false">展开其余 ${items.length - 6} 项</button>` : ''}</section>`;
     }).join('');
     $$('[data-macro-group]', $('#panel-macro')).forEach(button => button.addEventListener('click', () => {
       const group = button.closest('.macro-group');
@@ -705,8 +744,8 @@
   async function init() {
     try {
       const [dataResult, archiveResult] = await Promise.allSettled([
-        loadJSON('./data.json'),
-        loadJSON('./archive.json')
+        loadJSON(new URL('data.json', SITE_ROOT).href),
+        loadJSON(new URL('archive.json', SITE_ROOT).href)
       ]);
       if (dataResult.status === 'rejected') throw dataResult.reason;
       const data = dataResult.value;
@@ -737,6 +776,28 @@
     }
   }
   init();
+})();
+</script>
+<script>
+(() => {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const root = new URL('./', location.href);
+  const page = new URL('index.html', root);
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical) canonical.href = page.href;
+  document.querySelectorAll('meta[property="og:url"]').forEach(el => { el.content = page.href; });
+  document.querySelectorAll('meta[property="og:image"], meta[name="twitter:image"]').forEach(el => { el.content = new URL('promo/poster_beta1.1-1280.webp', root).href; });
+  document.querySelectorAll('script[type="application/ld+json"]').forEach(script => {
+    try {
+      const expand = value => {
+        if (typeof value === 'string' && value.startsWith('./')) return new URL(value.slice(2), root).href;
+        if (Array.isArray(value)) return value.map(expand);
+        if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, expand(item)]));
+        return value;
+      };
+      script.textContent = JSON.stringify(expand(JSON.parse(script.textContent)));
+    } catch { /* Invalid optional metadata must not block the briefing. */ }
+  });
 })();
 </script>
 </body>

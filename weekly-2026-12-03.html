@@ -246,7 +246,7 @@
 <p>  - <strong>本地 clone 已更新至 <code>d66045c</code></strong>（4 笔别名补充：凑単/闪夠/个仁/GONG安），<strong>三样本回归 3/3 通过</strong>（黑话广告→高置信、正常文本→未命中、混淆写法→高置信，判定口径无退化），<strong>当前词条库 9 类 903 词条</strong>与 skill 记载一致。</p>
 <p>  - <strong>待办（仍在库）</strong>：11-20《AI 入局取证赛场》仍是 http/https 两条重复记录，做统计前需去重。</p>
 <ul>
-<li><strong>SuperAgent 观察期体检 1 条 WARN 已定位为误报</strong>（非插件故障）：<code>hermes plugins list</code> 非 tty 下表格只渲染 80 列，名字列被截成 <code>hermes-superag…</code>（15 字符），整串 grep 自然失败；<strong>加 <code>COLUMNS=200</code> 重跑即匹配到 1 次</strong>。<code>plugins list --json</code> 返回 <code>name=hermes-superagent, status=enabled, version=0.1.0, source=git</code>，插件目录存在、11-15 装的没动过。<strong>变化点是 hermes 在 11-30 23:44 被更新到 <code>8fc0374447</code>（另 11-24 新增 hindsight 插件，共 69 个）——是渲染变了，不是插件掉了</strong>。建议把 <code>check_plugin()</code> 改为按 <code>name</code> 字段精确比对，插件侧不用动；观察期关键约束（role 未设、无自动 tick）都没被触碰。</li>
+<li><strong>SuperAgent 观察期体检 1 条 WARN 已定位为误报</strong>（非插件故障）：<code>hermes plugins list</code> 非 tty 下表格只渲染 80 列，名字列被截成 <code>本机智能体任务…</code>（15 字符），整串 grep 自然失败；<strong>加 <code>COLUMNS=200</code> 重跑即匹配到 1 次</strong>。<code>plugins list --json</code> 返回 <code>name=本机智能体任务, status=enabled, version=0.1.0, source=git</code>，插件目录存在、11-15 装的没动过。<strong>变化点是 hermes 在 11-30 23:44 被更新到 <code>8fc0374447</code>（另 11-24 新增 hindsight 插件，共 69 个）——是渲染变了，不是插件掉了</strong>。建议把 <code>check_plugin()</code> 改为按 <code>name</code> 字段精确比对，插件侧不用动；观察期关键约束（role 未设、无自动 tick）都没被触碰。</li>
 </ul>
 <hr>
 <h2 id="section-3">主题关联</h2>

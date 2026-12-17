@@ -142,7 +142,7 @@
 <li><strong>投递形态（deliveries.db 实测）</strong>：11-22 三条全 delivered（通道可用）→ 11-23 三条全 delivered → <strong>11-24 一条 failed（iLink ret=-2 会话未就绪）= 通道确认关闭</strong> → <strong>11-25 两条全 failed = 通道确认关闭</strong> → 11-26 三条全 delivered（恢复）→ 11-27 一条 failed 两条 delivered（<strong>半开</strong>）→ 11-28 三条 delivered 一条 failed（<strong>半开</strong>，含 1 条 for_failure 补投）——「两好两坏一半开」交替，判据仍是 deliveries.db 实际投递结果。</li>
 <li><strong>daily-news-push 落盘 7/7 天</strong>（连续第 3 个全勤窗口；本窗口 42 份 / 135,203 字节，含 11-28 新增的 Hunter 取证新文、SuperAgent 体检、推送链哨兵任务落盘件）——「先写盘后推送」修复持续生效。</li>
 <li><strong>推送链哨兵 <code>8a97e5564005</code>（11-28 14:47）首次报出「排期/配置被改 5 处」</strong>：豆豆龙-自动任务 体检、豆豆龙-SuperAgent 观察期体检、Emby 解封监控、Hunter 取证新文通知四任务配置变更——需人工确认是预期内改动还是误改。</li>
-<li><strong>SuperAgent 观察期体检 1 WARN 定位为误报</strong>：非 tty 下 <code>hermes plugins list</code> 表格渲染截断（<code>hermes-superag…</code>）导致 grep 整串失败，插件实际 <code>status=enabled</code>（<code>plugins list --json</code> 实测）；修法 <code>check_plugin()</code> 改用 --json 按 name 精确比对（按指示未改）。</li>
+<li><strong>SuperAgent 观察期体检 1 WARN 定位为误报</strong>：非 tty 下 <code>hermes plugins list</code> 表格渲染截断（<code>本机智能体任务…</code>）导致 grep 整串失败，插件实际 <code>status=enabled</code>（<code>plugins list --json</code> 实测）；修法 <code>check_plugin()</code> 改用 --json 按 name 精确比对（按指示未改）。</li>
 <li><strong>11-26 版本化事故教训第二次执行</strong>：本期跑前 <code>ls weekly-2026-11-28*</code> 为空、写主本 + 双副本、不覆盖任何既有文件；22:50 兜底任务 <code>7dc0dca56484</code> 的「直接覆盖主本」问题仍未修，<strong>建议兜底写盘前 ls 叠版</strong>。</li>
 <li><strong>采集侧</strong>：daily-brief 7/7 全部落盘（连续第 13 个完整 7 日窗口）；美国 10 月 CPI 同比因 2025-10 停摆基期缺失 BLS 明确不发布（<strong>美银插值 3.8%/2.7% 属模型推演，连续第 15 个窗口不作事实采信</strong>）；宏观早报「未来数据过滤」防线继续生效（11 月 PMI 标 11-30 待公布、无未来数据提前写出）。</li>
 </ul>
