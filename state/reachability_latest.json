@@ -1,0 +1,24 @@
+{
+  "ts": "2026-12-18T11:15:32+00:00",
+  "github": {
+    "url": "https://semperaug.github.io/doudou-guestbook/",
+    "status": "hidden",
+    "http_code": 404,
+    "cf_cache_status": "",
+    "probed_at": "2026-12-18T11:15:32+00:00"
+  },
+  "ecs": {
+    "url": "http://47.100.170.7:8880/",
+    "status": "live",
+    "http_code": 200,
+    "cf_cache_status": "",
+    "probed_at": "2026-12-18T11:15:32+00:00"
+  },
+  "japan": {
+    "url": "https://37373399.xyz/",
+    "status": "live",
+    "http_code": 200,
+    "cf_cache_status": "DYNAMIC",
+    "probed_at": "2026-12-18T11:15:32+00:00"
+  }
+}
