@@ -1,0 +1,11 @@
+.xmas-snow{position:fixed;inset:0;display:block;width:100%;height:100%;pointer-events:none;z-index:40}
+.xmas-ribbon{position:fixed;top:0;right:0;left:0;height:4px;pointer-events:none;z-index:41;background:repeating-linear-gradient(135deg,#B3282D 0 10px,#1F5A3D 10px 20px,#D6A84B 20px 24px)}
+.xmas-badge{position:absolute;top:clamp(.75rem,2vw,1.25rem);right:var(--gutter);z-index:2;display:inline-flex;align-items:center;gap:.4rem;max-width:calc(100% - var(--gutter) - var(--gutter));padding:.45rem .75rem;border:1px solid var(--ink);border-radius:999px;background:#B3282D;color:var(--paper);font-family:var(--mono);font-size:.75rem;font-weight:700;line-height:1.4;letter-spacing:.02em;white-space:nowrap;pointer-events:none}
+.xmas-toggle{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:110;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:2px solid var(--ink);border-radius:50%;background:var(--paper);color:var(--ink);font:700 1.25rem/1 var(--sans);box-shadow:0 2px 0 var(--ink);cursor:pointer}
+.xmas-toggle:hover{background:var(--acid)}
+.xmas-toggle:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (max-width:43.75rem){.xmas-toggle{bottom:calc(4.75rem + env(safe-area-inset-bottom))}}
+.xmas-off .xmas-ribbon,.xmas-off .xmas-badge{display:none}
+@media (prefers-reduced-motion:no-preference){.xmas-badge{animation:xmas-breathe 6s ease-in-out infinite}}
+@keyframes xmas-breathe{0%,100%{opacity:.82;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
+@media print{.xmas-snow,.xmas-ribbon,.xmas-toggle,.xmas-badge{display:none!important}}
