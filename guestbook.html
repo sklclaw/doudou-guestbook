@@ -38,14 +38,14 @@
   <section class="guestbook-hero" aria-labelledby="guestbook-title">
     <div class="wrap">
       <div><p class="pass-kicker">GUESTBOOK / 留言板</p><h1 id="guestbook-title">留一条可追溯的话。</h1></div>
-      <p class="guestbook-lede">建议、补充与不同看法都欢迎。留言通过 GitHub Issues 公开发布并经过审核，请勿填写密码、证件号等敏感信息。</p>
+      <p class="guestbook-lede">建议、补充与不同看法都欢迎。留言发布在本站点并经过审核，请勿填写密码、证件号等敏感信息。</p>
     </div>
   </section>
 
   <div class="guestbook-layout">
     <form class="guestbook-form" id="gb-form" aria-labelledby="form-title" novalidate>
       <h2 id="form-title">写一条留言</h2>
-      <p class="guestbook-sub" id="gb-submit">提交后会打开 GitHub 新建 Issue 页面，填写完成后点 Submit new issue 才会发布。新 Issue 先进入自动审核；只有 approved 标签的开放留言，或已关闭且有人工回复的留言才会展示。</p>
+      <p class="guestbook-sub" id="gb-submit">提交后立即进入本站公开留言列表（同一 IP 每分钟限发一条）。发现垃圾或违规内容会被下线；你也可通过 GitHub Issues 留言，两通道都会汇总展示。</p>
       <div class="guestbook-fields">
         <div class="guestbook-field">
           <label for="gb-name">昵称 <span aria-hidden="true">*</span></label>
@@ -64,7 +64,7 @@
         </div>
       </div>
       <div class="guestbook-actions">
-        <button type="submit" class="guestbook-submit" id="gb-submit-button">打开 GitHub 提交留言</button>
+        <button type="submit" class="guestbook-submit" id="gb-submit-button">发布留言</button>
       </div>
       <p class="guestbook-feedback" id="gb-note" role="status" aria-live="polite" aria-atomic="true"></p>
     </form>
@@ -168,7 +168,7 @@
     listEl.replaceChildren();
     $('gb-count').textContent = issues.length + ' 条已审核留言';
     if (!issues.length) {
-      listEl.append(element('li', 'guestbook-empty', '暂时没有已审核留言。你仍可以通过 GitHub 提交，审核通过后显示。'));
+      listEl.append(element('li', 'guestbook-empty', '暂时没有留言。欢迎在上方写下第一条。'));
       return;
     }
     const fragment = document.createDocumentFragment();
