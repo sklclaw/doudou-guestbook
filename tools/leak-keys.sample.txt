@@ -1,0 +1,25 @@
+# Public-artifact leak keys, one Python regex per line.
+# Copy/adapt for --keys.  The scanner also has these built in, so an explicit
+# --keys file replaces (rather than extends) this default set.
+# English terms are matched case-insensitively by the scanner.
+
+# Internal scheduling terms.  The scanner suppresses the explicit explanatory
+# phrase "cron job 不存在" when cron is the only match on that line.
+\bcron\b
+推送侧|采集链路|digest\s*槽位|巡检|看门狗|watchdog
+
+# LAN addressing (any 192.168.x.y address, not just one host).
+(?<![\d.])192\.168\.\d{1,3}(?:\.\d{1,3}){1}(?![\d.])
+
+# Local filesystem paths.  href="/weekly-x.html" does not match either branch.
+/home/|~/
+
+# Task/job identifiers: this spelling preserves the original --keys contract.
+# The scanner recognizes it and uses linear candidate + per-line context passes,
+# avoiding quadratic lookahead scans on minified single-line assets.
+(?i)(?=[^\r\n]*\b(?:task|job)\b)[0-9a-f]{12,24}\b
+
+# Project skill/supplier names and existing redact vocabulary.
+(?i)\b(?:hermes|step-5|openclaw)\b
+(?i)openclaw-kb|hermes[-_][a-z0-9_-]+|至尊联盟|本地资产门户
+(?i)trycloudflare\.com|ngrok(?:-free)?\.app|ngrok\.io|loca\.lt|serveo\.net
