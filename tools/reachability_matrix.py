@@ -23,7 +23,12 @@ import sys
 import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
-from urllib.request import Request, urlopen
+from urllib.request import Request, build_opener, ProxyHandler
+
+# Always probe anonymously over direct egress: Clash proxy env vars would
+# otherwise route checks through 192.168.10.1:7890 and produce false downs
+# (same rationale as gh_visibility_probe.py, 2026-12-17).
+urlopen = build_opener(ProxyHandler({})).open
 
 FACES = ("github", "ecs", "japan")
 ENV_KEYS = {"github": "BLOG_GH_URL", "ecs": "BLOG_ECS_URL", "japan": "BLOG_JP_URL"}
@@ -65,6 +70,34 @@ def nocache_url(url: str, epoch: int) -> str:
     return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), parts.fragment))
 
 
+def _curl_once(url: str, timeout: int) -> tuple[int, str]:
+    """Fallback probe via curl.
+
+    Cloudflare in front of the Japan site resets Python urllib TLS
+    handshakes (Errno 104) while curl succeeds — verified live on
+    2026-12-18.  Keep the same (status, cf-cache-status) contract.
+    """
+    import subprocess
+    import tempfile
+    try:
+        with tempfile.NamedTemporaryFile(mode="r+", suffix=".hdr") as hdr:
+            proc = subprocess.run(
+                ["curl", "-s", "-o", "/dev/null", "-D", hdr.name,
+                 "-w", "%{http_code}", "--max-time", str(timeout),
+                 "--noproxy", "*",
+                 "-A", USER_AGENT, "-H", "Cache-Control: no-cache", url],
+                capture_output=True, text=True, timeout=timeout + 5)
+            code = int(proc.stdout.strip()) if proc.stdout.strip().isdigit() else 0
+            hdr.seek(0)
+            cache = ""
+            for line in hdr:
+                if line.lower().startswith("cf-cache-status:"):
+                    cache = line.split(":", 1)[1].strip()
+            return code, cache
+    except Exception:
+        return 0, ""
+
+
 def get_once(url: str, timeout: int = TIMEOUT) -> tuple[int, str]:
     """Return (HTTP status, cf-cache-status); HTTP errors retain their status."""
     request = Request(url, method="GET", headers={
@@ -81,6 +114,9 @@ def get_once(url: str, timeout: int = TIMEOUT) -> tuple[int, str]:
         finally:
             exc.close()
         return code, cache
+    except (URLError, OSError):
+        # urllib blocked at transport level (TLS fingerprint reset etc.) — retry via curl
+        return _curl_once(url, timeout)
     try:
         return int(response.getcode()), header_value(getattr(response, "headers", None), "cf-cache-status")
     finally:
