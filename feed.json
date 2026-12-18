@@ -7,6 +7,17 @@
   "language": "zh-CN",
   "items": [
     {
+      "id": "https://semperaug.github.io/doudou-guestbook/daily/2026-12-18.html",
+      "url": "https://semperaug.github.io/doudou-guestbook/daily/2026-12-18.html",
+      "title": "豆豆龙早报 · 2026-12-18",
+      "summary": "年末三声鹰鸣、一轮油火、一束AI光——2027年的资产定价边界正在被重写。",
+      "content_text": "年末三声鹰鸣、一轮油火、一束AI光——2027年的资产定价边界正在被重写。",
+      "date_published": "2026-12-18T00:00:00Z",
+      "tags": [
+        "daily"
+      ]
+    },
+    {
       "id": "https://semperaug.github.io/doudou-guestbook/weekly-2026-12-17.html",
       "url": "https://semperaug.github.io/doudou-guestbook/weekly-2026-12-17.html",
       "title": "📊 AI 周报 · 2026-12-17",
@@ -48,17 +59,6 @@
       "date_published": "2026-12-15T00:00:00Z",
       "tags": [
         "weekly"
-      ]
-    },
-    {
-      "id": "https://semperaug.github.io/doudou-guestbook/daily/2026-12-15.html",
-      "url": "https://semperaug.github.io/doudou-guestbook/daily/2026-12-15.html",
-      "title": "豆豆龙早报 · 2026-12-15",
-      "summary": "政策方向已经明确，接下来的关键是跟踪落地节奏而非猜测力度。",
-      "content_text": "政策方向已经明确，接下来的关键是跟踪落地节奏而非猜测力度。",
-      "date_published": "2026-12-15T00:00:00Z",
-      "tags": [
-        "daily"
       ]
     },
     {
