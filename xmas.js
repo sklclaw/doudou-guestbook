@@ -14,9 +14,10 @@
   }
 
   if (!enabledByUrlOrDate()) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   var body = document.body;
+  var motion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var reduced = !!(motion && motion.matches);
   var off = false;
   try {
     off = window.localStorage.getItem('gb-xmas-off') === '1';
@@ -29,6 +30,20 @@
   ribbon.setAttribute('aria-hidden', 'true');
   body.insertBefore(ribbon, body.firstChild);
 
+  var festoon = document.createElement('div');
+  festoon.className = 'xmas-festoon';
+  festoon.setAttribute('aria-hidden', 'true');
+  var dips = [1, 4, 7, 9, 10, 10, 9, 7, 4, 1, 3, 6];
+  for (var li = 0; li < 12; li++) {
+    var lamp = document.createElement('i');
+    lamp.style.left = ((li + 0.5) / 12 * 100) + '%';
+    lamp.style.top = dips[li] + 'px';
+    lamp.style.animationDelay = (-li * 0.29) + 's';
+    lamp.style.animationDuration = (2.8 + (li % 4) * 0.25) + 's';
+    festoon.appendChild(lamp);
+  }
+  body.insertBefore(festoon, ribbon.nextSibling);
+
   var hero = document.querySelector('.pass-one');
   var isHome = body.getAttribute('data-page') === 'home' || !!hero;
   if (isHome && hero) {
@@ -36,19 +51,92 @@
     badge.className = 'xmas-badge';
     badge.textContent = '🎄 圣诞版 · 12.20–1.2';
     hero.appendChild(badge);
+
+    var tree = document.createElement('div');
+    tree.className = 'xmas-tree';
+    tree.setAttribute('aria-hidden', 'true');
+    var ornaments = [
+      [76, 150, 5, '#B3282D'], [158, 139, 5, '#D6A84B'],
+      [113, 188, 6, '#315A9B'], [181, 205, 5, '#B3282D'],
+      [67, 232, 5, '#D6A84B'], [145, 246, 6, '#315A9B'],
+      [193, 270, 5, '#D6A84B'], [103, 286, 5, '#B3282D']
+    ];
+    var lights = [
+      [91, 116], [139, 105], [172, 151], [61, 178], [120, 166],
+      [199, 225], [84, 258], [155, 274], [122, 225], [181, 293]
+    ];
+    var ornamentSvg = '';
+    var lightSvg = '';
+    var bandSvg = '';
+    var greens = ['#1F5A3D', '#1C5639', '#195235', '#174E32', '#154A2F', '#13472C'];
+    for (var bi = 0; bi < greens.length; bi++) {
+      var y0 = 64 + bi * 22;
+      var y1 = y0 + 22;
+      var l0 = 120 - 89 * (y0 - 64) / 216;
+      var r0 = 120 + 89 * (y0 - 64) / 216;
+      var l1 = 120 - 89 * (y1 - 64) / 216;
+      var r1 = 120 + 89 * (y1 - 64) / 216;
+      bandSvg += '<polygon points="' + l0 + ',' + y0 + ' ' + r0 + ',' + y0 + ' ' +
+        r1 + ',' + y1 + ' ' + l1 + ',' + y1 + '" fill="' + greens[bi] + '"/>';
+    }
+    for (var oi = 0; oi < ornaments.length; oi++) {
+      var o = ornaments[oi];
+      ornamentSvg += '<circle cx="' + o[0] + '" cy="' + o[1] + '" r="' + o[2] +
+        '" fill="' + o[3] + '" stroke="#11150F" stroke-width="1.2"/>' +
+        '<circle cx="' + (o[0] - 1.4) + '" cy="' + (o[1] - 1.5) +
+        '" r="1" fill="#EEF1EA" opacity=".75"/>';
+    }
+    for (var ti = 0; ti < lights.length; ti++) {
+      var p = lights[ti];
+      lightSvg += '<circle class="xmas-tree-light" cx="' + p[0] + '" cy="' + p[1] +
+        '" r="3.2" style="animation-delay:' + (-ti * 0.37) +
+        's;animation-duration:' + (2.8 + (ti % 4) * 0.25) + 's"/>';
+    }
+    tree.innerHTML = '<svg viewBox="0 0 240 340" preserveAspectRatio="xMidYMax meet" focusable="false">' +
+      '<ellipse cx="120" cy="323" rx="102" ry="13" fill="#EEF1EA"/>' +
+      '<path d="M108 278h24v42h-24z" fill="#76513A"/>' +
+      '<path d="M120 30l13 27 30 5-22 21 6 30-27-15-27 15 6-30-22-21 30-5z" fill="#D6A84B" stroke="#11150F" stroke-width="2"/>' +
+      '<path d="M120 64L54 161l24-5-42 65 33-7-45 66h192l-45-66 33 7-42-65 24 5z" fill="#14532D" stroke="#11150F" stroke-width="2.5" stroke-linejoin="round"/>' +
+      bandSvg +
+      '<path d="M61 156l59-92 59 92M29 221l91-65 91 65M17 287l103-71 103 71" fill="none" stroke="#DCFF43" stroke-width="2" opacity=".32"/>' +
+      ornamentSvg + lightSvg +
+      '<path d="M28 302c18-12 37 7 55-2 20-10 31 8 51 0 22-9 39 7 78-2" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" opacity=".92"/>' +
+      '</svg>' +
+      '<div class="xmas-gifts"><i class="xmas-gift xmas-gift-red"></i>' +
+      '<i class="xmas-gift xmas-gift-green"></i><i class="xmas-gift xmas-gift-small"></i></div>';
+    hero.appendChild(tree);
   }
 
-  var canvas = document.createElement('canvas');
-  canvas.className = 'xmas-snow';
-  canvas.setAttribute('aria-hidden', 'true');
-  body.appendChild(canvas);
+  var guestbook = document.querySelector('.guestbook-hero');
+  if (guestbook) {
+    var wreath = document.createElement('div');
+    wreath.className = 'xmas-wreath';
+    wreath.setAttribute('aria-hidden', 'true');
+    wreath.innerHTML = '<svg viewBox="0 0 72 72" focusable="false">' +
+      '<circle cx="36" cy="39" r="24" fill="none" stroke="#14532D" stroke-width="10" stroke-dasharray="5 4"/>' +
+      '<circle cx="36" cy="39" r="24" fill="none" stroke="#1F5A3D" stroke-width="5" stroke-dasharray="2 7"/>' +
+      '<path d="M36 17L22 3l4 17zM36 17l14-14-4 17z" fill="#B3282D" stroke="#11150F" stroke-width="1.5"/>' +
+      '<circle cx="36" cy="18" r="4" fill="#D6A84B"/>' +
+      '<circle cx="19" cy="48" r="4" fill="#B3282D"/><circle cx="31" cy="59" r="4" fill="#B3282D"/>' +
+      '<circle cx="50" cy="53" r="4" fill="#B3282D"/></svg>';
+    guestbook.appendChild(wreath);
+  }
+
+  var canvas = null;
+  var ctx = null;
+  if (!reduced) {
+    canvas = document.createElement('canvas');
+    canvas.className = 'xmas-snow';
+    canvas.setAttribute('aria-hidden', 'true');
+    body.appendChild(canvas);
+    ctx = canvas.getContext('2d');
+  }
 
   var button = document.createElement('button');
   button.type = 'button';
   button.className = 'xmas-toggle';
   body.appendChild(button);
 
-  var ctx = canvas.getContext('2d');
   var width = 0;
   var height = 0;
   var flakes = [];
@@ -74,11 +162,11 @@
   }
 
   function clearCanvas() {
-    ctx.clearRect(0, 0, width, height);
+    if (ctx) ctx.clearRect(0, 0, width, height);
   }
 
   function resize() {
-    if (document.hidden) {
+    if (!ctx || document.hidden) {
       needsResize = true;
       return;
     }
@@ -136,7 +224,7 @@
   }
 
   function start() {
-    if (off || running || document.hidden) return;
+    if (!ctx || off || running || document.hidden) return;
     running = true;
     last = window.performance.now();
     frameId = window.requestAnimationFrame(paint);
