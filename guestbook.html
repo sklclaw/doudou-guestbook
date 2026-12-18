@@ -200,12 +200,14 @@
       const status = issue.state === 'closed' ? element('span', 'guestbook-status', '已关闭 · 已回复') : element('span', 'guestbook-status', '已审核');
       meta.append(status);
       const body = element('div', 'guestbook-body', parsed.message);
-      const issueLink = element('a', '', '查看原 Issue');
-      issueLink.href = issue.html_url;
-      issueLink.target = '_blank';
-      issueLink.rel = 'noopener';
-      issueLink.setAttribute('aria-label', `查看 ${name} 的留言原 Issue（新窗口）`);
-      body.append(document.createElement('br'), issueLink);
+      if (issue.html_url) {
+        const linkEl = element('a', '', '查看原 Issue');
+        linkEl.href = issue.html_url;
+        linkEl.target = '_blank';
+        linkEl.rel = 'noopener';
+        linkEl.setAttribute('aria-label', `查看 ${name} 的留言原 Issue（新窗口）`);
+        body.append(document.createElement('br'), linkEl);
+      }
       content.append(meta, body);
       const replies = asList(issue._humanReplies);
       if (replies.length) {
@@ -234,9 +236,29 @@
     return response.json();
   }
 
+  function normalizeLocal(e) {
+    const structured = ['<!-- doudou-guestbook:v1', 'name: ' + encodeURIComponent(e.name || ''),
+      'contact: ' + encodeURIComponent(e.contact || ''), 'message: ' + encodeURIComponent(e.body || ''), '-->'].join('\n');
+    return { number: 'web-' + e.id, body: structured, created_at: new Date((e.ts || 0) * 1000).toISOString(),
+      html_url: '', state: 'open', user: null, labels: ['approved'] };
+  }
+
   async function load() {
     listEl.replaceChildren(element('li', 'guestbook-loading', '正在读取已审核留言…'));
     $('gb-count').textContent = '正在读取已审核留言…';
+    try {
+      // 首选自托管同源 API（阿里云 ECS / 腾讯云东京由 Caddy 反代提供，零外部依赖、即时生效）
+      const local = await requestJSON('./api/guestbook/list');
+      if (local && Array.isArray(local.entries)) {
+        const items = local.entries.slice(0, 30).map(normalizeLocal);
+        renderIssues(items);
+        $('gb-count').textContent = items.length + ' 条已审核留言（本站直接读取）';
+        return;
+      }
+      throw new Error('自托管列表格式异常');
+    } catch (localError) {
+      // 本站无 API（如 GitHub Pages 面）：降级到 GitHub 实时 → 快照
+    }
     try {
       // Three pages cap unauthenticated API usage. No credentials or write request exists in this page.
       const pages = await Promise.all([1, 2, 3].map(page => requestJSON(
@@ -302,18 +324,38 @@
       'contact: ' + encodeURIComponent(contact), 'message: ' + encodeURIComponent(body), '-->'
     ].join('\n');
     const payload = [structured, '## 留言', body].join('\n\n');
-    const url = 'https://github.com/' + REPO + '/issues/new?labels=guestbook&title=' + encodeURIComponent('留言 · ' + name) + '&body=' + encodeURIComponent(payload);
     submitButton.disabled = true;
-    setFeedback('正在跳转到 GitHub 提交页面…');
-    let opened = null;
-    try { opened = window.open(url, '_blank'); if (opened) opened.opener = null; } catch { opened = null; }
-    if (opened === null) {
-      setFeedback('浏览器没有打开新页面。请允许弹出窗口后重试，或直接到 GitHub Issues 留言。', 'error');
-      submitButton.disabled = false;
-      return;
-    }
-    setFeedback('已打开 GitHub 新建 Issue 页面。提交后需审核，approved 后才会显示。');
-    setTimeout(() => { submitButton.disabled = false; load(); }, 3000);
+    setFeedback('正在提交留言…');
+    // 首选自托管同源 API；本站无 API（GitHub Pages 面）时回退 GitHub 新建 Issue 通道
+    fetch('./api/guestbook/add', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, contact, body, hp: '' })
+    }).then(async response => {
+      if (response.status === 404) throw new Error('LOCAL_UNAVAILABLE');
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || ('HTTP ' + response.status));
+      setFeedback('已发布，你的留言已显示在上方。');
+      fields.forEach(field => { field.value = ''; });
+      return load();
+    }).catch(error => {
+      if (error.message !== 'LOCAL_UNAVAILABLE') {
+        setFeedback('提交失败：' + error.message, 'error');
+        submitButton.disabled = false;
+        return;
+      }
+      const url = 'https://github.com/' + REPO + '/issues/new?labels=guestbook&title=' + encodeURIComponent('留言 · ' + name) + '&body=' + encodeURIComponent(payload);
+      setFeedback('正在跳转到 GitHub 提交页面…');
+      let opened = null;
+      try { opened = window.open(url, '_blank'); if (opened) opened.opener = null; } catch { opened = null; }
+      if (opened === null) {
+        setFeedback('浏览器没有打开新页面。请允许弹出窗口后重试，或直接到 GitHub Issues 留言。', 'error');
+        submitButton.disabled = false;
+        return;
+      }
+      setFeedback('已打开 GitHub 新建 Issue 页面。提交后需审核，approved 后才会显示。');
+      setTimeout(() => { submitButton.disabled = false; load(); }, 3000);
+    });
   });
 
   load();

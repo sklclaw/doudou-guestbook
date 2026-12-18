@@ -136,6 +136,28 @@ def refresh_guestbook() -> str:
                          "avatar_url": user.get("avatar_url", "")},
             })
         keep.sort(key=lambda x: x.get("created_at", ""), reverse=True)
+        # 自托管 API（阿里云 ECS）的已审核留言并入快照（best-effort，失败只跳过）
+        try:
+            lreq = urllib.request.Request(
+                "http://47.100.170.7:8880/api/guestbook/list",
+                headers={"User-Agent": "doudou-snapshot/1.0"})
+            with opener.open(lreq, timeout=15) as lresp:
+                local = json.loads(lresp.read().decode("utf-8"))
+            for e in local.get("entries", []):
+                structured = "\n".join([
+                    "<!-- doudou-guestbook:v1",
+                    "name: " + urllib.parse.quote(e.get("name", ""), safe=""),
+                    "contact: " + urllib.parse.quote(e.get("contact", ""), safe=""),
+                    "message: " + urllib.parse.quote(e.get("body", ""), safe=""), "-->"])
+                keep.append({
+                    "number": "web-" + e.get("id", ""), "title": "", "body": structured,
+                    "created_at": datetime.fromtimestamp(int(e.get("ts", 0)), timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "html_url": "", "state": "open", "labels": ["approved"],
+                    "user": {"login": "", "name": e.get("name", ""), "avatar_url": ""},
+                })
+            keep.sort(key=lambda x: str(x.get("created_at", "")), reverse=True)
+        except Exception:
+            pass
         payload = {"generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                    "issues": keep[:20]}
         (ROOT / "guestbook-snapshot.json").write_text(
