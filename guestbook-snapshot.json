@@ -1,23 +1,4 @@
 {
-  "generated_at": "2026-12-19T15:06:11Z",
-  "issues": [
-    {
-      "number": 1,
-      "title": "👋 欢迎在此留言",
-      "body": "name: 豆豆龙\ncontact:\nmessage: 这是 showcase 网站的留言板。每条留言就是一个 Issue，欢迎大家留下足迹 🐉\n\n> 留言格式（推荐）：以 `- name:` `- contact:` `- message:` 开头的字段会被前端结构化展示；其余内容作为详细留言显示。\n",
-      "created_at": "2026-06-22T15:44:56Z",
-      "html_url": "https://github.com/semperaug/doudou-guestbook/issues/1",
-      "state": "open",
-      "labels": [
-        "welcome",
-        "guestbook",
-        "approved"
-      ],
-      "user": {
-        "login": "semperaug",
-        "name": null,
-        "avatar_url": "https://avatars.githubusercontent.com/u/83436641?v=4"
-      }
-    }
-  ]
+  "generated_at": "2026-12-21T12:08:18Z",
+  "issues": []
 }

@@ -2,7 +2,7 @@
 
 ## 基线与落盘映射
 
-基线为 2026-12-17 从 `https://semperaug.github.io/doudou-guestbook/` 实际抓取的四个页面文件；另抓取清明页 `styles.css`、`app.js` 作为颜色和交互核对依据。未凭想象重写页面，正文、图片、SVG、地图数据、动效与原有视觉布局均保留。
+基线为 2026-12-17 从 `https://sklclaw.github.io/doudou-guestbook/` 实际抓取的四个页面文件；另抓取清明页 `styles.css`、`app.js` 作为颜色和交互核对依据。未凭想象重写页面，正文、图片、SVG、地图数据、动效与原有视觉布局均保留。
 
 | 交付文件 | 落盘位置 |
 |---|---|

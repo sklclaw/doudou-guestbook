@@ -2,7 +2,7 @@
 
 ## 地址
 
-- 站点：https://semperaug.github.io/doudou-guestbook/
+- 站点：https://sklclaw.github.io/doudou-guestbook/
 - 内容模型：结论 → 事实 → 口径；每日早报、每周深报、完整归档与订阅。
 
 ## 发布模型

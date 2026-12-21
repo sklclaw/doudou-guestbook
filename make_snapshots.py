@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT))
 
 from sources import embed_json_snapshot, sources_missing_scan  # noqa: E402
 
-SITE_BASE = "https://semperaug.github.io/doudou-guestbook/"
+SITE_BASE = "https://sklclaw.github.io/doudou-guestbook/"
 
 
 def to_clean_url(url: str) -> str:
@@ -72,7 +72,7 @@ def refresh_guestbook() -> str:
         split = urllib.parse.urlsplit(cfg) if cfg else None
         token = split.password if split and split.password else None
         req = urllib.request.Request(
-            "https://api.github.com/repos/semperaug/doudou-guestbook/issues?state=all&labels=guestbook&per_page=100",
+            "https://api.github.com/repos/sklclaw/doudou-guestbook/issues?state=all&labels=guestbook&per_page=100",
             headers={"User-Agent": "doudou-snapshot/1.0", "Accept": "application/vnd.github+json"})
         if token:
             req.add_header("Authorization", "Bearer " + token)
@@ -84,7 +84,7 @@ def refresh_guestbook() -> str:
             raw = []
             for num in range(1, 31):
                 ireq = urllib.request.Request(
-                    f"https://api.github.com/repos/semperaug/doudou-guestbook/issues/{num}",
+                    f"https://api.github.com/repos/sklclaw/doudou-guestbook/issues/{num}",
                     headers={"User-Agent": "doudou-snapshot/1.0", "Accept": "application/vnd.github+json"})
                 if token:
                     ireq.add_header("Authorization", "Bearer " + token)
