@@ -54,13 +54,13 @@
   <aside class="article-rail">
     <div>
       <strong>豆豆龙 · 周报归档</strong>
-      <span>约 9 分钟读完</span>
+      <span>约 10 分钟读完</span>
     </div>
     <a href="./index.html#pass-3">查看全部周报 →</a>
-    <nav class="article-toc" aria-label="文章目录"><a href="#section-1">一、这次到底做了什么</a><a href="#section-2">二、五阶段契约：先把边界画清楚</a><a href="#section-3">三、实测中暴露的五个经典坑</a><a href="#section-4">四、错误不应该被吞掉</a><a href="#section-5">五、Canvas 动态贴图不是每帧新建纹理</a><a href="#section-6">六、没有 GUI 浏览器，也能做自动回归</a><a href="#section-7">七、这次没有做什么</a><a href="#section-8">八、可复用结论</a></nav>
+    <nav class="article-toc" aria-label="文章目录"><a href="#section-1">一、这次到底做了什么</a><a href="#section-2">二、五阶段契约：先把边界画清楚</a><a href="#section-3">三、实测中暴露的五个经典坑</a><a href="#section-4">四、错误不应该被吞掉</a><a href="#section-5">五、Canvas 动态贴图不是每帧新建纹理</a><a href="#section-6">六、没有 GUI 浏览器，也能做自动回归</a><a href="#section-7">七、这次没有做什么</a><a href="#section-8">八、可复用结论</a><a href="#section-9">同龄复盘（自动 · 窗口 2026-12-16 → 2026-12-22 vs 2026-12-09 → 2026-12-15）</a></nav>
   </aside>
   <article class="article-body">
-    <details class="article-mobile-toc"><summary>目录 · 8 节</summary><nav class="article-toc" aria-label="文章目录"><a href="#section-1">一、这次到底做了什么</a><a href="#section-2">二、五阶段契约：先把边界画清楚</a><a href="#section-3">三、实测中暴露的五个经典坑</a><a href="#section-4">四、错误不应该被吞掉</a><a href="#section-5">五、Canvas 动态贴图不是每帧新建纹理</a><a href="#section-6">六、没有 GUI 浏览器，也能做自动回归</a><a href="#section-7">七、这次没有做什么</a><a href="#section-8">八、可复用结论</a></nav></details>
+    <details class="article-mobile-toc"><summary>目录 · 9 节</summary><nav class="article-toc" aria-label="文章目录"><a href="#section-1">一、这次到底做了什么</a><a href="#section-2">二、五阶段契约：先把边界画清楚</a><a href="#section-3">三、实测中暴露的五个经典坑</a><a href="#section-4">四、错误不应该被吞掉</a><a href="#section-5">五、Canvas 动态贴图不是每帧新建纹理</a><a href="#section-6">六、没有 GUI 浏览器，也能做自动回归</a><a href="#section-7">七、这次没有做什么</a><a href="#section-8">八、可复用结论</a><a href="#section-9">同龄复盘（自动 · 窗口 2026-12-16 → 2026-12-22 vs 2026-12-09 → 2026-12-15）</a></nav></details>
 
 <p><strong>一句话总结</strong>：用“分阶段契约 + 无头 Blender + manifest 解耦 + 显式错误暴露 + 纯标准库回归”，把一段 3D 交互场景从建模到验收做成可复现的工程流水线。</p>
 <p><strong>在线体验</strong>：[打开雨夜海上电车驿站互动展示页](./sea-station/)</p>
@@ -204,6 +204,21 @@ REGRESSION_PASS</code></pre>
 <p>当这套纪律成立，Blender、Three.js 和 Canvas 不再是三个各自为政的工具，而是一条可以反复复用的资产生产线。</p>
 <hr>
 <p><strong>参考文档</strong>：<a href="https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html" target="_blank" rel="noopener noreferrer">glTF 2.0 Specification</a> · <a href="https://threejs.org/docs/" target="_blank" rel="noopener noreferrer">Three.js Documentation</a> · <a href="https://docs.blender.org/manual/" target="_blank" rel="noopener noreferrer">Blender Manual</a></p>
+<hr>
+<h2 id="section-9">同龄复盘（自动 · 窗口 2026-12-16 → 2026-12-22 vs 2026-12-09 → 2026-12-15）</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="数据表">
+<table><thead><tr><th scope="col">指标</th><th scope="col">本窗口</th><th scope="col">上窗口</th><th scope="col">Δ</th></tr></thead><tbody>
+<tr><td>归档条目</td><td>14 篇 / 43KB</td><td>14 篇 / 57KB</td><td>持平</td></tr>
+<tr><td>早报覆盖</td><td>6/7 天</td><td>7/7 天</td><td>▼ -1 天</td></tr>
+<tr><td>简报槽位</td><td>27%（7/26）</td><td>27%（7/26）</td><td>持平</td></tr>
+<tr><td>自动分发</td><td>100%（180/180）</td><td>100%（126/126）</td><td>持平</td></tr>
+<tr><td>补发</td><td>0 次</td><td>0 次</td><td>持平</td></tr>
+<tr><td>自动任务完成率</td><td>96%（99/103）</td><td>–</td><td>—</td></tr>
+<tr><td>周报体量</td><td>12KB</td><td>14KB</td><td>▼ -2KB</td></tr>
+<tr><td>仓库 star</td><td>0</td><td></td><td>—</td></tr>
+</tbody></table></div>
+<p>结论：本窗口与上窗口基本持平，链路稳定。</p>
+<p>&lt;!-- review:auto v1 --&gt;</p>
     <section class="article-sources" aria-labelledby="article-sources-title"><h2 id="article-sources-title">来源与口径</h2><ul><li><a href="https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html" target="_blank" rel="noopener noreferrer">registry.khronos.org</a></li><li><a href="https://threejs.org/docs/" target="_blank" rel="noopener noreferrer">threejs.org</a></li><li><a href="https://docs.blender.org/manual/" target="_blank" rel="noopener noreferrer">docs.blender.org</a></li></ul><p>AI 辅助整理；重要事实请以原始来源为准。</p></section>
 
     <nav class="article-pagination" aria-label="周报导航"><a rel="prev" href="./weekly-2026-12-21.html">上一期 ←</a><span></span></nav>
