@@ -1,0 +1,123 @@
+{
+  "asset": "sea_station.glb",
+  "units": "meters",
+  "coordinate_system": "Three.js Y-Up",
+  "axis_mapping_from_blender": {
+    "x": "x",
+    "y": "-z",
+    "z": "y"
+  },
+  "track": {
+    "direction_axis": [
+      1,
+      0,
+      0
+    ],
+    "start": [
+      -18.0,
+      0.225,
+      0.0
+    ],
+    "end": [
+      18.0,
+      0.225,
+      0.0
+    ],
+    "gauge_meters": 1.5
+  },
+  "platform": {
+    "top_y": 0.6,
+    "bounds": {
+      "min": [
+        -14.0,
+        0.0,
+        0.7999999523162842
+      ],
+      "max": [
+        14.0,
+        0.6000000238418579,
+        4.800000190734863
+      ]
+    }
+  },
+  "lamp_head_anchors": {
+    "lamp_left": [
+      -5.6,
+      3.18,
+      3.38
+    ],
+    "lamp_right": [
+      5.6,
+      3.18,
+      3.38
+    ]
+  },
+  "train_car": {
+    "origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "origin_semantics": "bottom_center; translate along track +X",
+    "rail_placement_y": 0.225,
+    "bounds": {
+      "min": [
+        -6.361049652099609,
+        -1.1920928955078125e-07,
+        -1.340000033378601
+      ],
+      "max": [
+        6.361049652099609,
+        3.9774999618530273,
+        1.340000033378601
+      ]
+    },
+    "size": {
+      "length": 12.722099304199219,
+      "width": 2.680000066757202,
+      "height": 3.977500081062317
+    }
+  },
+  "station_sign": {
+    "front_normal": [
+      1,
+      0,
+      0
+    ],
+    "front_semantics": "blank +X face, ready for Canvas dynamic texture",
+    "bounds": {
+      "min": [
+        6.825000762939453,
+        0.5999999642372131,
+        3.0400002002716064
+      ],
+      "max": [
+        6.985001087188721,
+        2.919999837875366,
+        4.260000228881836
+      ]
+    },
+    "size": {
+      "width": 1.059999942779541,
+      "height": 1.2200000286102295,
+      "thickness": 0.014000000432133675
+    }
+  },
+  "budgets": {
+    "triangles": 20312,
+    "triangle_limit": 30000,
+    "glb_bytes": 1442944,
+    "glb_byte_limit": 5242880
+  },
+  "nodes": [
+    "bench",
+    "canopy",
+    "lamp_left",
+    "lamp_right",
+    "platform",
+    "station_sign",
+    "tracks",
+    "train_car",
+    "train_car_body"
+  ]
+}
