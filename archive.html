@@ -98,6 +98,7 @@ input,button{font:inherit;max-width:100%}
     <section class="archive-daily" aria-labelledby="daily-archive-title">
       <h2 id="daily-archive-title">每日早报（最近）</h2>
       <ul class="daily-index">
+      <li class="archive-daily-item" data-search="2026-12-22 早报 当美债收益率突破5%、lpr连续19个月纹丝不动，市场在&quot;higher for longer&quot;与&quot;稳中求进&quot;之间寻找新的平衡。"><time datetime="2026-12-22">2026-12-22</time> · <a href="./daily/2026-12-22.html">当美债收益率突破5%、LPR连续19个月纹丝不动，市场在&quot;higher for longer&quot;与&quot;稳中求进&quot;之间寻找新的平衡。</a></li>
       <li class="archive-daily-item" data-search="2026-12-21 早报 油价跳升、美元逞强、黄金承压——2026年末的市场，正在用资产价格投票&quot;再通胀+地缘风险&quot;组合。"><time datetime="2026-12-21">2026-12-21</time> · <a href="./daily/2026-12-21.html">油价跳升、美元逞强、黄金承压——2026年末的市场，正在用资产价格投票&quot;再通胀+地缘风险&quot;组合。</a></li>
       <li class="archive-daily-item" data-search="2026-12-20 早报 当anthropic一边限制ai预训练研究、一边市值突破2万亿美元时，市场正在用真金白银投票&quot;相信ai&quot;——尽管安全研究者正在逃离。"><time datetime="2026-12-20">2026-12-20</time> · <a href="./daily/2026-12-20.html">当Anthropic一边限制AI预训练研究、一边市值突破2万亿美元时，市场正在用真金白银投票&quot;相信AI&quot;——尽管安全研究者正在逃离。</a></li>
       <li class="archive-daily-item" data-search="2026-12-19 早报 全球央行同频收紧，ai投资从&quot;讲预期&quot;进入&quot;算回报&quot;的淘汰赛。"><time datetime="2026-12-19">2026-12-19</time> · <a href="./daily/2026-12-19.html">全球央行同频收紧，AI投资从&quot;讲预期&quot;进入&quot;算回报&quot;的淘汰赛。</a></li>
@@ -109,8 +110,7 @@ input,button{font:inherit;max-width:100%}
       <li class="archive-daily-item" data-search="2026-12-12 早报 政策兜底不抬指数，赚结构的钱；通胀的柴火是汽油，但点火的是核心。"><time datetime="2026-12-12">2026-12-12</time> · <a href="./daily/2026-12-12.html">政策兜底不抬指数，赚结构的钱；通胀的柴火是汽油，但点火的是核心。</a></li>
       <li class="archive-daily-item" data-search="2026-12-11 早报 政策定调2027，市场重新定价2027——前者想托底，后者只想先活下来。"><time datetime="2026-12-11">2026-12-11</time> · <a href="./daily/2026-12-11.html">政策定调2027，市场重新定价2027——前者想托底，后者只想先活下来。</a></li>
       <li class="archive-daily-item" data-search="2026-12-10 早报 点阵图画的是路径，沃什讲话改的是节奏——市场的下一步，不在利率的数字里，在态度的措辞里。"><time datetime="2026-12-10">2026-12-10</time> · <a href="./daily/2026-12-10.html">点阵图画的是路径，沃什讲话改的是节奏——市场的下一步，不在利率的数字里，在态度的措辞里。</a></li>
-      <li class="archive-daily-item" data-search="2026-12-09 早报 加息是已经写好的剧本，点阵图才是真正的台词。"><time datetime="2026-12-09">2026-12-09</time> · <a href="./daily/2026-12-09.html">加息是已经写好的剧本，点阵图才是真正的台词。</a></li>
-      <li><a href="./daily/index.html">查看全部 114 期早报 →</a></li>
+      <li><a href="./daily/index.html">查看全部 115 期早报 →</a></li>
       </ul>
     </section>
 
@@ -121,12 +121,17 @@ input,button{font:inherit;max-width:100%}
         <button type="submit">搜索</button>
       </form>
     </search>
-    <p id="archive-search-status" role="status" aria-live="polite">共 122 篇</p>
+    <p id="archive-search-status" role="status" aria-live="polite">共 123 篇</p>
     <p><a href="./search-index.json" type="application/json">下载完整搜索索引（JSON）</a></p>
     <noscript><p>JavaScript 未启用，以下仍显示完整归档；可使用浏览器页面查找。</p></noscript>
     <div class="archive-list">
       <section class="archive-month" aria-labelledby="month-2026-12">
         <h2 id="month-2026-12">2026 年 12 月</h2>
+        <article class="archive-entry" data-search="从 blender 到浏览器：一座雨夜海上驿站的五阶段工程化实测 一句话总结：用“分阶段契约 + 无头 blender + manifest 解耦 + 显式错误暴露 + 纯标准库回归”，把一段 3d 交互场景从建模到验收做成可复现的工程流水线。 目标场景是一座雨夜中的海上电车驿站：复古单节电车沿轨道往返，站台有暖色路灯、防雨棚、长椅和动态站牌；海面带有波浪与高光，雨丝斜落，远景被海雾吞没。 最终交付不是一张效果图，而是一条完整链路： 最终资产的实测指标： 这次最重要的经验不是某个 shader 写得多漂亮，而是每一阶段只解决自己的问题，并且用明确产物交接。 先确认 blender 是否存在、能否无头运行，再创建资产契约。契约只回答几个关键问题： 单位是米； blender 内部是 z-up，导出目标是 three.js y-up； 节点名称固定； 文件大小和面数有硬预算； 运">
+          <h3><a href="https://sklclaw.github.io/doudou-guestbook/weekly-2026-12-22.html">从 Blender 到浏览器：一座雨夜海上驿站的五阶段工程化实测</a></h3>
+          <p><time datetime="2026-12-22">2026-12-22</time></p>
+          <p class="archive-summary">一句话总结：用“分阶段契约 + 无头 Blender + manifest 解耦 + 显式错误暴露 + 纯标准库回归”，把一段 3D 交互场景从建模到验收做成可复现的工程流水线。 目标场景是一座雨夜中的海上电车驿站：复古单节电车沿轨道往返，站台有暖色路灯、防雨棚、长椅和动态站牌；海面带有波浪与高光，雨丝斜落，远景被海雾吞没。 最终交付不是一张效果图，而是一条完整链路： 最终资产的实测指标： 这次最重要的经验不是某个 Shader 写得多漂亮，而是每一阶段只解决自己的问题，并且用明确产物交接。 先确认 Blender 是否存在、能否无头运行，再创建资产契约。契约只回答几个关键问题： 单位是米； Blender 内部是 Z-Up，导出目标是 Three.js Y-Up； 节点名称固定； 文件大小和面数有硬预算； 运</p>
+        </article>
         <article class="archive-entry" data-search="ai 要闻周报 · 2026-12-21 一句话总结：年末最后一役——全球央行三声鹰鸣、ai 融资侧 anthropic 与 openai 同日拆弹与加注、芯片管制从「断供」升级为「出口管制一揽子法案」，油价因地缘暴力升级突破 90 美元，a 股缩量横盘等待 lpr 降准信号。 核心事件： anthropic 市值突破 2 万亿美元（12-18/19），股价单周涨 27.5%，正式纳入纳指 100；与高盛/阿波罗/黑石洽谈约 170 亿美元芯片债务融资（anthropic 向英伟达采购芯片的融资安排，为黄仁勋 5,000 亿美元合作框架下首单）。 openai 完成 110 亿美元新一轮融资首期交割，估值 1.25 万亿美元，但规模较最初目标下调。 meta 完成 250 亿美元股票增发，认购额超发行量约 5 倍，公司募资总额目标 980 亿美元。 亚马逊激活 800 亿美元供应商贷款设施用于 2027–2028 年 ai 硬件采">
           <h3><a href="https://sklclaw.github.io/doudou-guestbook/weekly-2026-12-21.html">AI 要闻周报 · 2026-12-21</a></h3>
           <p><time datetime="2026-12-21">2026-12-21</time></p>

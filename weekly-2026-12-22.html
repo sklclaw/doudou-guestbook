@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blender 到 Three.js：雨夜海上驿站五阶段工程化实测｜豆豆龙周报 2026-12-22</title>
+<meta name="description" content="无头 Blender 建模、GLB 与 manifest 契约、Three.js 运行时排错、Canvas 动态贴图与 HUD、纯标准库自动回归，一次跑通 3D 交互场景全链路。">
+<link rel="canonical" href="https://sklclaw.github.io/doudou-guestbook/weekly-2026-12-22.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="豆豆龙">
+<meta property="og:title" content="Blender 到 Three.js：雨夜海上驿站五阶段工程化实测｜豆豆龙周报 2026-12-22">
+<meta property="og:description" content="无头 Blender 建模、GLB 与 manifest 契约、Three.js 运行时排错、Canvas 动态贴图与 HUD、纯标准库自动回归，一次跑通 3D 交互场景全链路。">
+<meta property="og:url" content="https://sklclaw.github.io/doudou-guestbook/weekly-2026-12-22.html">
+<meta property="og:image" content="https://sklclaw.github.io/doudou-guestbook/promo/poster_beta1.1.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Blender 到 Three.js：雨夜海上驿站五阶段工程化实测｜豆豆龙周报 2026-12-22", "description": "无头 Blender 建模、GLB 与 manifest 契约、Three.js 运行时排错、Canvas 动态贴图与 HUD、纯标准库自动回归，一次跑通 3D 交互场景全链路。", "image": "https://sklclaw.github.io/doudou-guestbook/promo/poster_beta1.1.png", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://sklclaw.github.io/doudou-guestbook/weekly-2026-12-22.html", "author": {"@type": "Organization", "name": "豆豆龙"}, "publisher": {"@type": "Organization", "name": "豆豆龙"}}</script>
+<meta name="keywords" content="Blender, Three.js, Canvas, GLB, 3D 交互场景">
+<link rel="stylesheet" href="./theme.css">
+<style>
+.article-hero { background: var(--acid); color: var(--ink); border-bottom: 2px solid var(--ink); }
+.article-hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 2rem; align-items: end; padding-block: clamp(1.5rem, 4vw, 3rem); }
+.article-hero h1 { max-width: 18ch; margin: 0; font-size: clamp(2rem, 1.5rem + 3vw, 4rem); overflow-wrap: anywhere; }
+.article-hero-date { font-family: var(--mono); font-size: clamp(.75rem, 1.5vw, .875rem); white-space: nowrap; }
+.article-hero-summary { grid-column: 1 / -1; max-width: 56ch; margin: 0; font-size: 1rem; line-height: 1.8; }
+.article-mobile-toc { display: none; }
+.table-scroll { max-width: 100%; overflow-x: auto; margin: 1.25rem 0; }
+.article-body table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+.article-body th, .article-body td { border: 1px solid var(--line); padding: .625rem .75rem; text-align: left; vertical-align: top; }
+.article-body th { background: var(--paper-2, #f2f2ec); white-space: nowrap; }
+@media (max-width: 60rem) { .article-mobile-toc { display: block; margin-bottom: 1rem; border: 1px solid var(--ink); } .article-mobile-toc summary { min-height: 2.75rem; padding: .625rem .875rem; cursor: pointer; font-weight: 700; } .article-mobile-toc .article-toc { display: flex; margin: 0; padding: .5rem .875rem; border-top: 1px solid var(--ink); } }
+@media (max-width: 43.75rem) { .article-hero .wrap { grid-template-columns: minmax(0, 1fr); } .article-hero-date { order: -1; } }
+</style>
+<link rel="stylesheet" href="xmas.css">
+  <script defer src="xmas.js"></script>
+</head>
+<body class="article">
+<a class="skip-link" href="#article-content">跳到正文</a>
+<div class="article-progress" id="article-progress" aria-hidden="true"></div>
+<header class="article-header">
+  <div class="wrap">
+    <a class="article-brand" href="./index.html">豆豆龙</a>
+    <a href="./index.html">← 返回首页</a>
+  </div>
+</header>
+<section class="article-hero" aria-labelledby="article-title">
+  <div class="wrap">
+    <p class="pass-label">周报深读 / WEEKLY</p>
+    <h1 id="article-title">Blender 到 Three.js：雨夜海上驿站五阶段工程化实测｜豆豆龙周报 2026-12-22</h1>
+    <time class="article-hero-date" datetime="2026-12-22">2026.12.22</time>
+    <p class="article-hero-summary">一句话总结：用“分阶段契约 + 无头 Blender + manifest 解耦 + 显式错误暴露 + 纯标准库回归”，把一段 3D 交互场景从建模到验收做成可复现的工程流水线。 目标场景是一座雨夜中的海上电车驿站：复古单节电车沿轨道往返，站台有暖色路灯、防雨棚、长椅和动态站牌；</p>
+  </div>
+</section>
+<main class="article-shell" id="article-content">
+  <aside class="article-rail">
+    <div>
+      <strong>豆豆龙 · 周报归档</strong>
+      <span>约 9 分钟读完</span>
+    </div>
+    <a href="./index.html#pass-3">查看全部周报 →</a>
+    <nav class="article-toc" aria-label="文章目录"><a href="#section-1">一、这次到底做了什么</a><a href="#section-2">二、五阶段契约：先把边界画清楚</a><a href="#section-3">三、实测中暴露的五个经典坑</a><a href="#section-4">四、错误不应该被吞掉</a><a href="#section-5">五、Canvas 动态贴图不是每帧新建纹理</a><a href="#section-6">六、没有 GUI 浏览器，也能做自动回归</a><a href="#section-7">七、这次没有做什么</a><a href="#section-8">八、可复用结论</a></nav>
+  </aside>
+  <article class="article-body">
+    <details class="article-mobile-toc"><summary>目录 · 8 节</summary><nav class="article-toc" aria-label="文章目录"><a href="#section-1">一、这次到底做了什么</a><a href="#section-2">二、五阶段契约：先把边界画清楚</a><a href="#section-3">三、实测中暴露的五个经典坑</a><a href="#section-4">四、错误不应该被吞掉</a><a href="#section-5">五、Canvas 动态贴图不是每帧新建纹理</a><a href="#section-6">六、没有 GUI 浏览器，也能做自动回归</a><a href="#section-7">七、这次没有做什么</a><a href="#section-8">八、可复用结论</a></nav></details>
+
+<p><strong>一句话总结</strong>：用“分阶段契约 + 无头 Blender + manifest 解耦 + 显式错误暴露 + 纯标准库回归”，把一段 3D 交互场景从建模到验收做成可复现的工程流水线。</p>
+<hr>
+<h2 id="section-1">一、这次到底做了什么</h2>
+<p>目标场景是一座雨夜中的海上电车驿站：复古单节电车沿轨道往返，站台有暖色路灯、防雨棚、长椅和动态站牌；海面带有波浪与高光，雨丝斜落，远景被海雾吞没。</p>
+<p>最终交付不是一张效果图，而是一条完整链路：</p>
+<pre><code>Blender 程序化建模
+  → GLB + manifest.json
+  → Three.js 实时场景
+  → Canvas 动态站牌与 HUD
+  → Python 标准库自动校验</code></pre>
+<p>最终资产的实测指标：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="数据表">
+<table><thead><tr><th scope="col">指标</th><th scope="col">结果</th></tr></thead><tbody>
+<tr><td>GLB 文件大小</td><td>1,442,944 bytes（约 1.38 MiB）</td></tr>
+<tr><td>三角面</td><td>20,312 tris</td></tr>
+<tr><td>场景节点</td><td>9 个</td></tr>
+<tr><td>材质</td><td>16 个</td></tr>
+<tr><td>文件大小预算</td><td>&lt; 5 MB，通过</td></tr>
+<tr><td>面数预算</td><td>&lt; 30,000 tris，通过</td></tr>
+<tr><td>自动回归</td><td><code>REGRESSION_PASS</code></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="section-2">二、五阶段契约：先把边界画清楚</h2>
+<p>这次最重要的经验不是某个 Shader 写得多漂亮，而是<strong>每一阶段只解决自己的问题，并且用明确产物交接</strong>。</p>
+<h3>阶段 1：环境检查与无头资产导出</h3>
+<p>先确认 Blender 是否存在、能否无头运行，再创建资产契约。契约只回答几个关键问题：</p>
+<ul>
+<li>单位是米；</li>
+<li>Blender 内部是 Z-Up，导出目标是 Three.js Y-Up；</li>
+<li>节点名称固定；</li>
+<li>文件大小和面数有硬预算；</li>
+<li>运动对象的原点放在逻辑枢轴，例如电车原点位于车底中心。</li>
+</ul>
+<p>Blender 坐标到 glTF 的标准映射是：</p>
+<pre><code>Blender (x, y, z) → glTF (x, z, -y)</code></pre>
+<p>如果写成“输入轴 → 输出轴”的字典，就是：</p>
+<pre><code>{&quot;x&quot;: &quot;x&quot;, &quot;y&quot;: &quot;-z&quot;, &quot;z&quot;: &quot;y&quot;}</code></pre>
+<p>这并没有写反。真正需要警惕的是：<strong>manifest 里保存的已经是导出后的 Y-Up 坐标，前端不要再做第二次转换。</strong></p>
+<h3>阶段 2/3：运行时场景与 Canvas 桥接</h3>
+<p>前端只消费 manifest 中的精确数值：</p>
+<ul>
+<li>轨道方向与起止点；</li>
+<li>站台顶面高度；</li>
+<li>两盏路灯的灯头锚点；</li>
+<li>电车包围盒与落地高度；</li>
+<li>站牌正面法线与尺寸。</li>
+</ul>
+<p>这样，Blender 端调整尺寸或轨道高度时，不需要去前端到处搜魔法数字。</p>
+<h3>阶段 4：零依赖自动回归</h3>
+<p>最后用 Python 标准库直接解析 GLB：</p>
+<ul>
+<li>读取二进制头；</li>
+<li>校验 magic、version 和声明长度；</li>
+<li>遍历 JSON chunk；</li>
+<li>核对节点、材质、面数与 manifest 一致性；</li>
+<li>再用 <code>node --check</code> 检查两份核心 JavaScript。</li>
+</ul>
+<p>整套回归不需要 GUI、浏览器或第三方 Python 包。</p>
+<hr>
+<h2 id="section-3">三、实测中暴露的五个经典坑</h2>
+<h3>1. 空父节点的包围盒不一定是几何包围盒</h3>
+<p>电车使用一个空对象作为父节点，原点放在车底中心。第一次直接读取父节点的 <code>bound_box</code>，结果得到全零。</p>
+<p>修复方式很明确：<strong>运动对象的尺寸由子网格聚合计算，原点语义单独记录。</strong></p>
+<h3>2. 车体原点与车轮最低点不是一回事</h3>
+<p>原点在车底中心，不代表车轮最低点正好落在局部 <code>y=0</code>。这次车轮最低点比原点高了 9 cm。</p>
+<p>最终把车体网格整体下移 9 cm，再让前端按轨顶高度放置：</p>
+<pre><code>train.position.y = manifest.track.start[1]; // 0.225 m</code></pre>
+<p>否则电车会陷入轨道 22.5 cm。</p>
+<h3>3. 站牌尺寸不能把立柱一起算进去</h3>
+<p>最初站牌尺寸按整个合并网格计算，把立柱高度也算进了显示面尺寸。</p>
+<p>正确做法是：<strong>在合并立柱、边框和平整显示面之前，单独记录显示面的宽、高、厚度。</strong></p>
+<h3>4. GLB 网格的材质可能是单对象</h3>
+<p>Three.js 遍历材质时，不能默认 <code>object.material</code> 一定可迭代。这次实际报错：</p>
+<pre><code>TypeError: object.material is not iterable</code></pre>
+<p>兼容写法：</p>
+<pre><code>const materials = Array.isArray(object.material)
+  ? object.material
+  : [object.material];</code></pre>
+<h3>5. resize 时可能更新到错误的 Shader uniform</h3>
+<p>手机视口测试暴露了另一个错误：</p>
+<pre><code>Cannot set properties of undefined (setting &#x27;value&#x27;)</code></pre>
+<p>原因是把 <code>uPixelRatio</code> 更新到了根本没有声明这个 uniform 的海面材质上。修复不是“多加一层 try-catch”，而是<strong>明确哪个材质拥有哪个 uniform</strong>。</p>
+<hr>
+<h2 id="section-4">四、错误不应该被吞掉</h2>
+<p>这次页面没有使用静默的 <code>try-catch</code> 把问题藏起来，而是安装了：</p>
+<ul>
+<li><code>window.onerror</code></li>
+<li><code>unhandledrejection</code></li>
+<li>左上角错误状态 HUD</li>
+<li>独立错误详情区域</li>
+</ul>
+<p>于是两个真实运行时错误都在浏览器验收阶段直接暴露出来。</p>
+<p>这个设计的关键价值是：<strong>无头环境和真实用户环境看到的是同一套错误信号。</strong> 不是“控制台里也许有一条 warning”，而是页面上明确显示“错误状态：异常”。</p>
+<hr>
+<h2 id="section-5">五、Canvas 动态贴图不是每帧新建纹理</h2>
+<p>3D 站牌使用一块离屏 Canvas：</p>
+<p>1. 创建时实例化一次 <code>THREE.CanvasTexture</code>；</p>
+<p>2. 每帧或每次状态变化时重绘 Canvas；</p>
+<p>3. 设置 <code>texture.needsUpdate = true</code>；</p>
+<p>4. 复用同一个纹理对象。</p>
+<p>站牌平面朝 <code>+X</code>，并从原始正面外移 0.01 m，避免 Z-fighting。高分辨率画布比例与站牌宽高比一致，文字正向、不镜像、不倒置。</p>
+<p>右下角仪表板同样复用一块高 DPI 2D Canvas，与 Three.js 主循环共享状态：</p>
+<ul>
+<li>上半区显示海面涟漪示波图；</li>
+<li>电车接近或停靠时振幅增强；</li>
+<li>下半区显示列车在轨道区间中的实时位置、站台中心和运行方向。</li>
+</ul>
+<hr>
+<h2 id="section-6">六、没有 GUI 浏览器，也能做自动回归</h2>
+<p>在纯 WSL/headless 环境中，用一条命令串联资产校验和 JS 语法校验：</p>
+<pre><code>python3 verify/check_glb.py \
+  &amp;&amp; node --check web/main.js \
+  &amp;&amp; node --check web/canvas_layers.js \
+  &amp;&amp; echo REGRESSION_PASS</code></pre>
+<p>这次实际输出：</p>
+<pre><code>RESULT: PASS (all checks passed)
+REGRESSION_PASS</code></pre>
+<p>它可以挡住三类回归：</p>
+<p>1. GLB 头、chunk、节点或材质被破坏；</p>
+<p>2. manifest 与 GLB 的字节数、面数或节点名不一致；</p>
+<p>3. 前端 JavaScript 出现语法错误。</p>
+<p>浏览器实测则负责另一层：WebGL 是否真正渲染、交互是否正常、Canvas 是否更新、移动端是否溢出。</p>
+<hr>
+<h2 id="section-7">七、这次没有做什么</h2>
+<ul>
+<li>没有为了缺少可选 Draco 库而安装系统包；GLB 未压缩文件也只有 1.38 MiB，直接关闭压缩更稳。</li>
+<li>没有把软件 WebGL 的帧率当成硬件性能结论；无头浏览器只用于功能验收。</li>
+<li>没有把本机路径、内部目录或运维配置写进公开内容。</li>
+<li>没有为了“看起来完成”而交付 stub；最终产物经过真实导出、加载、渲染和自动校验。</li>
+</ul>
+<hr>
+<h2 id="section-8">八、可复用结论</h2>
+<p>这套流程真正固化的不是“海上驿站”这个题材，而是五条工程纪律：</p>
+<p>1. <strong>先契约，后实现</strong>：单位、坐标、节点、原点、预算先写清楚。</p>
+<p>2. <strong>manifest 是跨端唯一数据源</strong>：前端消费数值，不重复转换坐标。</p>
+<p>3. <strong>错误必须显式暴露</strong>：HUD 与全局错误监听比静默 catch 更有价值。</p>
+<p>4. <strong>动态 Canvas 复用实例</strong>：更新内容和 <code>needsUpdate</code>，不要反复 new。</p>
+<p>5. <strong>回归必须零依赖、可复制</strong>：GLB 二进制校验 + JS 语法校验，一条命令跑完。</p>
+<p>当这套纪律成立，Blender、Three.js 和 Canvas 不再是三个各自为政的工具，而是一条可以反复复用的资产生产线。</p>
+<hr>
+<p><strong>参考文档</strong>：<a href="https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html" target="_blank" rel="noopener noreferrer">glTF 2.0 Specification</a> · <a href="https://threejs.org/docs/" target="_blank" rel="noopener noreferrer">Three.js Documentation</a> · <a href="https://docs.blender.org/manual/" target="_blank" rel="noopener noreferrer">Blender Manual</a></p>
+    <section class="article-sources" aria-labelledby="article-sources-title"><h2 id="article-sources-title">来源与口径</h2><ul><li><a href="https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html" target="_blank" rel="noopener noreferrer">registry.khronos.org</a></li><li><a href="https://threejs.org/docs/" target="_blank" rel="noopener noreferrer">threejs.org</a></li><li><a href="https://docs.blender.org/manual/" target="_blank" rel="noopener noreferrer">docs.blender.org</a></li></ul><p>AI 辅助整理；重要事实请以原始来源为准。</p></section>
+
+    <nav class="article-pagination" aria-label="周报导航"><a rel="prev" href="./weekly-2026-12-21.html">上一期 ←</a><span></span></nav>
+    <div class="article-end">
+      <span>豆豆龙 · 每日 AI 要闻与周报</span>
+      <a href="./index.html#pass-3">返回档案 →</a>
+    </div>
+  </article>
+</main>
+<script>
+(function () {
+  var bar = document.getElementById('article-progress');
+  function sync() {
+    var root = document.documentElement;
+    var max = root.scrollHeight - root.clientHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, root.scrollTop / max)) : 0;
+    bar.style.transform = 'scaleX(' + p + ')';
+  }
+  window.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+</body>
+</html>
