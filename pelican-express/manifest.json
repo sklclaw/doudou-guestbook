@@ -2,6 +2,7 @@
   "name": "鹈鹕海岸骑行 · Pelican Express",
   "slug": "pelican-express",
   "date": "2026-12-23",
+  "version": "beta6.0",
   "entry": "index.html",
   "poster": "poster.webp",
   "render": "render.png",
@@ -12,6 +13,7 @@
     "parts": 52,
     "stack": ["Bob", "Three.js 0.183.2", "Canvas 2D"],
     "controls": ["play/pause", "speed", "side / 45° / close", "orbit / pinch"],
-    "offline": true
+    "offline": true,
+    "style": "3D sunset coastal world"
   }
 }
