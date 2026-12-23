@@ -1,0 +1,223 @@
+# Pelican Express — Bob-Pipe model (Z up, metres; +X forward, -Y camera side)
+# Static bike frame
+bikeFrame = join(
+  tube([(-0.29,0,1.00),(0.02,0,1.015),(0.37,0,1.00)], r=0.034),
+  tube([(-0.06,0,0.43),(0.45,0,0.75)], r=0.038),
+  tube([(-0.06,0,0.43),(-0.30,0,1.02)], r=0.038),
+  tube([(0.38,0,1.04),(0.46,0,0.76)], r=0.050),
+  tube([(-0.06,-0.065,0.43),(-0.62,-0.065,0.42)], r=0.024),
+  tube([(-0.06,0.065,0.43),(-0.62,0.065,0.42)], r=0.024),
+  tube([(-0.30,-0.055,1.01),(-0.62,-0.055,0.42)], r=0.022),
+  tube([(-0.30,0.055,1.01),(-0.62,0.055,0.42)], r=0.022),
+  tube([(0.46,-0.06,0.76),(0.52,-0.06,0.58),(0.65,-0.06,0.42)], r=0.028),
+  tube([(0.46,0.06,0.76),(0.52,0.06,0.58),(0.65,0.06,0.42)], r=0.028)
+) | mat("plastic", color="#E75D4B", roughness=0.38, clearcoat=0.45)
+
+bikeFender = join(
+  tube([(-0.62+0.455*cos(a),0,0.42+0.455*sin(a)) for a in linspace(radians(18),radians(162),14)], r=0.023),
+  tube([(0.65+0.455*cos(a),0,0.42+0.455*sin(a)) for a in linspace(radians(18),radians(162),14)], r=0.023)
+) | mat("plastic", color="#C9483B", roughness=0.42, clearcoat=0.4)
+
+bikeMetal = join(
+  tube([(0.39,0,1.03),(0.38,0,1.15)], r=0.028),
+  tube([(0.38,-0.27,1.155),(0.38,-0.16,1.19),(0.38,0.16,1.19),(0.38,0.27,1.155)], r=0.024),
+  tube([(-0.30,0,0.98),(-0.31,0,1.065)], r=0.026),
+  tube([(0.45,-0.08,0.76),(0.54,-0.08,1.06)], r=0.012),
+  tube([(0.45,0.08,0.76),(0.54,0.08,1.06)], r=0.012)
+) | mat("steel", color="#BFC8D0", metallic=0.72, roughness=0.26)
+
+bikeGrips = join(
+  tube([(0.38,-0.31,1.155),(0.38,-0.22,1.17)], r=0.034),
+  tube([(0.38,0.22,1.17),(0.38,0.31,1.155)], r=0.034)
+) | mat("rubber", color="#25272C", roughness=0.9)
+
+bikeSaddle = join(
+  sphere(1) | scale(0.22,0.13,0.05) | move(-0.34,0,1.085),
+  sphere(1) | scale(0.14,0.09,0.04) | move(-0.17,0,1.075)
+) | mat("leather", color="#8C5438", roughness=0.72)
+
+bikeSaddleRivets = join(
+  sphere(0.014) | move(-0.49,-0.09,1.10),
+  sphere(0.014) | move(-0.49,0.09,1.10)
+) | mat("brass", color="#D7A14A", metallic=0.75, roughness=0.3)
+
+bikeBasket = join(
+  box(0.28,0.22,0.025) | move(0.57,0,1.045),
+  box(0.025,0.22,0.16) | move(0.70,0,1.125),
+  box(0.025,0.22,0.16) | move(0.44,0,1.125),
+  box(0.26,0.022,0.16) | move(0.57,-0.10,1.125),
+  box(0.26,0.022,0.16) | move(0.57,0.10,1.125),
+  tube([(0.435,-0.105,1.205),(0.705,-0.105,1.205)], r=0.014),
+  tube([(0.435,0.105,1.205),(0.705,0.105,1.205)], r=0.014),
+  tube([(0.705,-0.105,1.205),(0.705,0.105,1.205)], r=0.014),
+  tube([(0.435,-0.105,1.205),(0.435,0.105,1.205)], r=0.014)
+) | mat("fabric", color="#C99357", roughness=0.82)
+
+bikeBasketBands = join(
+  box(0.29,0.235,0.014) | move(0.57,0,1.085),
+  box(0.29,0.235,0.014) | move(0.57,0,1.155)
+) | mat("wood", color="#8F6137", roughness=0.78)
+
+bikeBell = join(
+  sphere(0.045) | scale(1,1,0.55) | move(0.39,-0.20,1.225),
+  cyl(0.012,0.05,axis=z) | move(0.39,-0.20,1.20)
+) | mat("brass", color="#F0B44D", metallic=0.82, roughness=0.22)
+
+bikeFish = join(
+  tube([(0.48,0.0,1.285),(0.58,0.0,1.275),(0.69,0.0,1.285)], r=[0.035,0.070,0.025]),
+  tube([(0.49,0.0,1.285),(0.405,-0.015,1.345)], r=[0.030,0.008]),
+  tube([(0.49,0.0,1.285),(0.405,0.015,1.225)], r=[0.030,0.008])
+) | mat("steel", color="#77AFC8", metallic=0.35, roughness=0.32, clearcoat=0.5)
+
+bikeFishEye = sphere(0.012) | move(0.655,-0.062,1.295) | mat("eye", color="#15171C", roughness=0.25)
+
+# Wheels — each is a grouped node with hub pivot
+def tire(cx) = join(
+  torus(0.365,0.055) | rot(90,0,0) | move(cx,0,0.42),
+  sphere(0.018) | move(0.415,0,0) | radial(24,axis=z) | rot(90,0,0) | move(cx,0,0.42)
+) | mat("rubber", color="#25272C", roughness=0.92)
+
+def rim(cx) = torus(0.312,0.016) | rot(90,0,0) | move(cx,0,0.42) | mat("ceramic", color="#F4E8D3", roughness=0.34)
+
+def spokes(cx) = join(
+  cyl(0.006,0.312) | rot(0,90,0) | move(0.156,0,0) | radial(14,axis=z),
+  sphere(0.032) | move(0,0,0) | radial(1,axis=z)
+) | rot(90,0,0) | move(cx,0,0.42) | mat("steel", color="#C5CED6", metallic=0.72, roughness=0.26)
+
+rearTire = tire(-0.62)
+rearRim = rim(-0.62)
+rearSpokes = spokes(-0.62)
+rearReflector = box(0.055,0.028,0.014) | move(0.23,0,0) | rot(0,0,35) | rot(90,0,0) | move(-0.62,0,0.42) | mat("plastic", color="#F6D98A", roughness=0.36, clearcoat=0.45)
+rearCog = gear(14,module=0.012,h=0.018,bore=0.018) | rot(90,0,0) | move(-0.62,-0.09,0.42) | mat("steel", color="#7D8C98", metallic=0.75, roughness=0.3)
+
+frontTire = tire(0.65)
+frontRim = rim(0.65)
+frontSpokes = spokes(0.65)
+frontReflector = box(0.055,0.028,0.014) | move(0.23,0,0) | rot(0,0,145) | rot(90,0,0) | move(0.65,0,0.42) | mat("plastic", color="#F6D98A", roughness=0.36, clearcoat=0.45)
+
+# Chainring and crank (rotate together)
+chainring = gear(28,module=0.012,h=0.018,bore=0.028) | cut(cyl(0.030,0.06) | move(0.088,0,0) | radial(5,axis=z)) | rot(90,0,0) | move(-0.06,-0.09,0.43) | mat("steel", color="#A7B7C4", metallic=0.78, roughness=0.28)
+crankArms = join(
+  tube([(-0.06,-0.105,0.43),(0.11,-0.105,0.43)], r=[0.022,0.016]),
+  tube([(-0.06,-0.17,0.43),(-0.23,-0.17,0.43)], r=[0.022,0.016]),
+  cyl(0.034,0.22,axis=y) | move(-0.06,0,0.43)
+) | mat("steel", color="#3E4A55", metallic=0.75, roughness=0.28)
+crankSpindle = cyl(0.022,0.26,axis=y) | move(-0.06,0,0.43) | mat("steel", color="#D8DFE4", metallic=0.8, roughness=0.2)
+
+# Chain loop (static)
+chain = join(
+  tube([(-0.06,-0.105,0.598),(-0.62,-0.105,0.504)], r=0.008),
+  tube([(-0.06,-0.105,0.262),(-0.62,-0.105,0.336)], r=0.008),
+  tube([(-0.62+0.084*cos(a),-0.105,0.42+0.084*sin(a)) for a in linspace(radians(90),radians(270),9)], r=0.008),
+  tube([(-0.06+0.168*cos(a),-0.105,0.43+0.168*sin(a)) for a in linspace(radians(-90),radians(90),11)], r=0.008)
+) | mat("steel", color="#4C555D", metallic=0.65, roughness=0.38)
+
+# Pedals — positions are driven in JS
+pedalNear = join(
+  box(0.20,0.14,0.040) | move(0,0,0),
+  box(0.14,0.095,0.014) | move(0,0,0.027),
+  cyl(0.014,0.12,axis=y) | move(0,0,0)
+) | mat("steel", color="#C7D1D9", metallic=0.55, roughness=0.36)
+pedalFar = join(
+  box(0.20,0.14,0.040) | move(0,0,0),
+  box(0.14,0.095,0.014) | move(0,0,0.027),
+  cyl(0.014,0.12,axis=y) | move(0,0,0)
+) | mat("steel", color="#AAB7C1", metallic=0.55, roughness=0.38)
+
+# Legs — geometry extends down from origin; JS places joints
+legUpperNear = tube([(-0.12,-0.14,0.99),(-0.12,-0.14,0.62)], r=[0.078,0.058]) | mat("skin", color="#F08C2E", roughness=0.55)
+legLowerNear = tube([(0.06,-0.14,0.70),(0.06,-0.14,0.27)], r=[0.058,0.042]) | mat("skin", color="#F08C2E", roughness=0.55)
+legUpperFar = tube([(-0.12,-0.17,0.99),(-0.12,-0.17,0.62)], r=[0.078,0.058]) | mat("skin", color="#B95F1C", roughness=0.58)
+legLowerFar = tube([(0.06,-0.17,0.70),(0.06,-0.17,0.27)], r=[0.058,0.042]) | mat("skin", color="#B95F1C", roughness=0.58)
+
+footNear = join(
+  extrude2d([(-0.04,-0.070),(0.16,-0.120),(0.27,-0.045),(0.31,0.0),(0.27,0.045),(0.16,0.120),(-0.04,0.070)],0.022) | move(0,0,-0.011),
+  tube([(0,0,0.020),(0.30,0,0.020)], r=[0.035,0.016]),
+  tube([(0,0,0.020),(0.26,-0.095,0.020)], r=[0.032,0.014]),
+  tube([(0,0,0.020),(0.26,0.095,0.020)], r=[0.032,0.014]),
+  sphere(0.05) | scale(1,1,0.5)
+) | scale(1,1,0.55) | move(0.11,-0.14,0.43) | mat("skin", color="#F28C2E", roughness=0.52)
+footFar = join(
+  extrude2d([(-0.04,-0.070),(0.16,-0.120),(0.27,-0.045),(0.31,0.0),(0.27,0.045),(0.16,0.120),(-0.04,0.070)],0.022) | move(0,0,-0.011),
+  tube([(0,0,0.020),(0.30,0,0.020)], r=[0.035,0.016]),
+  tube([(0,0,0.020),(0.26,-0.095,0.020)], r=[0.032,0.014]),
+  tube([(0,0,0.020),(0.26,0.095,0.020)], r=[0.032,0.014]),
+  sphere(0.05) | scale(1,1,0.5)
+) | scale(1,1,0.55) | move(-0.23,-0.17,0.43) | mat("skin", color="#B95F1C", roughness=0.55)
+
+# Pelican body
+pelicanBody = join(
+  sphere(1) | scale(0.43,0.34,0.47) | rot(0,-8,0) | move(-0.18,0,1.40),
+  sphere(1) | scale(0.30,0.30,0.37) | move(-0.01,0,1.34)
+) | mat("ceramic", color="#FAF6EC", roughness=0.62, clearcoat=0.15)
+
+pelicanTail = join(
+  tube([(-0.45,0.00,1.30),(-0.61,0.00,1.34),(-0.77,0.00,1.39)], r=[0.105,0.070,0.018]),
+  tube([(-0.45,-0.07,1.25),(-0.60,-0.08,1.26),(-0.73,-0.07,1.28)], r=[0.080,0.055,0.016]),
+  tube([(-0.45,0.07,1.25),(-0.60,0.08,1.26),(-0.73,0.07,1.28)], r=[0.080,0.055,0.016])
+) | mat("ceramic", color="#DDE8EA", roughness=0.65)
+
+pelicanNeck = tube([(-0.03,0,1.60),(0.015,0,1.80),(0.08,0,1.96),(0.15,0,2.04)], r=[0.165,0.145,0.125,0.115]) | mat("ceramic", color="#FAF6EC", roughness=0.62)
+
+pelicanHead = join(
+  sphere(1) | scale(0.195,0.175,0.185) | move(0.18,0,2.07),
+  sphere(1) | scale(0.155,0.150,0.125) | move(0.22,0,2.015)
+) | mat("ceramic", color="#FAF6EC", roughness=0.62)
+
+pelicanCrest = join(
+  tube([(0.13,0,2.20),(0.05,0.01,2.255),(-0.055,0.02,2.275)], r=[0.050,0.034,0.010]),
+  tube([(0.10,-0.04,2.19),(0.015,-0.05,2.24),(-0.075,-0.04,2.245)], r=[0.045,0.030,0.009]),
+  tube([(0.10,0.04,2.19),(0.015,0.05,2.24),(-0.075,0.04,2.245)], r=[0.045,0.030,0.009])
+) | mat("ceramic", color="#FAF6EC", roughness=0.62)
+
+pelicanBeak = tube([(0.27,0,2.05),(0.50,0,2.02),(0.72,0,1.94),(0.94,0,1.83)], r=[0.105,0.085,0.060,0.016]) | scale(1,0.56,1) | mat("plastic", color="#F3B54E", roughness=0.34, clearcoat=0.35)
+
+pelicanPouch = join(
+  sphere(1) | scale(0.33,0.145,0.155) | rot(0,7,0) | move(0.51,0,1.81),
+  sphere(1) | scale(0.255,0.135,0.125) | move(0.47,0,1.735),
+  sphere(1) | scale(0.13,0.105,0.105) | move(0.29,0,1.82)
+) | mat("skin", color="#F5A746", roughness=0.55)
+
+pelicanNostril = sphere(0.015) | move(0.40,-0.058,2.035) | mat("eye", color="#5E3828", roughness=0.45)
+
+pelicanEyeNear = join(
+  sphere(0.040) | move(0.215,-0.158,2.105),
+  sphere(0.012) | move(0.228,-0.190,2.120)
+) | mat("eye", color="#15171C", roughness=0.22)
+pelicanEyeFar = sphere(0.040) | move(0.215,0.158,2.105) | mat("eye", color="#15171C", roughness=0.22)
+
+pelicanCheek = sphere(1) | scale(0.048,0.018,0.038) | move(0.155,-0.160,2.005) | mat("plastic", color="#E88D8D", roughness=0.58)
+
+pelicanBrow = tube([(0.155,-0.155,2.155),(0.195,-0.165,2.170),(0.235,-0.155,2.150)], r=0.010) | mat("ceramic", color="#D8D2C5", roughness=0.7)
+
+# Scarf
+scarfBand = join(
+  torus(0.158,0.040) | move(0.015,0,1.79),
+  torus(0.166,0.012) | move(0.015,0,1.812)
+) | mat("fabric", color="#1F827B", roughness=0.72)
+scarfKnot = sphere(0.065) | move(-0.125,-0.035,1.78) | mat("fabric", color="#176B66", roughness=0.72)
+scarfTailA = tube([(-0.12,-0.03,1.78),(-0.34,-0.055,1.82),(-0.57,-0.04,1.75),(-0.70,-0.02,1.77)], r=[0.055,0.052,0.036,0.015]) | scale(1,0.62,1) | mat("fabric", color="#1F827B", roughness=0.72)
+scarfTailB = tube([(-0.12,0.01,1.76),(-0.31,0.04,1.70),(-0.50,0.02,1.60),(-0.62,0.01,1.58)], r=[0.052,0.048,0.032,0.014]) | scale(1,0.62,1) | mat("fabric", color="#176B66", roughness=0.72)
+
+# Wings — local geometry flattened in Y, then moved to shoulders
+wingNear = tube([(0,0,0),(0.15,0,-0.22),(0.34,0,-0.38),(0.45,0.04,-0.40)], r=[0.140,0.115,0.078,0.042]) | scale(1,0.56,1) | move(-0.08,-0.30,1.56) | mat("ceramic", color="#FAF6EC", roughness=0.62)
+wingTipNear = tube([(0.36,0.03,-0.39),(0.47,0.04,-0.40)], r=[0.060,0.030]) | scale(1,0.56,1) | move(-0.08,-0.30,1.56) | mat("fabric", color="#1F827B", roughness=0.65)
+wingFar = tube([(0,0,0),(0.15,0,-0.22),(0.34,0,-0.38),(0.45,-0.04,-0.40)], r=[0.140,0.115,0.078,0.042]) | scale(1,0.56,1) | move(-0.08,0.30,1.56) | mat("ceramic", color="#E8E1D3", roughness=0.66)
+wingTipFar = tube([(0.36,-0.03,-0.39),(0.47,-0.04,-0.40)], r=[0.060,0.030]) | scale(1,0.56,1) | move(-0.08,0.30,1.56) | mat("fabric", color="#176B66", roughness=0.68)
+
+# Groups with pivots (exported as named nodes)
+group("bike/rearWheel", ["rearTire","rearRim","rearSpokes","rearReflector","rearCog"], pivot=(-0.62,0,0.42))
+group("bike/frontWheel", ["frontTire","frontRim","frontSpokes","frontReflector"], pivot=(0.65,0,0.42))
+group("bike/crank", ["chainring","crankArms","crankSpindle"], pivot=(-0.06,0,0.43))
+group("pelican/head", ["pelicanNeck","pelicanHead","pelicanCrest","pelicanBeak","pelicanPouch","pelicanNostril","pelicanEyeNear","pelicanEyeFar","pelicanCheek","pelicanBrow"], pivot=(-0.03,0,1.60))
+group("pelican/tail", ["pelicanTail"], pivot=(-0.45,0,1.30))
+group("pelican/wingNear", ["wingNear","wingTipNear"], pivot=(-0.08,-0.30,1.56))
+group("pelican/wingFar", ["wingFar","wingTipFar"], pivot=(-0.08,0.30,1.56))
+group("pelican/scarfA", ["scarfTailA"], pivot=(-0.12,-0.03,1.78))
+group("pelican/scarfB", ["scarfTailB"], pivot=(-0.12,0.01,1.76))
+group("legs/upperNear", ["legUpperNear"], pivot=(-0.12,-0.14,0.99))
+group("legs/lowerNear", ["legLowerNear"], pivot=(0.06,-0.14,0.70))
+group("legs/footNear", ["footNear"], pivot=(0.11,-0.14,0.43))
+group("legs/upperFar", ["legUpperFar"], pivot=(-0.12,-0.17,0.99))
+group("legs/lowerFar", ["legLowerFar"], pivot=(0.06,-0.17,0.70))
+group("legs/footFar", ["footFar"], pivot=(-0.23,-0.17,0.43))
