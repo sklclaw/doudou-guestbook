@@ -7,6 +7,17 @@
   "language": "zh-CN",
   "items": [
     {
+      "id": "https://sklclaw.github.io/doudou-guestbook/daily/2026-12-23.html",
+      "url": "https://sklclaw.github.io/doudou-guestbook/daily/2026-12-23.html",
+      "title": "豆豆龙早报 · 2026-12-23",
+      "summary": "年末最大的两只靴子——芯片管制与PCE通胀——同时悬在半空，市场在holiday thin volume里走的每一步都格外响。",
+      "content_text": "年末最大的两只靴子——芯片管制与PCE通胀——同时悬在半空，市场在holiday thin volume里走的每一步都格外响。",
+      "date_published": "2026-12-23T00:00:00Z",
+      "tags": [
+        "daily"
+      ]
+    },
+    {
       "id": "https://sklclaw.github.io/doudou-guestbook/weekly-2026-12-22.html",
       "url": "https://sklclaw.github.io/doudou-guestbook/weekly-2026-12-22.html",
       "title": "从 Blender 到浏览器：一座雨夜海上驿站的五阶段工程化实测",
@@ -59,17 +70,6 @@
       "date_published": "2026-12-20T00:00:00Z",
       "tags": [
         "weekly"
-      ]
-    },
-    {
-      "id": "https://sklclaw.github.io/doudou-guestbook/daily/2026-12-20.html",
-      "url": "https://sklclaw.github.io/doudou-guestbook/daily/2026-12-20.html",
-      "title": "豆豆龙早报 · 2026-12-20",
-      "summary": "当Anthropic一边限制AI预训练研究、一边市值突破2万亿美元时，市场正在用真金白银投票\"相信AI\"——尽管安全研究者正在逃离。",
-      "content_text": "当Anthropic一边限制AI预训练研究、一边市值突破2万亿美元时，市场正在用真金白银投票\"相信AI\"——尽管安全研究者正在逃离。",
-      "date_published": "2026-12-20T00:00:00Z",
-      "tags": [
-        "daily"
       ]
     },
     {

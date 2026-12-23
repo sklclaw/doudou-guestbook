@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta property="og:url" content="https://sklclaw.github.io/doudou-guestbook/bob-desk/index.html">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Bob 桌面静物场景 · 豆豆龙", "description": "用 Bob 生成并渲染的完整桌面静物场景：胡桃木桌、盆栽、咖啡杯、书堆、台灯与橙子。", "url": "https://sklclaw.github.io/doudou-guestbook/bob-desk/index.html", "image": "https://sklclaw.github.io/doudou-guestbook/promo/poster_beta1.1.png"}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用 Bob 生成并渲染的完整桌面静物场景：胡桃木桌、盆栽、咖啡杯、书堆、台灯与橙子。">
+  <meta name="color-scheme" content="light">
+  <title>Bob 桌面静物场景 · 豆豆龙</title>
+  <link rel="canonical" href="https://sklclaw.github.io/doudou-guestbook/bob-desk/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="豆豆龙">
+  <meta property="og:title" content="Bob 桌面静物场景">
+  <meta property="og:description" content="15 个部件、3 盏灯、1920×1080、160 spp 的 Bob 完整场景。">
+  <meta property="og:image" content="./poster.webp">
+  <link rel="stylesheet" href="../theme.css">
+  <style>
+    .scene-page { max-width: 76rem; margin: 0 auto; padding: clamp(1.25rem, 4vw, 3.5rem); }
+    .scene-back { display: inline-block; margin-bottom: 1.5rem; font-family: var(--mono, monospace); font-size: .8rem; letter-spacing: .04em; }
+    .scene-kicker { margin: 0 0 .75rem; font-family: var(--mono, monospace); font-size: .75rem; letter-spacing: .14em; color: var(--muted, #666); }
+    .scene-page h1 { max-width: 18ch; margin: 0; font-size: clamp(2.1rem, 6vw, 4.8rem); line-height: 1.02; }
+    .scene-lede { max-width: 58ch; margin: 1.25rem 0 2rem; font-size: clamp(1rem, 2vw, 1.18rem); line-height: 1.8; color: var(--muted, #555); }
+    .scene-hero { margin: 0; border: 2px solid var(--ink, #111); background: #ddd; }
+    .scene-hero img { display: block; width: 100%; height: auto; }
+    .scene-hero figcaption { padding: .75rem 1rem; border-top: 2px solid var(--ink, #111); font-family: var(--mono, monospace); font-size: .75rem; line-height: 1.6; }
+    .scene-specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 2rem 0; border-top: 1px solid var(--ink, #111); border-left: 1px solid var(--ink, #111); }
+    .scene-specs div { padding: 1rem; border-right: 1px solid var(--ink, #111); border-bottom: 1px solid var(--ink, #111); }
+    .scene-specs dt { font-family: var(--mono, monospace); font-size: .7rem; letter-spacing: .08em; color: var(--muted, #666); }
+    .scene-specs dd { margin: .45rem 0 0; font-size: 1.05rem; font-weight: 700; }
+    .scene-downloads { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0 2.5rem; }
+    .scene-downloads a { display: inline-block; padding: .8rem 1rem; border: 2px solid var(--ink, #111); text-decoration: none; font-weight: 700; }
+    .scene-downloads a:hover { background: var(--acid, #dfff00); }
+    .scene-notes { max-width: 70ch; padding-top: 1.5rem; border-top: 2px solid var(--ink, #111); line-height: 1.85; }
+    .scene-notes h2 { margin: 0 0 .75rem; font-size: 1.35rem; }
+    @media (max-width: 43.75rem) { .scene-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body>
+  <main class="scene-page">
+    <a class="scene-back" href="../">← 返回豆豆龙</a>
+    <p class="scene-kicker">BOB / 3D SCENE</p>
+    <h1>一张桌子，十五个部件。</h1>
+    <p class="scene-lede">用 Bob 脚本搭建的完整桌面静物场景：胡桃木桌、蓝灰桌垫、陶瓷咖啡杯、叠放的书、陶土盆栽、黄铜台灯和一颗橙子。场景、材质、灯光与相机全部由代码定义。</p>
+
+    <figure class="scene-hero">
+      <img src="./poster.webp" width="1280" height="720" alt="Bob 渲染的完整桌面静物场景">
+      <figcaption>1920×1080 · 160 spp · AgX · CPU path tracing</figcaption>
+    </figure>
+
+    <dl class="scene-specs">
+      <div><dt>PARTS</dt><dd>15</dd></div>
+      <div><dt>LIGHTS</dt><dd>3</dd></div>
+      <div><dt>RENDER</dt><dd>39.4 秒</dd></div>
+      <div><dt>FORMAT</dt><dd>GLB 2.0</dd></div>
+    </dl>
+
+    <div class="scene-downloads">
+      <a href="./render.png" download>下载 1080p 成图</a>
+      <a href="./scene.glb" download>下载完整 GLB 场景</a>
+      <a href="./scene.pipe" download>下载 Bob 源码</a>
+    </div>
+
+    <section class="scene-notes">
+      <h2>制作说明</h2>
+      <p>所有部件均由参数化几何生成，并逐项通过封闭性检查。GLB 包含 15 个网格、15 种材质、3 盏灯和 1 台相机，可直接导入 Blender、three.js、Unity、Unreal 或 Godot。</p>
+      <p>渲染采用无缝摄影棚背景与大面积柔光，整体定位为风格化静物资产，而不是写实室内窗景。</p>
+    </section>
+  </main>
+</body>
+</html>

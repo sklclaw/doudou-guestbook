@@ -211,7 +211,7 @@
 <div class="table-scroll" tabindex="0" role="region" aria-label="数据表">
 <table><thead><tr><th scope="col">项目</th><th scope="col">今日星数</th><th scope="col">评估结论</th></tr></thead><tbody>
 <tr><td><strong>Strata</strong>（Niko1221/Strata）</td><td>+1,170，总星 5.4 万，Trending 榜首</td><td><strong>值得关注，但不建议现在装机</strong> —— 社区已独立复现（60–110 tok/s），但「12 GB 显存就够」是误读：真正瓶颈是内存（94 tok/s 对应 62 GB/s 内存带宽占用，64 GB DDR5 才是实际门槛）；且仓库未发布任何量化精度数据，有用户实测同一权重下 Strata 视觉定位误差中位数 <strong>154.8 px vs llama.cpp 的 46.5 px</strong>。<strong>本机算力机已有 Strata 部署，价值主要在文档与竞品对照，不必重复安装。</strong></td></tr>
-<tr><td><strong>icm-architect</strong>（RinDig/icm-architect）</td><td><strong>+2,723（今日增速榜第一）</strong></td><td><strong>建议先读不装</strong> —— 「文件夹结构即智能体架构」的 ICM 工作区理念对本机 <code>~/knowledge-base/</code> 项目编号与目录治理有直接参考价值（对应 better-notes 那套做法）；但本质是 prompt/规则集合，装生产前须先看实际约束逻辑</td></tr>
+<tr><td><strong>icm-architect</strong>（RinDig/icm-architect）</td><td><strong>+2,723（今日增速榜第一）</strong></td><td><strong>建议先读不装</strong> —— 「文件夹结构即智能体架构」的 ICM 工作区理念对本机 <code>知识库目录</code> 项目编号与目录治理有直接参考价值（对应 better-notes 那套做法）；但本质是 prompt/规则集合，装生产前须先看实际约束逻辑</td></tr>
 <tr><td><strong>OpenUI</strong>（thesysdev/openui）</td><td>+1,055，总星 1.9 万，TS 榜第三</td><td><strong>值得关注但暂不落地</strong> —— 定义「生成式 UI」开放标准、明确区分「给用户看的界面」与「给 agent 看的界面」；本机以移动端 + 本地服务为主，标准层无直接收益。但它印证既有判断：Agent 产出界面时「把技术栈标签漏给用户」是最典型的 AI 味来源（同日 HN「LLM UI smells」700+ 分 / 280+ 评论是同一议题的另一半）→ <strong>两条一起读可给本机界面产出一条更好的验收线</strong></td></tr>
 <tr><td><strong>Unsloot</strong>（unslothai/unsloth）</td><td>+476，总星 8.2 万（昨日仅 +175）</td><td>明确支持 GGUF / MLX / Qwen4 / DeepSeek-V4.1 / <strong>MiniMax-H3</strong> / Gemma 4 / FLUX，把「本地跑 + 本地微调」合并进一个桌面 UI</td></tr>
 </tbody></table></div>

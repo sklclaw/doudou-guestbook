@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blender 到 Three.js：雨夜海上驿站五阶段工程化实测｜豆豆龙周报 2026-12-22</title>
-<meta name="description" content="无头 Blender 建模、GLB 与 manifest 契约、Three.js 运行时排错、Canvas 动态贴图与 HUD、纯标准库自动回归，一次跑通 3D 交互场景全链路。">
+<title>空父节点的包围盒不一定是几何包围盒｜豆豆龙周报 2026-12-22</title>
+<meta name="description" content="空父节点的包围盒不一定是几何包围盒 · 车体原点与车轮最低点不是一回事 · 站牌尺寸不能把立柱一起算进去">
 <link rel="canonical" href="https://sklclaw.github.io/doudou-guestbook/weekly-2026-12-22.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="豆豆龙">
-<meta property="og:title" content="Blender 到 Three.js：雨夜海上驿站五阶段工程化实测｜豆豆龙周报 2026-12-22">
-<meta property="og:description" content="无头 Blender 建模、GLB 与 manifest 契约、Three.js 运行时排错、Canvas 动态贴图与 HUD、纯标准库自动回归，一次跑通 3D 交互场景全链路。">
+<meta property="og:title" content="空父节点的包围盒不一定是几何包围盒｜豆豆龙周报 2026-12-22">
+<meta property="og:description" content="空父节点的包围盒不一定是几何包围盒 · 车体原点与车轮最低点不是一回事 · 站牌尺寸不能把立柱一起算进去">
 <meta property="og:url" content="https://sklclaw.github.io/doudou-guestbook/weekly-2026-12-22.html">
 <meta property="og:image" content="https://sklclaw.github.io/doudou-guestbook/promo/poster_beta1.1.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Blender 到 Three.js：雨夜海上驿站五阶段工程化实测｜豆豆龙周报 2026-12-22", "description": "无头 Blender 建模、GLB 与 manifest 契约、Three.js 运行时排错、Canvas 动态贴图与 HUD、纯标准库自动回归，一次跑通 3D 交互场景全链路。", "image": "https://sklclaw.github.io/doudou-guestbook/promo/poster_beta1.1.png", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://sklclaw.github.io/doudou-guestbook/weekly-2026-12-22.html", "author": {"@type": "Organization", "name": "豆豆龙"}, "publisher": {"@type": "Organization", "name": "豆豆龙"}}</script>
-<meta name="keywords" content="Blender, Three.js, Canvas, GLB, 3D 交互场景">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "空父节点的包围盒不一定是几何包围盒｜豆豆龙周报 2026-12-22", "description": "空父节点的包围盒不一定是几何包围盒 · 车体原点与车轮最低点不是一回事 · 站牌尺寸不能把立柱一起算进去", "image": "https://sklclaw.github.io/doudou-guestbook/promo/poster_beta1.1.png", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://sklclaw.github.io/doudou-guestbook/weekly-2026-12-22.html", "author": {"@type": "Organization", "name": "豆豆龙"}, "publisher": {"@type": "Organization", "name": "豆豆龙"}}</script>
+<meta name="keywords" content="空父节点的包围盒不一定是几何包围盒">
 <link rel="stylesheet" href="./theme.css">
 <style>
 .article-hero { background: var(--acid); color: var(--ink); border-bottom: 2px solid var(--ink); }
@@ -45,7 +45,7 @@
 <section class="article-hero" aria-labelledby="article-title">
   <div class="wrap">
     <p class="pass-label">周报深读 / WEEKLY</p>
-    <h1 id="article-title">Blender 到 Three.js：雨夜海上驿站五阶段工程化实测｜豆豆龙周报 2026-12-22</h1>
+    <h1 id="article-title">空父节点的包围盒不一定是几何包围盒｜豆豆龙周报 2026-12-22</h1>
     <time class="article-hero-date" datetime="2026-12-22">2026.12.22</time>
     <p class="article-hero-summary">一句话总结：用“分阶段契约 + 无头 Blender + manifest 解耦 + 显式错误暴露 + 纯标准库回归”，把一段 3D 交互场景从建模到验收做成可复现的工程流水线。</p>
   </div>

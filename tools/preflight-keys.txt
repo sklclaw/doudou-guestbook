@@ -1,0 +1,9 @@
+# CodeVerify preflight privacy red lines. One regex per line.
+/home/
+~(?:/|\\)(?:knowledge-base|openclaw-kb|\.hermes|projects|showcase|Desktop|Documents|Downloads|ai-memory)
+(?<!\d)(?:10(?:\.\d{1,3}){3}|127(?:\.\d{1,3}){3}|192\.168(?:\.\d{1,3}){2}|169\.254(?:\.\d{1,3}){2}|172\.(?:1[6-9]|2\d|3[01])(?:\.\d{1,3}){2})(?!\d)
+(?:trycloudflare\.com|ngrok(?:-free)?\.app|ngrok\.io|loca\.lt|serveo\.net)
+\.hermes/profiles
+openclaw-kb
+至尊联盟|kfrfe|仲捷出行|云礼烟花爆竹|上海大队长
+(?i)(?:api[_-]?key|access[_-]?token|password|secret)\s*[:=]\s*["']?[A-Za-z0-9_\-]{12,}

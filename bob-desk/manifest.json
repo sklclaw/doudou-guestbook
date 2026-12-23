@@ -1,0 +1,18 @@
+{
+  "name": "Bob 桌面静物场景",
+  "slug": "bob-desk",
+  "date": "2026-12-23",
+  "entry": "index.html",
+  "poster": "poster.webp",
+  "render": "render.png",
+  "model": "scene.glb",
+  "source": "scene.pipe",
+  "specs": {
+    "parts": 15,
+    "lights": 3,
+    "cameras": 1,
+    "resolution": [1920, 1080],
+    "spp": 160,
+    "render_seconds": 39.4
+  }
+}
