@@ -642,7 +642,45 @@ export function buildLandmarks({ facadeSets, glowTex, clockTex, blocks }) {
 
   // ============================================================
   // 11. Boats on the river
-  // ============================================================
+  
+// 把静态地标网格按「材质 + 属性签名 + 阴影设置」合并成单个 mesh：
+// 上海地标有 460+ 个独立 mesh、54 个材质，合并后 draw call 从 481 降到 ~70。
+function mergeStaticMeshes(root) {
+  root.updateMatrixWorld(true);
+  const buckets = new Map();
+  root.traverse(o => {
+    if (!o.isMesh || Array.isArray(o.material)) return;
+    for (let p = o; p; p = p.parent) if (p.userData && p.userData.dynamic) return;
+    const attrs = Object.keys(o.geometry.attributes).sort().join(',');
+    const sig = `${o.material.uuid}|${attrs}|${o.geometry.index ? 'i' : 'n'}|${o.castShadow ? 1 : 0}${o.receiveShadow ? 1 : 0}`;
+    if (!buckets.has(sig)) buckets.set(sig, { mat: o.material, cast: o.castShadow, recv: o.receiveShadow, list: [] });
+    buckets.get(sig).list.push(o);
+  });
+  let mergedCount = 0, before = 0;
+  for (const b of buckets.values()) {
+    if (b.list.length < 2) continue;
+    before += b.list.length;
+    const geos = [];
+    for (const o of b.list) {
+      const g = o.geometry.clone();
+      g.applyMatrix4(o.matrixWorld);
+      geos.push(g);
+    }
+    const merged = mergeGeometries(geos, false);
+    geos.forEach(g => g.dispose());
+    if (!merged) continue;
+    for (const o of b.list) { o.parent.remove(o); o.geometry.dispose(); }
+    const mesh = new THREE.Mesh(merged, b.mat);
+    mesh.castShadow = b.cast;
+    mesh.receiveShadow = b.recv;
+    mesh.name = 'merged-landmark';
+    root.add(mesh);
+    mergedCount++;
+  }
+  return { buckets: mergedCount, collapsed: before };
+}
+
+// ============================================================
   const boats = [];
   {
     const hullMat = std(0x2b3038, { rough: 0.7, metal: 0.2 });
@@ -650,6 +688,7 @@ export function buildLandmarks({ facadeSets, glowTex, clockTex, blocks }) {
     const lightMat = reg(std(0xfff2cc, { emissive: 0xffd98a, ei: 0 }), 0, 2.0);
     for (let i = 0; i < 5; i++) {
       const g = new THREE.Group();
+      g.userData.dynamic = true;          // 船是逐帧移动的，不能进静态合并
       const hull = box(9, 3.2, 30, hullMat, 0, 0, 0); g.add(hull);
       g.add(box(7.5, 3.4, 18, cabinMat, 0, 3.2, -1));
       g.add(box(5.5, 2.2, 8, cabinMat, 0, 6.6, 1));
@@ -790,6 +829,9 @@ export function buildLandmarks({ facadeSets, glowTex, clockTex, blocks }) {
       b.group.rotation.y = Math.atan2(tx * b.dir, tz * b.dir);
     }
   }
+
+  // 静态网格合并（boats 已标 dynamic，不会被合并）
+  mergeStaticMeshes(group);
 
   return { group, emissive, labels, glowSprites, lamps, update, boats };
 }
