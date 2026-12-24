@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<link rel="canonical" href="https://sklclaw.github.io/doudou-guestbook/shanghai-city-generator/index.html">
+<meta property="og:url" content="https://sklclaw.github.io/doudou-guestbook/shanghai-city-generator/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="豆豆龙">
+<meta property="og:title" content="上海 · 程序化城市生成器">
+<meta property="og:description" content="纯 Three.js 代码实时生成的上海浦江两岸三维城市：外滩万国建筑群、陆家嘴三件套、黄浦江弯道、苏州河口、跨江桥隧，支持日夜光影与参数实时调节。">
+<meta property="og:image" content="https://sklclaw.github.io/doudou-guestbook/promo/poster_beta1.1.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "上海 · 程序化城市生成器", "description": "纯 Three.js 代码实时生成的上海浦江两岸三维城市：外滩万国建筑群、陆家嘴三件套、黄浦江弯道、苏州河口、跨江桥隧，支持日夜光影与参数实时调节。", "url": "https://sklclaw.github.io/doudou-guestbook/shanghai-city-generator/index.html", "image": "https://sklclaw.github.io/doudou-guestbook/promo/poster_beta1.1.png"}</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<meta name="theme-color" content="#070b14" />
+<title>上海 · 程序化城市生成器</title>
+<meta name="description" content="纯 Three.js 代码实时生成的上海浦江两岸三维城市：外滩万国建筑群、陆家嘴三件套、黄浦江弯道、苏州河口、跨江桥隧，支持日夜光影与参数实时调节。" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M14 46h36v6H14zM22 16h6v28h-6zM28 22h8v22h-8zM36 12h8v32h-8z' fill='%23ffb454'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="./css/style.css" />
+<script type="importmap">{"imports":{"three":"./libs/three.module.js","three/addons/":"./libs/"}}</script>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<div id="labels" aria-hidden="true"></div>
+
+<header class="brand">
+  <div class="brand-mark">沪</div>
+  <div class="brand-text">
+    <div class="eyebrow">PROCEDURAL CITY · SHANGHAI</div>
+    <h1>上海 · 程序化城市生成器</h1>
+  </div>
+</header>
+
+<div class="hud-chips" id="hud">
+  <div class="chip"><span class="k">时刻</span><span class="v" id="hud-time">18:30</span></div>
+  <div class="chip"><span class="k">建筑</span><span class="v" id="hud-count">—</span></div>
+  <div class="chip"><span class="k">FPS</span><span class="v" id="hud-fps">—</span></div>
+</div>
+
+<button id="panel-toggle" aria-label="展开或收起控制面板">
+  <span class="dot"></span><span id="toggle-text">控制面板</span>
+</button>
+
+<aside id="panel" class="panel">
+  <div class="panel-head">
+    <div>
+      <div class="eyebrow">CITY GENERATOR</div>
+      <h2>城市参数</h2>
+    </div>
+    <button class="icon-btn" id="btn-reset-view" title="重置视角">⟲</button>
+  </div>
+
+  <section class="group">
+    <div class="group-title">城市生成</div>
+    <label class="slider-row">
+      <div class="row-top"><span>城市密度</span><output id="val-density">0.62</output></div>
+      <input type="range" id="in-density" min="0.1" max="1" step="0.01" value="0.62" />
+    </label>
+    <label class="slider-row">
+      <div class="row-top"><span>天际线高度</span><output id="val-skyline">1.00×</output></div>
+      <input type="range" id="in-skyline" min="0.5" max="1.8" step="0.01" value="1.0" />
+    </label>
+    <label class="slider-row">
+      <div class="row-top"><span>绿地比例</span><output id="val-green">22%</output></div>
+      <input type="range" id="in-green" min="0" max="0.6" step="0.01" value="0.22" />
+    </label>
+    <div class="seed-row">
+      <label class="seed-box">
+        <span>随机种子</span>
+        <input type="number" id="in-seed" value="2026" min="1" max="999999" />
+      </label>
+      <button class="btn" id="btn-dice" title="随机种子">🎲 随机</button>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="group-title">光影时刻</div>
+    <label class="slider-row">
+      <div class="row-top"><span>时间</span><output id="val-time">17:42 · 黄昏</output></div>
+      <input type="range" id="in-time" min="0" max="24" step="0.05" value="17.7" />
+    </label>
+    <div class="btn-grid four">
+      <button class="btn" data-time="6">日出</button>
+      <button class="btn" data-time="12.5">正午</button>
+      <button class="btn" data-time="17.7">黄昏</button>
+      <button class="btn" data-time="21.5">夜景</button>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="group-title">视角预设</div>
+    <div class="btn-grid two" id="presets">
+      <button class="btn preset" data-preset="bund">外滩远眺</button>
+      <button class="btn preset" data-preset="lujiazui">陆家嘴天际线</button>
+      <button class="btn preset" data-preset="aerial">浦江航拍</button>
+      <button class="btn preset" data-preset="bundrow">外滩建筑群</button>
+      <button class="btn preset" data-preset="creek">苏州河口</button>
+      <button class="btn preset" data-preset="bridge">南浦大桥</button>
+      <button class="btn preset" data-preset="top">城市俯瞰</button>
+    </div>
+    <label class="check-row">
+      <input type="checkbox" id="in-labels" checked />
+      <span>显示地标标注</span>
+    </label>
+  </section>
+
+  <footer class="panel-foot">
+    <span>Three.js 实时建模</span><span>·</span><span>零外部模型 / 零贴图</span>
+  </footer>
+</aside>
+
+<div id="hint">拖拽旋转 · 滚轮缩放 · 右键平移 · 双击聚焦</div>
+
+<div id="loading">
+  <div class="loader"></div>
+  <div class="loading-text">正在程序化生成浦江两岸…</div>
+</div>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
