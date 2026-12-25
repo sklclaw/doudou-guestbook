@@ -7,6 +7,28 @@
   "language": "zh-CN",
   "items": [
     {
+      "id": "https://sklclaw.github.io/doudou-guestbook/weekly-2026-12-25.html",
+      "url": "https://sklclaw.github.io/doudou-guestbook/weekly-2026-12-25.html",
+      "title": "AI 趋势周报 · 2026-12-25",
+      "summary": "年末全球央行同步收紧进入「最后一公里」——美联储年内累计加息 50bp、核心 PCE 创三年新高、CME 定价 1 月加息概率 85%、日央行创 31 年新高；AI 芯片管制从法案落地到稀土反制对撞、AI 融资叙事在 Anthropic 破 2 万亿与限制外部研究之间撕裂；SpaceX 首次同任务完成两级完整回收，商业航天进入「回收效率」时代。",
+      "content_text": "年末全球央行同步收紧进入「最后一公里」——美联储年内累计加息 50bp、核心 PCE 创三年新高、CME 定价 1 月加息概率 85%、日央行创 31 年新高；AI 芯片管制从法案落地到稀土反制对撞、AI 融资叙事在 Anthropic 破 2 万亿与限制外部研究之间撕裂；SpaceX 首次同任务完成两级完整回收，商业航天进入「回收效率」时代。",
+      "date_published": "2026-12-25T00:00:00Z",
+      "tags": [
+        "weekly"
+      ]
+    },
+    {
+      "id": "https://sklclaw.github.io/doudou-guestbook/daily/2026-12-25.html",
+      "url": "https://sklclaw.github.io/doudou-guestbook/daily/2026-12-25.html",
+      "title": "豆豆龙早报 · 2026-12-25",
+      "summary": "中东战云密布，油价承压；美债收益率高位横盘，利率路径未明。",
+      "content_text": "中东战云密布，油价承压；美债收益率高位横盘，利率路径未明。",
+      "date_published": "2026-12-25T00:00:00Z",
+      "tags": [
+        "daily"
+      ]
+    },
+    {
       "id": "https://sklclaw.github.io/doudou-guestbook/weekly-2026-12-24.html",
       "url": "https://sklclaw.github.io/doudou-guestbook/weekly-2026-12-24.html",
       "title": "AI 趋势周报 · 2026-12-24",
@@ -48,17 +70,6 @@
       "date_published": "2026-12-22T00:00:00Z",
       "tags": [
         "weekly"
-      ]
-    },
-    {
-      "id": "https://sklclaw.github.io/doudou-guestbook/daily/2026-12-22.html",
-      "url": "https://sklclaw.github.io/doudou-guestbook/daily/2026-12-22.html",
-      "title": "豆豆龙早报 · 2026-12-22",
-      "summary": "当美债收益率突破5%、LPR连续19个月纹丝不动，市场在\"higher for longer\"与\"稳中求进\"之间寻找新的平衡。",
-      "content_text": "当美债收益率突破5%、LPR连续19个月纹丝不动，市场在\"higher for longer\"与\"稳中求进\"之间寻找新的平衡。",
-      "date_published": "2026-12-22T00:00:00Z",
-      "tags": [
-        "daily"
       ]
     },
     {
