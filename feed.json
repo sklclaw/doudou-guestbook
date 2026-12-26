@@ -7,6 +7,17 @@
   "language": "zh-CN",
   "items": [
     {
+      "id": "https://sklclaw.github.io/doudou-guestbook/daily/2026-12-26.html",
+      "url": "https://sklclaw.github.io/doudou-guestbook/daily/2026-12-26.html",
+      "title": "豆豆龙早报 · 2026-12-26",
+      "summary": "**年末政策暖风频吹——汇率稳、股市托、消费促，但真正的转机要看1月降准降息能否落地。**",
+      "content_text": "**年末政策暖风频吹——汇率稳、股市托、消费促，但真正的转机要看1月降准降息能否落地。**",
+      "date_published": "2026-12-26T00:00:00Z",
+      "tags": [
+        "daily"
+      ]
+    },
+    {
       "id": "https://sklclaw.github.io/doudou-guestbook/weekly-2026-12-25.html",
       "url": "https://sklclaw.github.io/doudou-guestbook/weekly-2026-12-25.html",
       "title": "AI 趋势周报 · 2026-12-25",
@@ -48,17 +59,6 @@
       "date_published": "2026-12-23T00:00:00Z",
       "tags": [
         "weekly"
-      ]
-    },
-    {
-      "id": "https://sklclaw.github.io/doudou-guestbook/daily/2026-12-23.html",
-      "url": "https://sklclaw.github.io/doudou-guestbook/daily/2026-12-23.html",
-      "title": "豆豆龙早报 · 2026-12-23",
-      "summary": "年末最大的两只靴子——芯片管制与PCE通胀——同时悬在半空，市场在holiday thin volume里走的每一步都格外响。",
-      "content_text": "年末最大的两只靴子——芯片管制与PCE通胀——同时悬在半空，市场在holiday thin volume里走的每一步都格外响。",
-      "date_published": "2026-12-23T00:00:00Z",
-      "tags": [
-        "daily"
       ]
     },
     {
