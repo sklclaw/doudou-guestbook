@@ -319,7 +319,7 @@ class Validator:
         # Include this machine's actual home/scratch paths in addition to portable signatures.
         dynamic_paths = [re.escape(str(Path.home())), re.escape(str(Path.cwd()))]
         path_pattern = re.compile(
-            r"(?:/(?:home|Users|mnt|tmp|var/tmp|private/var/folders)/|(?<![\w])[A-Za-z]:\\|\\\\[^\\/]+\\[^\\/]+\\)"
+            r"(?:/(?:home|Users|mnt|tmp|var/tmp|private/var/folders)/|(?<![\w])[A-Za-z]:\\|\\\\[A-Za-z0-9_$-][A-Za-z0-9_.$-]*\\[A-Za-z0-9_.$-]+\\)"
             + "|" + "|".join(dynamic_paths), re.IGNORECASE)
         private_network = re.compile(
             r"(?<![\d.])(?:10(?:\.\d{1,3}){3}|127(?:\.\d{1,3}){3}|192\.168(?:\.\d{1,3}){2}"
