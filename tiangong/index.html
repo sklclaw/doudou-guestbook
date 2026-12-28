@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta property="og:url" content="https://sklclaw.github.io/doudou-guestbook/tiangong/index.html">
+<meta property="og:site_name" content="豆豆龙">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "天宫空间站是怎么拼起来的 · 3D 科普短片", "description": "82 秒 3D 科普短片：从 T 字构型一路拆到每一片太阳翼。程序化建模 114 个部件，中文旁白、字幕与引线标注，数据全部标注出处。", "url": "https://sklclaw.github.io/doudou-guestbook/tiangong/index.html", "image": "https://sklclaw.github.io/doudou-guestbook/promo/poster_beta1.1.png"}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>天宫空间站是怎么拼起来的 · 3D 科普短片</title>
+<meta name="description" content="82 秒 3D 科普短片：从 T 字构型一路拆到每一片太阳翼。程序化建模 114 个部件，中文旁白、字幕与引线标注，数据全部标注出处。">
+<link rel="canonical" href="https://sklclaw.github.io/doudou-guestbook/tiangong/index.html">
+<meta property="og:title" content="天宫空间站是怎么拼起来的 · 3D 科普短片">
+<meta property="og:description" content="从 T 字构型到爆炸视图：核心舱、实验舱、神舟、天舟、柔性太阳翼，逐个拆开看。">
+<meta property="og:type" content="video.other">
+<meta property="og:image" content="./poster-820.webp">
+<style>
+  :root{
+    --bg:#070b12; --panel:#0e151f; --ink:#e6ecf4; --muted:#93a3b8;
+    --line:rgba(230,236,244,.13); --accent:#7cc4ff; --warm:#f0b866;
+  }
+  *{box-sizing:border-box}
+  html{color-scheme:dark}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px 80px}
+  header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-size:13px;color:var(--muted)}
+  header.top a{text-decoration:none;color:var(--muted)}
+  header.top a:hover{color:var(--ink)}
+  h1{font-family:"Noto Serif CJK SC","Songti SC",Georgia,serif;font-weight:700;font-size:clamp(32px,5.6vw,60px);letter-spacing:.06em;margin:18px 0 6px}
+  .kicker{font-size:12px;letter-spacing:.22em;color:var(--warm);text-transform:uppercase}
+  .sub{color:var(--muted);font-size:15px;line-height:1.7;margin:6px 0 22px}
+  .player{border:1px solid var(--line);background:#000;border-radius:4px;overflow:hidden}
+  .player video{display:block;width:100%;aspect-ratio:16/9;height:auto;background:#000}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 0;font-size:12px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .meta a{color:var(--warm);text-decoration:none;border-bottom:1px solid currentColor}
+  h2{font-family:"Noto Serif CJK SC","Songti SC",Georgia,serif;font-size:22px;letter-spacing:.06em;margin:44px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  p{line-height:1.9;font-size:15px;color:#cfd8e4}
+  .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+  .act{border:1px solid var(--line);background:var(--panel);padding:14px 16px;border-radius:3px}
+  .act b{display:block;color:var(--accent);font-size:12px;letter-spacing:.14em;margin-bottom:6px}
+  .act span{font-size:14px;color:#c3cdda;line-height:1.7}
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+  .shots figure{margin:0;border:1px solid var(--line);background:#000}
+  .shots img{display:block;width:100%;height:auto}
+  .shots figcaption{font-size:12px;color:var(--muted);padding:8px 10px}
+  table.nums{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  table.nums th,table.nums td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+  table.nums th{color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.08em}
+  table.nums td:first-child{color:#e9eef6;white-space:nowrap}
+  .credits{font-size:13px;color:var(--muted);line-height:2}
+  .credits b{color:#cfd8e4;font-weight:600}
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  @media (max-width:600px){.shots{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a href="../">← 豆豆龙</a>
+    <span>3D 科普短片 · 2026-12</span>
+  </header>
+
+  <p class="kicker">天宫空间站 · 三舱组合体</p>
+  <h1>天宫空间站是怎么拼起来的</h1>
+  <p class="sub">82 秒，十个镜头：从 T 字构型一路拆到每一片太阳翼，再把它一片一片拼回去。</p>
+
+  <div class="player">
+    <video controls playsinline preload="metadata" poster="./poster.webp">
+      <source src="./tiangong_beta1.0_720p.mp4" type="video/mp4">
+      你的浏览器不支持视频播放，<a href="./tiangong_beta1.0_720p.mp4">下载视频</a>。
+    </video>
+  </div>
+  <div class="meta">
+    <span>1 分 22 秒 · 720p · 24fps · 中文旁白</span>
+    <a href="./tiangong_beta1.0_720p.mp4" download>下载 720p（8.8 MB）</a>
+    <a href="./tiangong_beta1.0_mobile.mp4" download>下载手机版（3.0 MB）</a>
+    <a href="./tiangong_beta1.0.pipe" download>下载建模源码（.pipe）</a>
+  </div>
+
+  <h2>片子讲了什么</h2>
+  <p>天宫空间站在距地面约 400 公里的轨道上运行。它的基本构型是一个 T 字：天和核心舱居中，问天、梦天两个实验舱分列两侧；神舟飞船负责运送航天员，天舟货运飞船负责补给，两型飞船轮换不停。</p>
+  <p>为整站供电的是柔性太阳翼——实验舱单翼展开超过 27 米，单翼面积 138 平方米、功率 18 千瓦，四个太阳翼就能提供三舱组合体约八成的能量。片尾把整站拆成 114 个部件：对接口、舱段、太阳翼、机械臂、散热板，每一件都有自己的位置；然后再按照 2021 到 2022 年十一次发射的顺序，一点一点拼回去。</p>
+
+  <div class="acts">
+    <div class="act"><b>构型</b><span>T 字三舱 · 核心舱居中，两实验舱分列两侧</span></div>
+    <div class="act"><b>核心舱</b><span>天和 16.6 m × 4.2 m，机械臂展开 10.2 m</span></div>
+    <div class="act"><b>实验舱</b><span>问天 / 梦天各约 17.9 m，科学实验与货物气闸</span></div>
+    <div class="act"><b>供电</b><span>柔性太阳翼单翼 27 m / 138 m² / 18 kW</span></div>
+    <div class="act"><b>拆解</b><span>114 个部件逐个分离，引线标注关键结构</span></div>
+    <div class="act"><b>重建</b><span>2021—2022 年 11 次发射，拼成基本构型</span></div>
+  </div>
+
+  <h2>关键数字与出处</h2>
+  <table class="nums">
+    <thead><tr><th>数字</th><th>说明</th><th>出处</th></tr></thead>
+    <tbody>
+      <tr><td>16.6 m × 4.2 m</td><td>天和核心舱全长与最大直径</td><td>中国载人航天工程公开资料</td></tr>
+      <tr><td>各约 17.9 m</td><td>问天、梦天实验舱长度</td><td>新华社 / 央视</td></tr>
+      <tr><td>27 m / 138 m² / 18 kW</td><td>实验舱柔性太阳翼单翼展开长度、面积与功率</td><td><a href="https://www.news.cn/2022-11/01/c_1129090738.htm">新华社 2022-11-01</a></td></tr>
+      <tr><td>67 m²</td><td>天和核心舱单个太阳翼展开面积</td><td><a href="https://www.cmse.gov.cn/xwzx/202211/t20221107_51357.html">中国载人航天工程网</a></td></tr>
+      <tr><td>6 套 / 约 700 m²</td><td>全站柔性太阳翼套数与三舱组合体总面积</td><td><a href="https://news.cctv.com/2022/11/02/ARTIt5xII3uajj4Q862V0LNa221101.shtml">央视网 2022-11-02</a></td></tr>
+      <tr><td>10.2 m</td><td>核心舱机械臂展开长度，七自由度</td><td><a href="https://www.cast.cn/news/7091">中国空间技术研究院</a></td></tr>
+      <tr><td>11 次</td><td>2021—2022 年建成基本构型的发射次数</td><td>中国载人航天工程网</td></tr>
+    </tbody>
+  </table>
+
+  <h2>剧照</h2>
+  <div class="shots">
+    <figure><img src="./still-t.webp" alt="天宫空间站 T 字构型俯视" loading="lazy" decoding="async"><figcaption>T 字构型 · 三舱组合体</figcaption></figure>
+    <figure><img src="./still-core.webp" alt="天和核心舱特写与机械臂" loading="lazy" decoding="async"><figcaption>天和核心舱 · 机械臂与节点舱</figcaption></figure>
+    <figure><img src="./still-wing.webp" alt="柔性太阳翼特写" loading="lazy" decoding="async"><figcaption>柔性太阳翼 · 单翼 27 米</figcaption></figure>
+    <figure><img src="./still-exploded.webp" alt="爆炸视图与部件引线标注" loading="lazy" decoding="async"><figcaption>爆炸视图 · 逐部件标注</figcaption></figure>
+  </div>
+
+  <h2>做法</h2>
+  <p>整站由一段脚本建模：114 个部件（舱体、隔热带、对接环、端盖、舷窗、机械臂关节、散热板、每片太阳翼的两段帆板与边框），全部由程序生成，没有导入外部模型。拆解与重组用关键帧控制，每个部件按所在舱段的轴线分层移出，再按相反顺序收回。</p>
+  <p>旁白、字幕与章节标注共用同一条时间轴：先用语音合成拿到每句的实测时长，再让镜头和标注跟着时间轴走。画面上的引线不是估位置——每条线都取自部件在渲染时的屏幕包围盒，所以端点落在真实部件上。配乐是本地生成的空间站氛围曲，混音时按旁白做了侧链压缩。</p>
+  <p class="credits">
+    <b>建模与渲染</b> Bob（程序化 3D，脚本见上方源码下载） &nbsp;·&nbsp;
+    <b>旁白</b> 中文语音合成 &nbsp;·&nbsp;
+    <b>配乐</b> 本地生成（空间站氛围） &nbsp;·&nbsp;
+    <b>字幕与标注</b> 后期合成 &nbsp;·&nbsp;
+    <b>片长</b> 1:22
+  </p>
+
+  <footer>
+    <span>豆豆龙 · 3D 科普短片</span>
+    <a href="../">返回豆豆龙首页 →</a>
+  </footer>
+</div>
+</body>
+</html>
