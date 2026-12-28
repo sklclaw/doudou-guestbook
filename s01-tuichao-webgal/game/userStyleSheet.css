@@ -1,0 +1,94 @@
+/* 退潮之后 · 剧本 01 · 标题文字与窄屏可读性补丁（WebGAL 4.7 自定义界面） */
+.Title_main::before {
+  content: "退潮之后";
+  white-space: pre;
+  position: absolute;
+  right: 128px;
+  top: 240px;
+  width: 1120px;
+  z-index: 2;
+  text-align: right;
+  color: #f2ede1;
+  font: 700 104px/1.32 "Noto Serif CJK SC", "Songti SC", "SimSun", serif;
+  letter-spacing: 0.12em;
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.82);
+  pointer-events: none;
+}
+
+.Title_main .Title_buttonList::before {
+  content: "钟停在四点十七。";
+  position: absolute;
+  left: 1312px;
+  top: 560px;
+  width: 1120px;
+  z-index: 2;
+  text-align: right;
+  color: #c9b98a;
+  font: 500 40px/1.6 "Noto Serif CJK SC", "Songti SC", serif;
+  letter-spacing: 0.18em;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.82);
+  pointer-events: none;
+}
+
+/* Mobile: WebGAL 4.7 rotates its 16:9 stage in portrait. Ask for landscape before play. */
+@media (orientation: portrait) and (max-width: 900px) {
+  body::after {
+    content: "请横屏阅读\A 旋转手机后继续。\A 横屏会放大对白与触控按钮。";
+    white-space: pre;
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    display: grid;
+    place-items: center;
+    padding: 48px;
+    box-sizing: border-box;
+    color: #f2ede1;
+    background: radial-gradient(circle at 50% 35%, #3a3a36, #101012 68%);
+    font: 600 24px/2 "Noto Serif CJK SC", "Songti SC", serif;
+    letter-spacing: 0.12em;
+    text-align: center;
+  }
+}
+
+/* Short landscape phones: lift the dialogue box and enlarge the control targets. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .TextBox_Background,
+  .TextBox_main {
+    bottom: 220px !important;
+    min-height: 390px !important;
+    max-height: 390px !important;
+  }
+
+  .TextBox_main {
+    padding-top: 110px !important;
+  }
+
+  .BottomControlPanel_main {
+    left: 24px !important;
+    right: 24px !important;
+    bottom: 18px !important;
+    height: 180px !important;
+    padding: 8px 24px !important;
+    overflow-x: auto !important;
+    justify-content: flex-start !important;
+    border-radius: 24px !important;
+    background: rgba(12, 14, 16, 0.88) !important;
+  }
+
+  .BottomControlPanel_button {
+    min-width: 170px !important;
+    flex: 0 0 auto !important;
+    text-align: center !important;
+    font-size: 56px !important;
+    padding: 16px 12px 0 !important;
+  }
+
+  .BottomControlPanel_button_icon {
+    font-size: 56px !important;
+  }
+
+  .BottomControlPanel_button_text {
+    bottom: 10px !important;
+    font-size: 46px !important;
+  }
+}

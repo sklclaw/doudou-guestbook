@@ -1,0 +1,98 @@
+.Title_main {
+  position: absolute;
+  inset: 0;
+  z-index: 13;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.Title_main::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(8, 18, 18, .86) 0%, rgba(8, 18, 18, .38) 48%, rgba(8, 18, 18, .66) 100%);
+  pointer-events: none;
+}
+
+.Title_buttonList {
+  position: absolute;
+  left: 0;
+  top: 0;
+  min-width: 720px;
+  height: 1440px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-left: 128px;
+  box-sizing: border-box;
+  z-index: 2;
+}
+
+.Title_brand {
+  position: absolute;
+  right: 128px;
+  top: 180px;
+  width: 1160px;
+  z-index: 2;
+  color: #f5f1e8;
+  text-align: right;
+  text-shadow: 0 6px 28px rgba(0, 0, 0, .72);
+}
+
+.Title_eyebrow {
+  color: #d8bd84;
+  font: 600 28px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: .32em;
+  margin-bottom: 34px;
+}
+
+.Title_brand h1 {
+  margin: 0;
+  font: 700 88px/1.3 "Noto Serif CJK SC", "Songti SC", "SimSun", serif;
+  letter-spacing: .05em;
+  text-wrap: balance;
+}
+
+.Title_brand p {
+  margin: 42px 0 0;
+  color: #d9ded7;
+  font: 400 38px/1.6 "Noto Serif CJK SC", "Songti SC", serif;
+  letter-spacing: .18em;
+}
+
+.Title_button {
+  flex: 0 1 auto;
+  min-width: 360px;
+  min-height: 88px;
+  text-align: left;
+  cursor: pointer;
+  padding: 20px 30px;
+  margin: 12px 0;
+  transition: transform .2s ease, background-color .2s ease;
+  background: rgba(12, 25, 25, .44);
+  border: 1px solid rgba(216, 189, 132, .24);
+  border-radius: 12px;
+}
+
+.Title_button:hover,
+.Title_button:focus-visible {
+  transform: translateX(10px);
+  background: rgba(216, 189, 132, .18);
+  outline: 3px solid rgba(228, 201, 143, .72);
+  outline-offset: 4px;
+}
+
+.Title_button:disabled,
+.Title_button.Title_button_disabled { cursor: not-allowed; opacity: .45; }
+
+.Title_button_text {
+  display: block;
+  font-size: 48px;
+  font-family: "Noto Serif CJK SC", "Songti SC", serif;
+  letter-spacing: .18em;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: #f5f1e8;
+}

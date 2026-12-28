@@ -1,0 +1,4 @@
+Game_name:退潮之后;
+Game_key:s01-tuichao-webgal;
+Title_img:bg_tiantan_lowtide.webp;
+Title_bgm:bgm_海风_温柔.ogg;

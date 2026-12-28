@@ -1,0 +1,101 @@
+@keyframes webgalTextBoxShowSoftly { from { opacity: 0; } to { opacity: 1; } }
+@keyframes webgalTextDelayShow { from { opacity: 0; } to { opacity: 1; } }
+
+.TextBox_Container {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  animation: webgalTextBoxShowSoftly .5s ease-out forwards;
+}
+
+.TextBox_Background {
+  position: absolute;
+  left: 100px;
+  right: 100px;
+  bottom: 64px;
+  min-height: 390px;
+  max-height: 390px;
+  z-index: 2;
+  border: 2px solid rgba(196, 164, 105, .78);
+  border-radius: 28px;
+  background: linear-gradient(115deg, rgba(13, 24, 25, .96), rgba(20, 34, 34, .91));
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .42);
+  box-sizing: border-box;
+}
+
+.TextBox_main {
+  position: absolute;
+  left: 100px;
+  right: 100px;
+  bottom: 64px;
+  min-height: 390px;
+  max-height: 390px;
+  z-index: 3;
+  padding: 128px 86px 58px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: #f5f1e8;
+  letter-spacing: .055em;
+}
+
+.TextBox_miniAvatarContainer { display: none; }
+
+.TextBox_ShowName_Background,
+.TextBox_showName {
+  position: absolute;
+  left: 86px;
+  top: 36px;
+  height: 76px;
+  min-width: 360px;
+  line-height: 76px;
+  padding: 0;
+  font-size: 52px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-sizing: border-box;
+  color: #e4c98f;
+  border: 0;
+  background: transparent;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .7);
+}
+
+.TextBox_ShowName_Background {
+  border-bottom: 2px solid rgba(228, 201, 143, .55);
+}
+
+.TextBox_text {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  box-sizing: border-box;
+  color: #f5f1e8;
+  font-size: 68px;
+  font-weight: 500;
+  line-height: 1.55;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, .65);
+}
+
+.TextBox_text.TextBox_text_read { color: #d4d8d3; }
+.TextBox_text ruby rt { font-size: .45em; line-height: 1; }
+
+.TextBox_textElement_start {
+  position: relative;
+  display: inline-flex;
+  align-content: space-between;
+  opacity: 0;
+  animation-name: webgalTextDelayShow;
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+}
+
+.TextBox_textElement_Settled {
+  position: relative;
+  display: inline-flex;
+  align-content: space-between;
+  opacity: 1;
+}

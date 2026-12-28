@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "keyframes": [
+    {
+      "time": 0,
+      "position": { "y": 0 },
+      "scale": { "x": 1, "y": 1 }
+    },
+    {
+      "time": 90,
+      "position": { "y": -14 },
+      "scale": { "x": 1.01, "y": 1.01 },
+      "ease": "easeOut"
+    },
+    {
+      "time": 240,
+      "position": { "y": 0 },
+      "scale": { "x": 1, "y": 1 },
+      "ease": "easeIn"
+    }
+  ]
+}
