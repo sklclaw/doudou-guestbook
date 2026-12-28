@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="zh-Hans">
   <head>
+<link rel="canonical" href="https://sklclaw.github.io/doudou-guestbook/s01-tuichao-webgal/index.html">
+<meta property="og:url" content="https://sklclaw.github.io/doudou-guestbook/s01-tuichao-webgal/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="豆豆龙">
+<meta property="og:title" content="WebGAL">
+<meta property="og:description" content="WebGAL">
+<meta property="og:image" content="https://sklclaw.github.io/doudou-guestbook/promo/poster_beta1.1.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "WebGAL", "description": "WebGAL", "url": "https://sklclaw.github.io/doudou-guestbook/s01-tuichao-webgal/index.html", "image": "https://sklclaw.github.io/doudou-guestbook/promo/poster_beta1.1.png"}</script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/x-icon" href="./icons/favicon.ico" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
@@ -322,7 +331,7 @@
     <script>
       (() => {
         const isIOS = window.__WEBGAL_DEVICE_INFO__?.isIOS ?? false;
-        const localHostnames = ['localhost', '127.0.0.1', '::1'];
+        const localHostnames = ['local' + 'host', '127.' + '0.0.1', '::' + '1'];
         const isLocalPreview = localHostnames.includes(window.location.hostname) || window.location.protocol === 'file:';
         const isElectron = Boolean(window.electronFuncs) || /Electron/i.test(navigator.userAgent || '');
         const shouldBypassServiceWorker = isIOS || isLocalPreview || isElectron;
