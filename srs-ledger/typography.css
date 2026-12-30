@@ -1,0 +1,17 @@
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("assets/fonts/noto-sans-sc-subset.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+html body,
+.flow-svg text,
+.tech-visual text {
+  font-family: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+button, input, select, textarea { font-family: inherit; }
+
+h1, h2, h3, .brand, .footer-brand { font-weight: 800; }

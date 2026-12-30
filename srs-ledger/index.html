@@ -1,0 +1,1148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta property="og:url" content="https://sklclaw.github.io/doudou-guestbook/srs-ledger/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="豆豆龙">
+<meta property="og:title" content="复习的账本 · 间隔重复的算术">
+<meta property="og:description" content="一页看懂间隔重复：为什么复习量会失控，固定间隔、盒子法、四档 SM-2、FSRS、只背新词、集中突击六条路线各自怎么排课，附一个按真实调度代码逐日模拟的复习量计算器。">
+<meta property="og:image" content="https://sklclaw.github.io/doudou-guestbook/promo/poster_beta1.1.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "复习的账本 · 间隔重复的算术", "description": "一页看懂间隔重复：为什么复习量会失控，固定间隔、盒子法、四档 SM-2、FSRS、只背新词、集中突击六条路线各自怎么排课，附一个按真实调度代码逐日模拟的复习量计算器。", "url": "https://sklclaw.github.io/doudou-guestbook/srs-ledger/index.html", "image": "https://sklclaw.github.io/doudou-guestbook/promo/poster_beta1.1.png"}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="一页看懂间隔重复：为什么复习量会失控，固定间隔、盒子法、四档 SM-2、FSRS、只背新词、集中突击六条路线各自怎么排课，附一个按真实调度代码逐日模拟的复习量计算器。">
+  <meta name="theme-color" content="#f7f2e8">
+  <title>复习的账本 · 间隔重复的算术</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f1c17'/%3E%3Ctext x='16' y='22' font-size='14' font-family='monospace' font-weight='700' text-anchor='middle' fill='%23f7f2e8'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="typography.css">
+  <link rel="stylesheet" href="formulas.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="canonical" href="https://sklclaw.github.io/doudou-guestbook/srs-ledger/index.html">
+<style id="srs-back-style">
+.srs-back{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--rule-2);background:var(--paper-2);border-radius:99px;padding:5px 10px;font-size:11px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.srs-back:hover{border-color:var(--green);color:var(--green)}
+.srs-back-header{display:none}
+@media (min-width:901px){.srs-back-header{display:inline-flex}}
+.srs-back-footer{margin-top:10px}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="srs-back srs-back-header" href="../">← 豆豆龙</a>
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">SRS</span>
+      <span>复习的账本<small>SPACED REPETITION LEDGER</small></span>
+    </div>
+    <nav class="navlinks" aria-label="页内导航">
+      <a href="#why">时间花在哪</a>
+      <a href="#atlas">六条路线</a>
+      <a href="#calculator">算一笔账</a>
+      <a href="#choose">怎么选</a>
+      <a href="#sources">参考资料</a>
+    </nav>
+    <a class="nav-cta" href="#calculator">复习量计算器 ↗</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <div>
+      <span class="eyebrow">WORD/FIELD · 间隔重复拆解</span>
+      <h1 id="hero-title">词越背越多，<br><span class="mark">复习量</span>怎么压住？</h1>
+      <p class="hero-copy">一个词学一次不算完：它会在第 1、3、7、16、40…… 天回来找你。间隔重复要解的其实只有一个问题 —— <strong>什么时候复习</strong>。太早白费时间，太晚等于白学。这里把 <strong>6 条常见排课路线</strong>放在同一页，每条先给动画和图注，再给公式和逐日算例。</p>
+      <p class="hero-copy">页面最后有一个计算器，参数和更新规则直接取自我们自己在跑的背单词站 <strong>WORD/FIELD</strong>（7,370 词、四档自评、间隔 1–365 天、ease 1.3–3.2），算出来的是逐日模拟的结果，不是拍脑袋的倍数。</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#why">先看时间花在哪 ↓</a>
+        <a class="btn" href="#calculator">亲手算一笔账</a>
+      </div>
+      <p class="hero-note">参数与调度代码核对自 WORD/FIELD beta1.4 源码 · 文献检索于 2026.12</p>
+    </div>
+
+    <div class="hero-art">
+      <div class="ledger-card">
+        <div class="ledger-head"><span>WORD/FIELD · 调度规则</span><span>beta1.4</span></div>
+        <div class="ledger-row"><span class="k">每日新词</span><b>10</b><span class="d">词 / 天</span></div>
+        <div class="ledger-row"><span class="k">新词首次复习</span><b>+1</b><span class="d">天</span></div>
+        <div class="ledger-row"><span class="k">记得</span><b>× ease</b><span class="d">初值 2.5</span></div>
+        <div class="ledger-row"><span class="k">简单</span><b>× ease × 1.3</b><span class="d">ease +0.1</span></div>
+        <div class="ledger-row"><span class="k">模糊</span><b>× 1.2</b><span class="d">ease −0.05</span></div>
+        <div class="ledger-row"><span class="k">忘记</span><b>重置 1</b><span class="d">ease −0.2</span></div>
+        <div class="ledger-row"><span class="k">间隔上限</span><b>365</b><span class="d">天</span></div>
+        <div class="stamp">四档自评</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap metrics" role="list">
+    <div class="metric" role="listitem"><b>7,370</b><span>词库规模 · 精选 144 + 扩展 7,226</span></div>
+    <div class="metric" role="listitem"><b>4 档</b><span>自评 · 忘记 / 模糊 / 记得 / 简单</span></div>
+    <div class="metric" role="listitem"><b>1 → 365</b><span>天 · 间隔范围，ease 1.3–3.2</span></div>
+  </div>
+
+  <section class="section wrap" id="why" aria-labelledby="why-title">
+    <div class="section-head">
+      <div class="section-no">01 / WHY</div>
+      <h2 id="why-title">别急着背新词，<br>先看时间花在哪。</h2>
+      <p class="section-intro">每学一个新词，就等于给未来的自己欠下一笔复习。间隔重复不是"多复习"，而是把复习放在记忆快要掉下去的那一刻——既不掉到零，也不浪费在还记得的时候。</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="panel flow-card">
+        <div class="card-kicker"><span>调度闭环</span><span>ONE WORD · ONE LOOP</span></div>
+        <div class="flow-scroll">
+          <svg class="flow-svg" viewBox="0 0 760 340" role="img" aria-labelledby="flow-title flow-desc">
+            <title id="flow-title">一个词的复习闭环</title>
+            <desc id="flow-desc">新词入库后第 1 天到期，到期后自评四档，按自评结果更新间隔并计算下一次到期日，再回到到期。</desc>
+            <defs>
+              <marker id="flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z" fill="#6b6151"/>
+              </marker>
+            </defs>
+
+            <rect x="34" y="36" width="164" height="70" rx="14" fill="#2a251d" stroke="#4a4235"/>
+            <text x="116" y="66" text-anchor="middle" fill="#efe7d6" font-size="15" font-weight="700">新词入库</text>
+            <text x="116" y="88" text-anchor="middle" fill="#a79d89" font-size="11">day 0 · ease 2.5</text>
+
+            <rect x="298" y="36" width="164" height="70" rx="14" fill="#2a251d" stroke="#4a4235"/>
+            <text x="380" y="66" text-anchor="middle" fill="#efe7d6" font-size="15" font-weight="700">到期</text>
+            <text x="380" y="88" text-anchor="middle" fill="#a79d89" font-size="11">due ≤ 今天</text>
+
+            <rect x="562" y="36" width="164" height="70" rx="14" fill="#2a251d" stroke="#4a4235"/>
+            <text x="644" y="62" text-anchor="middle" fill="#efe7d6" font-size="15" font-weight="700">自评四档</text>
+            <text x="644" y="84" text-anchor="middle" fill="#a79d89" font-size="10.5">忘记 / 模糊 / 记得 / 简单</text>
+
+            <rect x="562" y="212" width="164" height="70" rx="14" fill="#2a251d" stroke="#4a4235"/>
+            <text x="644" y="240" text-anchor="middle" fill="#efe7d6" font-size="15" font-weight="700">更新间隔</text>
+            <text x="644" y="262" text-anchor="middle" fill="#6fbf9f" font-size="11" font-family="ui-monospace, Consolas, monospace">I ← round(I × ease)</text>
+
+            <rect x="298" y="212" width="164" height="70" rx="14" fill="#2a251d" stroke="#4a4235"/>
+            <text x="380" y="240" text-anchor="middle" fill="#efe7d6" font-size="15" font-weight="700">排下一次</text>
+            <text x="380" y="262" text-anchor="middle" fill="#d8b45c" font-size="11" font-family="ui-monospace, Consolas, monospace">due ← 今天 + I</text>
+
+            <path d="M198 71 H292" stroke="#6b6151" stroke-width="2" marker-end="url(#flow-arrow)"/>
+            <path d="M462 71 H556" stroke="#6b6151" stroke-width="2" marker-end="url(#flow-arrow)"/>
+            <path d="M644 106 V206" stroke="#6b6151" stroke-width="2" marker-end="url(#flow-arrow)"/>
+            <path d="M562 247 H468" stroke="#6b6151" stroke-width="2" marker-end="url(#flow-arrow)"/>
+            <path d="M298 247 H120 V112" stroke="#6b6151" stroke-width="2" fill="none" marker-end="url(#flow-arrow)"/>
+            <text x="120" y="196" text-anchor="middle" fill="#8b8271" font-size="10">回到"到期"</text>
+
+            <text x="380" y="160" text-anchor="middle" fill="#d98a6a" font-size="11" font-family="ui-monospace, Consolas, monospace">间隔上限 365 天</text>
+            <text x="380" y="310" text-anchor="middle" fill="#8b8271" font-size="11">记住：忘记 → 重置 1 天 · 模糊 → ×1.2 · 记得 → ×ease · 简单 → ×ease×1.3</text>
+
+            <circle r="5" fill="#6fbf9f">
+              <animateMotion dur="7s" repeatCount="indefinite" rotate="0"
+                path="M116 71 H380 V247 H644 V71 H380 V247 H116 Z"/>
+            </circle>
+          </svg>
+        </div>
+        <div class="flow-caption">
+          <div><b>① 学一次不算完</b><span>新词入库后第 1 天就第一次到期，之后每次自评都把下一次往后推。</span></div>
+          <div><b>② 间隔由自评决定</b><span>记得就乘 ease，忘记就重置回 1 天；ease 本身也会被自评加减。</span></div>
+          <div><b>③ 上限封顶</b><span>超过 365 天就停在 365 天，避免一个词"再也不回来"。</span></div>
+        </div>
+      </div>
+
+      <aside class="panel tradeoff">
+        <div class="tradeoff-icon" aria-hidden="true">R</div>
+        <h3>记住的东西，<br>会按指数掉下去。</h3>
+        <p>没有复习时，保持率近似按 <strong>e<sup>−t/S</sup></strong> 衰减：S 是这个词在你脑子里的<strong>稳定性</strong>（单位天）。S = 10 时，10 天后剩 37%，20 天后剩 14%。</p>
+        <p>复习的作用不是"再学一遍"，而是<strong>把 S 抬高</strong>——所以间隔可以越拉越长。</p>
+        <div class="memory-meter">
+          <div class="label"><span>保持率 R</span><span>t = S</span></div>
+          <div class="meter-track"><div class="meter-fill" style="width:37%"></div></div>
+          <div class="meter-note">S = 10 天 · 第 10 天 R = e<sup>−1</sup> ≈ 37%</div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="panel formula-card">
+      <div class="formula-main">
+        <h3>先拿这三条式子估个量</h3>
+        <div class="formula-block"><div class="katex-display-wrap"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>R</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi mathvariant="normal">/</mi><mi>S</mi></mrow></msup><mo separator="true">,</mo><mspace width="2em"/><mi>L</mi><mo>=</mo><mfrac><mi>N</mi><mover accent="true"><mi>I</mi><mo>ˉ</mo></mover></mfrac><mo separator="true">,</mo><mspace width="2em"/><msup><mi>I</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false">(</mo><mi>I</mi><mo>×</mo><mi>E</mi><mi>F</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">R(t)=e^{-t/S},\qquad L=\frac{N}{\bar I},\qquad I&#x27;=\mathrm{round}(I\times EF)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1324em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.938em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mathnormal mtight">t</span><span class="mord mtight">/</span><span class="mord mathnormal mtight" style="margin-right:0.0576em;">S</span></span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0704em;vertical-align:-0.7101em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.2899em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8201em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">ˉ</span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7101em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">round</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mclose">)</span></span></span></span></span></div></div>
+        <div class="legend">
+          <div><b>R</b> 到期时的保持率</div>
+          <div><b>t</b> 距上次复习的天数</div>
+          <div><b>S</b> 记忆稳定性（天）</div>
+          <div><b>N</b> 在学词数</div>
+          <div><b>Ī</b> 平均间隔（天）</div>
+          <div><b>L</b> 稳态每天要复习的次数</div>
+          <div><b>I</b> 当前间隔</div>
+          <div><b>EF</b> ease factor（1.3–3.2）</div>
+        </div>
+        <p class="fine-print">前两条是近似式：L = N / Ī 只在「各词间隔接近」时成立，间隔很散时要改用精确式 L = Σ 1/I_w（见卡片 03 的算例）；刚加新词那一周复习量会先冲高再回落。第三条是 WORD/FIELD 实际使用的更新式，完整四档规则见卡片 03。</p>
+      </div>
+      <div class="example">
+        <span class="label mono">N = 1,000 在学词</span>
+        <div class="big">143</div>
+        <p>次 / 天 · 平均间隔 7 天时，每天要复习 1000 ÷ 7 ≈ 143 次。</p>
+        <div class="bar-row"><span>7 天</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span>143</span></div>
+        <div class="bar-row"><span>30 天</span><div class="bar-track"><div class="bar-fill" style="width:23%"></div></div><span>33</span></div>
+        <div class="bar-row"><span>90 天</span><div class="bar-track"><div class="bar-fill" style="width:8%"></div></div><span>11</span></div>
+        <p class="fine-print">同样的 1,000 词，平均间隔从 7 天拉到 30 天，日复习量从 143 次掉到 33 次——这就是「排课策略」能省下的东西。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="atlas" aria-labelledby="atlas-title">
+    <div class="section-head">
+      <div class="section-no">02 / ATLAS</div>
+      <h2 id="atlas-title">六条排课路线，<br>不是同一种"多复习"。</h2>
+      <p class="section-intro">先别被"记忆曲线"三个字吓到，想看哪个就点哪个。每张卡片先给动画和图注，再补完整推导与逐日算例；图可以缩放或全屏。只想比较结论的话，读摘要和最后的取舍就够了。</p>
+    </div>
+
+    <div class="motion-bar">
+      <div>
+        <span class="motion-dot" aria-hidden="true"></span>
+        <b>原理动画</b>
+        <span class="motion-hint" id="motion-status" aria-live="polite">当前无展开动画</span>
+      </div>
+      <div>
+        <span class="motion-hint">展开一张卡片就能播放；想慢慢看，可以单独或全局暂停</span>
+        <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">Ⅱ 暂停动画</button>
+      </div>
+    </div>
+
+    <div class="filter-row" role="group" aria-label="按关注点筛选">
+      <span class="filter-label">关注点</span>
+      <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">全部</button>
+      <button class="filter-btn" type="button" data-filter="retention" aria-pressed="false">看留存</button>
+      <button class="filter-btn" type="button" data-filter="load" aria-pressed="false">看负荷</button>
+      <button class="filter-btn" type="button" data-filter="effort" aria-pressed="false">看实现</button>
+      <button class="filter-btn" id="expand-all" type="button">展开全部</button>
+      <span class="filter-count" id="filter-count">显示 6 / 6</span>
+    </div>
+    <p class="sr-only" id="explorer-announcement" aria-live="polite"></p>
+
+    <div class="atlas-grid" id="atlas-grid">
+
+      <details class="panel tech-card method-item" data-tags="load effort" data-method="fixed">
+        <summary class="method-summary">
+          <span class="method-index">01</span>
+          <div class="method-main">
+            <div class="method-en">FIXED INTERVAL</div>
+            <h3 class="method-title">把间隔写死在日历上</h3>
+            <p class="method-teaser">第 1、4、11、26、56 天各复习一次，之后每 30 天一次。不问你记没记住，只看日历。</p>
+            <div class="method-meta">
+              <span class="tag">最省心</span>
+              <span class="method-saving">实现成本 ↓</span>
+              <span class="muted">· 一年 15 次 / 词</span>
+            </div>
+          </div>
+          <span class="method-chevron" aria-hidden="true">+</span>
+        </summary>
+        <div class="method-body">
+          <div class="method-demo">
+            <div class="demo-top"><span>把间隔写死在日历上 / 原理演示</span>
+              <button class="demo-toggle" type="button">Ⅱ 暂停本方法</button>
+            </div>
+            <div class="tech-visual">
+              <svg viewBox="0 0 500 190" role="img" aria-labelledby="fixed-svg-title">
+                <title id="fixed-svg-title">固定间隔的保持率曲线：复习日在第 1、4、11、26、56、86 天，之后每 30 天一次</title>
+                <path d="M36,44 L58,56 L75,66 L87,74 L87,44 L118,75 L140,97 L154,111 L154,44 L184,103 L205,129 L219,140 L219,44 L245,132 L265,147 L278,147 L278,44 L302,147 L321,147 L333,147 L333,44 L346,147 L356,147 L364,147 L364,44 L373,147 L380,147 L386,147 L386,44 L392,147 L398,147 L403,147 L403,44 L408,147 L413,147 L417,147 L417,44 L421,147 L425,147 L428,147 L428,44 L432,147 L435,147 L438,147 L438,44 L441,147 L444,147 L447,147 L447,44 L450,147 L452,147 L455,147 L455,44 L457,147 L460,147 L462,147 L462,44 L464,147 L466,147 L468,147 L468,44 L470,145"
+                  fill="none" stroke="#6fbf9f" stroke-width="2" stroke-linejoin="round"/>
+                <line x1="36" y1="160" x2="470" y2="160" stroke="#4a4235" stroke-width="1.5"/>
+                <g fill="#8b8271" font-size="9" text-anchor="middle" font-family="ui-monospace, Consolas, monospace">
+                  <text x="36" y="174">0</text>
+                  <text x="154" y="174">4</text>
+                  <text x="288" y="174">30</text>
+                  <text x="368" y="174">90</text>
+                  <text x="418" y="174">180</text>
+                  <text x="468" y="174">365 天</text>
+                </g>
+                <g stroke="#d8b45c" stroke-width="1" stroke-dasharray="3 3" opacity=".75">
+                  <line x1="87" y1="40" x2="87" y2="158"/>
+                  <line x1="154" y1="40" x2="154" y2="158"/>
+                  <line x1="219" y1="40" x2="219" y2="158"/>
+                  <line x1="278" y1="40" x2="278" y2="158"/>
+                  <line x1="333" y1="40" x2="333" y2="158"/>
+                  <line x1="364" y1="40" x2="364" y2="158"/>
+                </g>
+                <g fill="#d8b45c" font-size="9" font-family="ui-monospace, Consolas, monospace">
+                  <text x="87" y="32" text-anchor="middle">1</text>
+                  <text x="154" y="32" text-anchor="middle">4</text>
+                  <text x="219" y="32" text-anchor="middle">11</text>
+                  <text x="278" y="32" text-anchor="middle">26</text>
+                  <text x="333" y="32" text-anchor="middle">56</text>
+                  <text x="366" y="32" text-anchor="middle">86</text>
+                </g>
+                <line x1="36" y1="44" x2="470" y2="44" stroke="#4a4235" stroke-width="1" stroke-dasharray="2 4"/>
+                <text x="470" y="40" text-anchor="end" fill="#a79d89" font-size="9">R = 1</text>
+                <circle r="4" fill="#efe7d6">
+                  <animateMotion dur="9s" repeatCount="indefinite" rotate="0"
+                    path="M36,44 L58,56 L75,66 L87,74 L87,44 L118,75 L140,97 L154,111 L154,44 L184,103 L205,129 L219,140 L219,44 L245,132 L265,147 L278,147 L278,44 L302,147 L321,147 L333,147 L333,44 L346,147 L356,147 L364,147 L364,44 L373,147 L380,147 L386,147 L386,44 L392,147 L398,147 L403,147 L403,44 L408,147 L413,147 L417,147 L417,44 L421,147 L425,147 L428,147 L428,44 L432,147 L435,147 L438,147 L438,44 L441,147 L444,147 L447,147 L447,44 L450,147 L452,147 L455,147 L455,44 L457,147 L460,147 L462,147 L462,44 L464,147 L466,147 L468,147 L468,44 L470,145"/>
+                </circle>
+                <text x="36" y="24" fill="#a79d89" font-size="9">横轴按对数，前几天才看得清</text>
+              </svg>
+            </div>
+            <p class="demo-hint">左右滑动，看清完整图示 →</p>
+            <p class="demo-caption">绿线是保持率，黄色虚线是写死的复习日。每次复习把曲线拉回顶部，然后按同样的 S 再衰减一次。</p>
+          </div>
+
+          <div class="detail-content">
+            <h4>先看原理</h4>
+            <p>固定间隔不读自评，间隔序列 <code>I₁, I₂, …</code> 是提前写好的：常见写法是「1、3、7、15、30，之后每 30 天」。到点就复习，走到表尾就在上限里循环。它本质上是把 <strong>ease 固定成常数</strong>，用一张表代替"这个词现在有多熟"。</p>
+            <div class="formula-block"><div class="katex-display-wrap"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>n</mi></msub><mo>∈</mo><mo stretchy="false">{</mo><mn>1</mn><mo separator="true">,</mo><mn>4</mn><mo separator="true">,</mo><mn>11</mn><mo separator="true">,</mo><mn>26</mn><mo separator="true">,</mo><mn>56</mn><mo separator="true">,</mo><mn>30</mn><mo separator="true">,</mo><mn>30</mn><mo separator="true">,</mo><mo>…</mo><mtext> </mtext><mo stretchy="false">}</mo><mtext> 天</mtext><mo separator="true">,</mo><mspace width="2em"/><mi>L</mi><mo>≈</mo><mfrac><mi>N</mi><mover accent="true"><mi>I</mi><mo>ˉ</mo></mover></mfrac></mrow><annotation encoding="application/x-tex">I_n \in \{1,4,11,26,56,30,30,\dots\}\ \text{天},\qquad L \approx \frac{N}{\bar I}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">4</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">11</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">26</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">56</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">30</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">30</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mclose">}</span><span class="mspace"> </span><span class="mord text"><span class="mord cjk_fallback">天</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0704em;vertical-align:-0.7101em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.2899em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8201em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">ˉ</span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7101em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div></div>
+            <h4>一步一步看</h4>
+            <ol>
+              <li><strong>入库</strong>：新词排 +1 天，不管它难不难。</li>
+              <li><strong>到点复习</strong>：答对答错都只记一次「已复习」。</li>
+              <li><strong>排下一格</strong>：按表的下一项排，和这次答得怎么样无关。</li>
+              <li><strong>封顶循环</strong>：走到表尾后固定 30 天一次，一年到头也就 15 次。</li>
+            </ol>
+            <h4>算一笔账</h4>
+            <p>用表 <code>[1, 4, 11, 26, 56]</code>、之后每 30 天：365 天里一共 <strong>15 次</strong>复习（第 1、4、11、26、56、86、…、356 天）。若在学 1,000 词、平均间隔 30 天，稳态每天复习量 <code>1000 ÷ 30 ≈ 33</code> 次。</p>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>复习序号</th><th>第几天</th><th>间隔</th><th>这次能补救什么</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>1</td><td>1 天</td><td>当天就忘的词</td></tr>
+                  <tr><td>3</td><td>11</td><td>7 天</td><td>半生不熟的词</td></tr>
+                  <tr><td>5</td><td>56</td><td>30 天</td><td>还能想起的词</td></tr>
+                  <tr><td>15</td><td>356</td><td>30 天</td><td>什么都不补——它只是在走日历</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h4>实际使用时的边界</h4>
+            <ul>
+              <li>忘了也照表走：一个第 5 天忘掉的词，要等到第 11 天才有下一次机会。</li>
+              <li>会了也不加速：已经滚瓜烂熟的词照样占着 30 天一次的档期，时间被平均摊掉。</li>
+              <li>好处是<strong>可预测</strong>：日复习量曲线几乎是平的，没有尖峰，排期和估时都容易。</li>
+            </ul>
+            <div class="tech-refs">出处：Ebbinghaus（1885）遗忘曲线 · Cepeda et al.（2006）关于"扩展间隔优于等间隔"的元分析。<a href="#ref-1">[1]</a><a href="#ref-3">[3]</a></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="panel tech-card method-item" data-tags="load effort" data-method="leitner">
+        <summary class="method-summary">
+          <span class="method-index">02</span>
+          <div class="method-main">
+            <div class="method-en">LEITNER BOXES</div>
+            <h3 class="method-title">五个盒子，答对往前走</h3>
+            <p class="method-teaser">卡片放在 5 个盒子里，盒子的间隔是 1、2、4、8、16 天。答对进下一盒，答错退回第一盒。</p>
+            <div class="method-meta">
+              <span class="tag">只要对错</span>
+              <span class="method-saving">实现成本 ↓</span>
+              <span class="muted">· 一年 35 次 / 词</span>
+            </div>
+          </div>
+          <span class="method-chevron" aria-hidden="true">+</span>
+        </summary>
+        <div class="method-body">
+          <div class="method-demo">
+            <div class="demo-top"><span>五个盒子，答对往前走 / 原理演示</span>
+              <button class="demo-toggle" type="button">Ⅱ 暂停本方法</button>
+            </div>
+            <div class="tech-visual">
+              <svg viewBox="0 0 500 190" role="img" aria-labelledby="leitner-svg-title">
+                <title id="leitner-svg-title">Leitner 五个盒子：答对从盒 1 依次走到盒 5，答错退回盒 1</title>
+                <g>
+                  <rect x="24" y="60" width="76" height="60" rx="10" fill="#2a251d" stroke="#4a4235"/>
+                  <rect x="118" y="60" width="76" height="60" rx="10" fill="#2a251d" stroke="#4a4235"/>
+                  <rect x="212" y="60" width="76" height="60" rx="10" fill="#2a251d" stroke="#4a4235"/>
+                  <rect x="306" y="60" width="76" height="60" rx="10" fill="#2a251d" stroke="#4a4235"/>
+                  <rect x="400" y="60" width="76" height="60" rx="10" fill="#2a251d" stroke="#4a4235"/>
+                </g>
+                <g fill="#a79d89" font-size="9" text-anchor="middle" font-family="ui-monospace, Consolas, monospace">
+                  <text x="62" y="134">盒 1 · 1 天</text>
+                  <text x="156" y="134">盒 2 · 2 天</text>
+                  <text x="250" y="134">盒 3 · 4 天</text>
+                  <text x="344" y="134">盒 4 · 8 天</text>
+                  <text x="438" y="134">盒 5 · 16 天</text>
+                </g>
+                <g fill="#efe7d6" font-size="11" text-anchor="middle" font-weight="700">
+                  <text x="62" y="95">1 天</text>
+                  <text x="156" y="95">2 天</text>
+                  <text x="250" y="95">4 天</text>
+                  <text x="344" y="95">8 天</text>
+                  <text x="438" y="95">16 天</text>
+                </g>
+                <path d="M96,44 H412" stroke="#6fbf9f" stroke-width="1.5" fill="none" stroke-dasharray="4 4"/>
+                <text x="250" y="34" text-anchor="middle" fill="#6fbf9f" font-size="10">答对 → 进下一盒</text>
+                <path d="M438,150 H62" stroke="#d98a6a" stroke-width="1.5" fill="none" stroke-dasharray="4 4"/>
+                <text x="250" y="168" text-anchor="middle" fill="#d98a6a" font-size="10">答错 → 退回盒 1</text>
+                <circle r="7" fill="#efe7d6">
+                  <animateMotion dur="6s" repeatCount="indefinite" rotate="0"
+                    path="M62,90 L156,90 L250,90 L344,90 L438,90 L438,155 L62,155 L62,90"/>
+                </circle>
+                <circle r="7" fill="#d98a6a" opacity=".0">
+                  <animateMotion dur="6s" repeatCount="indefinite" rotate="0"
+                    path="M62,90 L156,90 L250,90 L344,90 L438,90 L438,155 L62,155 L62,90"/>
+                </circle>
+              </svg>
+            </div>
+            <p class="demo-hint">左右滑动，看清完整图示 →</p>
+            <p class="demo-caption">白点是同一个词：答对往右走一格，间隔翻倍；答错沿下方红线退回盒 1，从 1 天重新开始。</p>
+          </div>
+
+          <div class="detail-content">
+            <h4>先看原理</h4>
+            <p>Leitner 是 1972 年的纸盒子系统：一个词只有「对 / 错」两种结果，状态是<strong>它现在在第几个盒子里</strong>。盒 <code>k</code> 的间隔是离散表 <code>[1, 2, 4, 8, 16]</code> 天，答对 <code>k → k+1</code>，答错 <code>k → 1</code>。间隔不再连续增长，而是跳格。</p>
+            <div class="formula-block"><div class="katex-display-wrap"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>I</mi><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mn>2</mn><mrow><mtext> </mtext><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mtext> 天</mtext><mo separator="true">,</mo><mspace width="1em"/><mi>k</mi><mo>∈</mo><mo stretchy="false">{</mo><mn>1..5</mn><mo stretchy="false">}</mo><mo separator="true">;</mo><mspace width="2em"/><msup><mi>k</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo separator="true">,</mo><mn>5</mn><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mtext>答对</mtext></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mtext>答错</mtext></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">I(k)=2^{\,k-1}\ \text{天},\quad k\in\{1..5\};\qquad k&#x27;=\begin{cases}\min(k+1,5)&amp;\text{答对}\\ 1&amp;\text{答错}\end{cases}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0935em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8991em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span><span class="mspace"> </span><span class="mord text"><span class="mord cjk_fallback">天</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0519em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord">1..5</span><span class="mclose">}</span><span class="mpunct">;</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3em;vertical-align:-1.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">{</span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mop">min</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">5</span><span class="mclose">)</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord cjk_fallback">答对</span></span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord cjk_fallback">答错</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div></div>
+            <h4>一步一步看</h4>
+            <ol>
+              <li><strong>新词进盒 1</strong>：1 天后复习。</li>
+              <li><strong>答对</strong>：进下一盒，间隔 2 → 4 → 8 → 16 天。</li>
+              <li><strong>答错</strong>：不管在哪个盒，一律退回盒 1，1 天后再来。</li>
+              <li><strong>到顶</strong>：盒 5 再答对仍留在盒 5，16 天一次。</li>
+            </ol>
+            <h4>算一笔账</h4>
+            <p>用「稳妥」分布（忘记 10% / 模糊 20% / 记得 60% / 简单 10%，只按「忘记 vs 非忘记」判对错）模拟 365 天：每词约 <strong>35 次</strong>复习，是固定间隔（15 次）的两倍多。多出来的次数全花在<strong>答错后回盒 1 的重排</strong>上。</p>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>结果</th><th>盒位变化</th><th>下次间隔</th></tr></thead>
+                <tbody>
+                  <tr><td>答对</td><td>1 → 2</td><td>2 天</td></tr>
+                  <tr><td>答对</td><td>2 → 3</td><td>4 天</td></tr>
+                  <tr><td>答对</td><td>3 → 4</td><td>8 天</td></tr>
+                  <tr><td>答错</td><td>4 → 1</td><td>1 天</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h4>实际使用时的边界</h4>
+            <ul>
+              <li>只有两档，没有"模糊"：想不起来但看到答案会认得的词，会被当成答错打回盒 1。</li>
+              <li>间隔是固定离散表，词与词之间只有盒位差异，没有个体 ease。</li>
+              <li>答错代价大：盒 5（16 天）掉回盒 1，等于 4 次答对的进度清零。</li>
+              <li>好处是不用算数：纸卡片、纸盒子就能跑，这也是它流行 50 年的原因。</li>
+            </ul>
+            <div class="tech-refs">出处：Leitner（1972）<em>So lernt man lernen</em> 的五盒法 · 现代实现（Anki 的 learning steps、Word 的盒式变体）。<a href="#ref-2">[2]</a><a href="#ref-4">[4]</a></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="panel tech-card method-item" data-tags="retention load effort" data-method="sm2">
+        <summary class="method-summary">
+          <span class="method-index">03</span>
+          <div class="method-main">
+            <div class="method-en">FOUR-RATING SM-2 VARIANT</div>
+            <h3 class="method-title">四档自评，改间隔也改 ease</h3>
+            <p class="method-teaser">忘记 / 模糊 / 记得 / 简单 四档，同时改两个量：这次的间隔，和这个词的个体节奏 ease（1.3–3.2）。</p>
+            <div class="method-meta">
+              <span class="tag">WORD/FIELD 在用</span>
+              <span class="method-saving">留存 ↑ 负荷 ↓</span>
+              <span class="muted">· 一年 7.7 次 / 词</span>
+            </div>
+          </div>
+          <span class="method-chevron" aria-hidden="true">+</span>
+        </summary>
+        <div class="method-body">
+          <div class="method-demo">
+            <div class="demo-top"><span>四档自评，改间隔也改 ease / 原理演示</span>
+              <button class="demo-toggle" type="button">Ⅱ 暂停本方法</button>
+            </div>
+            <div class="tech-visual">
+              <svg viewBox="0 0 500 190" role="img" aria-labelledby="sm2-svg-title">
+                <title id="sm2-svg-title">四档自评对间隔的影响：忘记重置 1 天、模糊乘 1.2、记得乘 ease、简单乘 ease 再乘 1.3</title>
+                <g font-size="10.5" fill="#efe7d6">
+                  <text x="16" y="52">忘记</text>
+                  <text x="16" y="84">模糊</text>
+                  <text x="16" y="116">记得</text>
+                  <text x="16" y="148">简单</text>
+                </g>
+                <g>
+                  <rect x="96" y="40" width="290" height="14" rx="7" fill="#2a251d" stroke="#3a3428"/>
+                  <rect x="96" y="72" width="290" height="14" rx="7" fill="#2a251d" stroke="#3a3428"/>
+                  <rect x="96" y="104" width="290" height="14" rx="7" fill="#2a251d" stroke="#3a3428"/>
+                  <rect x="96" y="136" width="290" height="14" rx="7" fill="#2a251d" stroke="#3a3428"/>
+                </g>
+                <rect x="96" y="40" width="16" height="14" rx="7" fill="#d98a6a"/>
+                <rect x="96" y="72" width="26" height="14" rx="7" fill="#d8b45c">
+                  <animate attributeName="width" values="26;34;26" dur="4s" repeatCount="indefinite"/>
+                </rect>
+                <rect x="96" y="104" width="52" height="14" rx="7" fill="#6fbf9f">
+                  <animate attributeName="width" values="52;150;52" dur="4s" repeatCount="indefinite"/>
+                </rect>
+                <rect x="96" y="136" width="78" height="14" rx="7" fill="#9ed6c4">
+                  <animate attributeName="width" values="78;206;78" dur="4s" repeatCount="indefinite"/>
+                </rect>
+                <g font-size="9.5" fill="#a79d89" font-family="ui-monospace, Consolas, monospace">
+                  <text x="396" y="51">重置 1 天 · ease −0.2</text>
+                  <text x="396" y="83">×1.2 · ease −0.05</text>
+                  <text x="396" y="115">×ease</text>
+                  <text x="396" y="147">×ease×1.3 · ease +0.1</text>
+                </g>
+                <text x="96" y="176" fill="#8b8271" font-size="9.5" font-family="ui-monospace, Consolas, monospace">ease 2.5 起 · 每次自评最多 ±0.2 · 夹在 1.3–3.2 · 间隔封顶 365 天</text>
+                <text x="36" y="28" fill="#a79d89" font-size="9">条形长度 = 下一次间隔的相对大小（同一基准下比较）</text>
+              </svg>
+            </div>
+            <p class="demo-hint">左右滑动，看清完整图示 →</p>
+            <p class="demo-caption">同一时刻的四档自评，条形长度是下一次间隔的相对大小：忘记不涨、简单涨得最猛，同时 ease 本身也被加减。</p>
+          </div>
+
+          <div class="detail-content">
+            <h4>先看原理</h4>
+            <p>SM-2 的思路是让每个词带着自己的节奏走。除了间隔 <code>I</code>，每个词还有一个 <strong>ease factor</strong>（<code>EF</code>，初始 2.5，夹在 1.3–3.2）：答得顺就往上抬，答得吃力就往下压。这样"难词"会自己挤到前面，"熟词"会自己退到后面。</p>
+            <div class="formula-block"><div class="katex-display-wrap"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mtext>忘记</mtext><mtext>  </mtext></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>:</mo><mtext> </mtext><mi>I</mi><mo>←</mo><mn>1</mn><mo separator="true">,</mo><mspace width="1em"/><mi>E</mi><mi>F</mi><mo>←</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1.3</mn><mo separator="true">,</mo><mtext> </mtext><mi>E</mi><mi>F</mi><mo>−</mo><mn>0.2</mn><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mtext>模糊</mtext><mtext>  </mtext></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>:</mo><mtext> </mtext><mi>I</mi><mo>←</mo><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false">(</mo><mi>I</mi><mo>×</mo><mn>1.2</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="1em"/><mi>E</mi><mi>F</mi><mo>←</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1.3</mn><mo separator="true">,</mo><mtext> </mtext><mi>E</mi><mi>F</mi><mo>−</mo><mn>0.05</mn><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mtext>记得</mtext><mtext>  </mtext></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>:</mo><mtext> </mtext><mi>I</mi><mo>←</mo><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false">(</mo><mi>I</mi><mo>×</mo><mi>E</mi><mi>F</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mtext>简单</mtext><mtext>  </mtext></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>:</mo><mtext> </mtext><mi>I</mi><mo>←</mo><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false">(</mo><mi>I</mi><mo>×</mo><mi>E</mi><mi>F</mi><mo>×</mo><mn>1.3</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="1em"/><mi>E</mi><mi>F</mi><mo>←</mo><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>3.2</mn><mo separator="true">,</mo><mtext> </mtext><mi>E</mi><mi>F</mi><mo>+</mo><mn>0.1</mn><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\text{忘记}\;&amp;:\ I\leftarrow 1,\quad EF\leftarrow\max(1.3,\ EF-0.2)\\
+\text{模糊}\;&amp;:\ I\leftarrow \mathrm{round}(I\times 1.2),\quad EF\leftarrow\max(1.3,\ EF-0.05)\\
+\text{记得}\;&amp;:\ I\leftarrow \mathrm{round}(I\times EF)\\
+\text{简单}\;&amp;:\ I\leftarrow \mathrm{round}(I\times EF\times 1.3),\quad EF\leftarrow\min(3.2,\ EF+0.1)
+\end{aligned}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:5.7em;vertical-align:-2.6em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:3.1em;"><span style="top:-5.26em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord cjk_fallback">忘记</span></span><span class="mspace" style="margin-right:0.2778em;"></span></span></span><span style="top:-3.76em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord cjk_fallback">模糊</span></span><span class="mspace" style="margin-right:0.2778em;"></span></span></span><span style="top:-2.26em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord cjk_fallback">记得</span></span><span class="mspace" style="margin-right:0.2778em;"></span></span></span><span style="top:-0.76em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord cjk_fallback">简单</span></span><span class="mspace" style="margin-right:0.2778em;"></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.6em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:3.1em;"><span style="top:-5.26em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">←</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">←</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mop">max</span><span class="mopen">(</span><span class="mord">1.3</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">0.2</span><span class="mclose">)</span></span></span><span style="top:-3.76em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">←</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathrm">round</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1.2</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">←</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mop">max</span><span class="mopen">(</span><span class="mord">1.3</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">0.05</span><span class="mclose">)</span></span></span><span style="top:-2.26em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">←</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathrm">round</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mclose">)</span></span></span><span style="top:-0.76em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">←</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathrm">round</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1.3</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">←</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mop">min</span><span class="mopen">(</span><span class="mord">3.2</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">0.1</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.6em;"><span></span></span></span></span></span></span></span></span></span></span></span></div></div>
+            <p>最后统一封顶：<code>I ← min(365, I)</code>，并把下一次到期日写成 <code>due ← 今天 + I</code>。上面这一组式子是 <strong>WORD/FIELD beta1.4</strong> 里真正在跑的代码（<code>src/app.js</code>），不是论文原文——它借了 SM-2 的 ease 思路，但档位和系数是自己定的。</p>
+            <h4>一步一步看</h4>
+            <ol>
+              <li><strong>新词入库</strong>：<code>I = 1</code>、<code>EF = 2.5</code>，明天第一次到期。</li>
+              <li><strong>到期</strong>：今天 <code>due ≤ 今天</code> 的词全部进复习队列，按到期日先后排。</li>
+              <li><strong>自评四档</strong>：按上表改 <code>I</code> 和 <code>EF</code>。</li>
+              <li><strong>排下一次</strong>：<code>due = 今天 + I</code>，同时 <code>reps + 1</code>。</li>
+            </ol>
+            <h4>算一笔账</h4>
+            <p>逐日模拟 365 天：每天新词 10 个、稳妥分布（忘记 10% / 模糊 20% / 记得 60% / 简单 10%）、上限 365 天。</p>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>指标</th><th>模拟结果</th><th>说明</th></tr></thead>
+                <tbody>
+                  <tr><td>在学词数</td><td>3,650</td><td>10 词 / 天 × 365 天</td></tr>
+                  <tr><td>全年复习次数</td><td>28,090</td><td>平均每词 7.70 次</td></tr>
+                  <tr><td>稳态日复习量</td><td>96.1 次</td><td>取最后 30 天均值</td></tr>
+                  <tr><td>峰值单日</td><td>97 次</td><td>第 353 天</td></tr>
+                  <tr><td>期末平均间隔</td><td>115.7 天</td><td>中位数 98 天</td></tr>
+                  <tr><td>间隔 ≥ 90 天的词</td><td>50.7%</td><td>一半的词已经进入季度节奏</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>注意一个反直觉的地方：期末<strong>算术</strong>平均间隔 115.7 天，但稳态每天还是要复习 96.1 次。用 <code>3650 ÷ 115.7 ≈ 32</code> 会低估三倍——因为间隔短的词（忘记过、ease 掉到 1.3 的那批）贡献了绝大部分复习量。精确式应该是 <code>L = Σ 1/I_w</code>，按调和平均 35.9 天算得 101.7 次，和模拟的 96.1 差 5.8%。</p>
+            <h4>实际使用时的边界</h4>
+            <ul>
+              <li><code>ease</code> 只被四档推动，没有独立的难度项；一个词反复"模糊"只会缓慢掉 ease（每次 −0.05）。</li>
+              <li>"模糊"的 ×1.2 是硬编码常数，不随词和阶段变化。</li>
+              <li>同一天到期的词会挤在同一天：没有抖动（jitter），量大时峰值会尖。</li>
+              <li>忘了就重置到 1 天，没有"阶梯式降级"，对难词可能过于粗暴。</li>
+            </ul>
+            <div class="tech-refs">出处：Wozniak（1987）SM-2 的 ease 更新式 · 本机 WORD/FIELD beta1.4 <code>src/app.js</code> 的调度实现。<a href="#ref-2">[2]</a><a href="#ref-8">[8]</a></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="panel tech-card method-item" data-tags="retention load" data-method="fsrs">
+        <summary class="method-summary">
+          <span class="method-index">04</span>
+          <div class="method-main">
+            <div class="method-en">FSRS · DSR MODEL</div>
+            <h3 class="method-title">按"稳定性"排期，而不是按倍数</h3>
+            <p class="method-teaser">FSRS 用 Difficulty / Stability / Retrievability 三个量预测"什么时候会掉到 90%"，而不是乘一个固定 ease。</p>
+            <div class="method-meta">
+              <span class="tag">预测式</span>
+              <span class="method-saving">留存 ↑ 负荷 ↓</span>
+              <span class="muted">· 需要参数拟合</span>
+            </div>
+          </div>
+          <span class="method-chevron" aria-hidden="true">+</span>
+        </summary>
+        <div class="method-body">
+          <div class="method-demo">
+            <div class="demo-top"><span>按"稳定性"排期，而不是按倍数 / 原理演示</span>
+              <button class="demo-toggle" type="button">Ⅱ 暂停本方法</button>
+            </div>
+            <div class="tech-visual">
+              <svg viewBox="0 0 500 190" role="img" aria-labelledby="fsrs-svg-title">
+                <title id="fsrs-svg-title">FSRS 的三条保持率曲线：稳定性 S 为 3、10、30 天时，保持率随时间衰减，在 t = S 时都等于 0.9</title>
+                <line x1="36" y1="160" x2="470" y2="160" stroke="#4a4235" stroke-width="1.5"/>
+                <line x1="36" y1="44" x2="470" y2="44" stroke="#4a4235" stroke-width="1" stroke-dasharray="2 4"/>
+                <text x="470" y="40" text-anchor="end" fill="#a79d89" font-size="9">R = 1</text>
+                <path d="M36,44 L72,60 L108,74 L144,86 L181,96 L217,104 L253,111 L289,117 L325,122 L362,126 L398,130 L434,133 L470,136"
+                  fill="none" stroke="#6fbf9f" stroke-width="2.5"/>
+                <path d="M36,44 L72,86 L108,111 L144,126 L181,136 L217,141 L253,145 L289,147 L325,148 L362,149 L398,149 L434,150 L470,150"
+                  fill="none" stroke="#d8b45c" stroke-width="2" opacity=".9"/>
+                <path d="M36,44 L72,130 L108,146 L144,149 L181,150 L217,150 L253,150 L289,150 L325,150 L362,150 L398,150 L434,150 L470,150"
+                  fill="none" stroke="#d98a6a" stroke-width="2" opacity=".85"/>
+                <g font-size="9.5" font-family="ui-monospace, Consolas, monospace">
+                  <text x="300" y="112" fill="#6fbf9f">S = 30</text>
+                  <text x="196" y="132" fill="#d8b45c">S = 10</text>
+                  <text x="112" y="142" fill="#d98a6a">S = 3</text>
+                </g>
+                <g fill="#8b8271" font-size="9" text-anchor="middle" font-family="ui-monospace, Consolas, monospace">
+                  <text x="36" y="174">0</text>
+                  <text x="108" y="174">10</text>
+                  <text x="181" y="174">20</text>
+                  <text x="253" y="174">30</text>
+                  <text x="325" y="174">40</text>
+                  <text x="398" y="174">50</text>
+                  <text x="470" y="174">60 天</text>
+                </g>
+                <line x1="36" y1="54.6" x2="470" y2="54.6" stroke="#efe7d6" stroke-width="1" stroke-dasharray="5 5" opacity=".55"/>
+                <text x="40" y="52" fill="#efe7d6" font-size="9" opacity=".8">R = 0.9（复习线）</text>
+                <circle r="4" fill="#efe7d6">
+                  <animateMotion dur="7s" repeatCount="indefinite" rotate="0"
+                    path="M36,44 L72,60 L108,74 L144,86 L181,96 L217,104 L253,111 L289,117 L325,122 L362,126 L398,130 L434,133 L470,136"/>
+                </circle>
+              </svg>
+            </div>
+            <p class="demo-hint">左右滑动，看清完整图示 →</p>
+            <p class="demo-caption">三条曲线是同一个词在不同稳定性下的保持率。虚线是 R = 0.9 的复习线：S 越大，这条线越晚被碰到，间隔就越长。</p>
+          </div>
+
+          <div class="detail-content">
+            <h4>先看原理</h4>
+            <p>FSRS 不再用"乘 ease"这一条经验式，而是显式建三个量：难度 <code>D</code>、稳定性 <code>S</code>（天）、可提取性 <code>R</code>。保持率用幂律而不是指数：</p>
+            <div class="formula-block"><div class="katex-display-wrap"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>R</mi><mo stretchy="false">(</mo><mi>t</mi><mo separator="true">,</mo><mi>S</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mrow><mo fence="true">(</mo><mn>1</mn><mo>+</mo><mfrac><mn>19</mn><mn>81</mn></mfrac><mo>⋅</mo><mfrac><mi>t</mi><mi>S</mi></mfrac><mo fence="true">)</mo></mrow><mrow><mo>−</mo><mn>0.5</mn></mrow></msup><mo separator="true">,</mo><mspace width="2em"/><mi>R</mi><mo stretchy="false">(</mo><mi>S</mi><mo separator="true">,</mo><mi>S</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0.9</mn></mrow><annotation encoding="application/x-tex">R(t,S)=\left(1+\frac{19}{81}\cdot\frac{t}{S}\right)^{-0.5},\qquad R(S,S)=0.9</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.604em;vertical-align:-0.95em;"></span><span class="minner"><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">81</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">19</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2921em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.654em;"><span style="top:-3.9029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">0.5</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.9</span></span></span></span></span></div></div>
+            <p>把 <code>t = S</code> 代进去：<code>(1 + 19/81)^{−0.5} = (100/81)^{−0.5} = 9/10 = 0.9</code>。所以 FSRS 的"稳定性 S"有直接的操作含义：<strong>S 就是保持率掉到 90% 的天数</strong>。每次复习后，算法用当前 <code>D</code> 和 <code>R</code> 预测新的 <code>S</code>，再反解出下次该在什么时候复习。</p>
+            <h4>一步一步看</h4>
+            <ol>
+              <li><strong>记录</strong>：每次复习的四档评分、当时的 <code>R</code> 和历史间隔。</li>
+              <li><strong>更新</strong>：按评分更新 <code>D</code>（难不难）和 <code>S</code>（还能记多久）。</li>
+              <li><strong>反解到期日</strong>：给定目标保持率（默认 0.9），由 <code>R(t,S)</code> 解出 <code>t</code>。</li>
+              <li><strong>可选拟合</strong>：17 个左右的全局参数可以在本地用你的复习记录拟合，所以每个人排出来的间隔都不一样。</li>
+            </ol>
+            <h4>算一笔账</h4>
+            <p>同一个 <code>S = 10</code> 天：</p>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>天数</th><th>FSRS 幂律 R</th><th>指数式 e<sup>−t/S</sup></th><th>差别</th></tr></thead>
+                <tbody>
+                  <tr><td>7 天</td><td>0.927</td><td>0.497</td><td>幂律尾部厚得多</td></tr>
+                  <tr><td>10 天</td><td>0.900</td><td>0.368</td><td>正好是复习线</td></tr>
+                  <tr><td>30 天</td><td>0.766</td><td>0.050</td><td>指数式早已归零</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>这张表是 FSRS 和"e<sup>−t/S</sup> 近似式"分歧最大的地方：如果记忆真的按指数衰减，那么 S = 10 的词拖到第 30 天就只剩 5%；而 FSRS 认为还有 77%。<strong>实测数据支持后者</strong>——这也是为什么"间隔可以拉得很长"在 Anki 用户身上确实成立。</p>
+            <h4>实际使用时的边界</h4>
+            <ul>
+              <li>需要参数拟合（或至少用默认参数），实现复杂度比四档变体高一档。</li>
+              <li>依赖足够多的复习记录；新用户前几周基本是在用默认参数猜。</li>
+              <li>目标保持率是可调旋钮：0.9 更省时间，0.95 更稳但复习量明显上去。</li>
+              <li>它仍然是一个<strong>近似模型</strong>：真值只有"你下次见到它还认不认得"。</li>
+            </ul>
+            <div class="tech-refs">出处：FSRS 算法说明（open-spaced-repetition）· Anki 手册 FSRS 章节 · Wozniak SM-2（前身）。<a href="#ref-4">[4]</a><a href="#ref-5">[5]</a><a href="#ref-2">[2]</a></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="panel tech-card method-item" data-tags="load" data-method="newonly">
+        <summary class="method-summary">
+          <span class="method-index">05</span>
+          <div class="method-main">
+            <div class="method-en">NEW WORDS ONLY</div>
+            <h3 class="method-title">只往前冲，不回头</h3>
+            <p class="method-teaser">每天只管加新词，复习队列永远是空的。复习负荷为零，留存也接近零。</p>
+            <div class="method-meta">
+              <span class="tag">零负荷</span>
+              <span class="method-saving">复习量 ↓↓</span>
+              <span class="muted">· 留存也归零</span>
+            </div>
+          </div>
+          <span class="method-chevron" aria-hidden="true">+</span>
+        </summary>
+        <div class="method-body">
+          <div class="method-demo">
+            <div class="demo-top"><span>只往前冲，不回头 / 原理演示</span>
+              <button class="demo-toggle" type="button">Ⅱ 暂停本方法</button>
+            </div>
+            <div class="tech-visual">
+              <svg viewBox="0 0 500 190" role="img" aria-labelledby="newonly-svg-title">
+                <title id="newonly-svg-title">只背新词时的保持率：S 为 3 天，第 7 天剩 9.7%，第 30 天剩 0.005%</title>
+                <line x1="36" y1="160" x2="470" y2="160" stroke="#4a4235" stroke-width="1.5"/>
+                <line x1="36" y1="44" x2="470" y2="44" stroke="#4a4235" stroke-width="1" stroke-dasharray="2 4"/>
+                <text x="470" y="40" text-anchor="end" fill="#a79d89" font-size="9">R = 1</text>
+                <path d="M36,44 L206,145 L253,150 L282,150 L470,150" fill="none" stroke="#d98a6a" stroke-width="2.5"/>
+                <g fill="#8b8271" font-size="9" text-anchor="middle" font-family="ui-monospace, Consolas, monospace">
+                  <text x="36" y="174">0</text>
+                  <text x="189" y="174">7</text>
+                  <text x="288" y="174">30</text>
+                  <text x="368" y="174">90</text>
+                  <text x="470" y="174">365 天</text>
+                </g>
+                <g stroke="#8b8271" stroke-width="1" stroke-dasharray="3 3" opacity=".7">
+                  <line x1="189" y1="44" x2="189" y2="158"/>
+                  <line x1="288" y1="44" x2="288" y2="158"/>
+                </g>
+                <text x="189" y="60" text-anchor="middle" fill="#efe7d6" font-size="9.5">7 天 · 9.7%</text>
+                <text x="300" y="72" text-anchor="middle" fill="#efe7d6" font-size="9.5">30 天 · 0.005%</text>
+                <rect x="392" y="96" width="78" height="18" rx="4" fill="#2a251d" stroke="#4a4235"/>
+                <text x="431" y="109" text-anchor="middle" fill="#a79d89" font-size="9">新词 +3,650</text>
+                <rect x="392" y="120" width="78" height="18" rx="4" fill="#2a251d" stroke="#4a4235"/>
+                <text x="431" y="133" text-anchor="middle" fill="#6fbf9f" font-size="9">复习 0 次</text>
+                <text x="36" y="28" fill="#a79d89" font-size="9">横轴按对数；曲线是一个词学完之后的保持率，没有再被拉起来过</text>
+              </svg>
+            </div>
+            <p class="demo-hint">左右滑动，看清完整图示 →</p>
+            <p class="demo-caption">只学不复习：曲线掉下去就没有回来过。右边的两个方块是这一年里的账：新词一直加，复习一直是零。</p>
+          </div>
+
+          <div class="detail-content">
+            <h4>先看原理</h4>
+            <p>这条路线的调度规则只有一条：<code>due</code> 永不排期。词库一直变大，复习队列恒为 0。它之所以值得单列，是因为它是很多人的<strong>实际状态</strong>——每天背 20 个新词，从来不看昨天的。</p>
+            <div class="formula-block"><div class="katex-display-wrap"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo>=</mo><munder><mo>∑</mo><mi>w</mi></munder><mfrac><mn>1</mn><msub><mi>I</mi><mi>w</mi></msub></mfrac><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mspace width="2em"/><mi>R</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi mathvariant="normal">/</mi><mi>S</mi></mrow></msup><mtext> 没有任何抬升</mtext></mrow><annotation encoding="application/x-tex">L = \sum_w \frac{1}{I_w} = 0,\qquad R(t)=e^{-t/S}\ \text{没有任何抬升}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.5714em;vertical-align:-1.25em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.9em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.25em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.938em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.938em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mathnormal mtight">t</span><span class="mord mtight">/</span><span class="mord mathnormal mtight" style="margin-right:0.0576em;">S</span></span></span></span></span></span></span></span></span><span class="mspace"> </span><span class="mord text"><span class="mord cjk_fallback">没有任何抬升</span></span></span></span></span></span></div></div>
+            <h4>一步一步看</h4>
+            <ol>
+              <li><strong>每天加新词</strong>：新词学完就标记"已学"，不进复习队列。</li>
+              <li><strong>没有第二次见面</strong>：S 停在初始值（新词大约 3 天量级）。</li>
+              <li><strong>账面好看</strong>：一年 3,650 词，日复习量 0。</li>
+            </ol>
+            <h4>算一笔账</h4>
+            <p>S = 3 天时：第 7 天保持率 <code>e^{−7/3} = 9.7%</code>，第 30 天 <code>e^{−30/3} = 0.005%</code>。也就是说，一年背 3,650 个词，一个月后还记得的不到 <strong>1 个</strong>（按这个模型）。</p>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>时间</th><th>保持率 R</th><th>3,650 词里还记得</th></tr></thead>
+                <tbody>
+                  <tr><td>1 天后</td><td>71.7%</td><td>≈ 2,617</td></tr>
+                  <tr><td>7 天后</td><td>9.7%</td><td>≈ 354</td></tr>
+                  <tr><td>30 天后</td><td>0.005%</td><td>≈ 0.2</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h4>实际使用时的边界</h4>
+            <ul>
+              <li>唯一合理的场景：<strong>只需要认脸</strong>——考试前扫一遍生词表、看剧前扫人名，不需要长期留存。</li>
+              <li>它把"学了多少"当成了"记住了多少"，这是背单词里最常见的记账错误。</li>
+              <li>如果只想要一点留存，把复习压到"每周一次抽检"就能把曲线抬起来一截，成本很低。</li>
+            </ul>
+            <div class="tech-refs">出处：Ebbinghaus（1885）的保持曲线 · 无复习条件下 S 的估计取 3 天量级（本页算例口径）。<a href="#ref-1">[1]</a><a href="#ref-3">[3]</a></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="panel tech-card method-item" data-tags="effort" data-method="cram">
+        <summary class="method-summary">
+          <span class="method-index">06</span>
+          <div class="method-main">
+            <div class="method-en">CRAMMING</div>
+            <h3 class="method-title">集中突击：一晚上刷五遍</h3>
+            <p class="method-teaser">同一天把一批词连刷五遍，第二天确实记得。但一个月后，它和只学过一遍的差别没有你想的那么大。</p>
+            <div class="method-meta">
+              <span class="tag">考前可用</span>
+              <span class="method-saving">短期留存 ↑</span>
+              <span class="muted">· 长期留存 ↓</span>
+            </div>
+          </div>
+          <span class="method-chevron" aria-hidden="true">+</span>
+        </summary>
+        <div class="method-body">
+          <div class="method-demo">
+            <div class="demo-top"><span>集中突击：一晚上刷五遍 / 原理演示</span>
+              <button class="demo-toggle" type="button">Ⅱ 暂停本方法</button>
+            </div>
+            <div class="tech-visual">
+              <svg viewBox="0 0 500 190" role="img" aria-labelledby="cram-svg-title">
+                <title id="cram-svg-title">集中突击与分散复习的对比：集中突击 30 天后保持率约 5%，分散复习约 37%</title>
+                <line x1="36" y1="160" x2="470" y2="160" stroke="#4a4235" stroke-width="1.5"/>
+                <line x1="36" y1="44" x2="470" y2="44" stroke="#4a4235" stroke-width="1" stroke-dasharray="2 4"/>
+                <text x="470" y="40" text-anchor="end" fill="#a79d89" font-size="9">R = 1</text>
+                <path d="M36,44 L206,72 L253,92 L282,107 L302,119 L318,127 L332,133 L343,137 L352,141 L361,143 L369,145 L470,149"
+                  fill="none" stroke="#6fbf9f" stroke-width="2.5"/>
+                <path d="M36,44 L206,107 L253,133 L282,143 L302,147 L318,149 L332,150 L470,150"
+                  fill="none" stroke="#d98a6a" stroke-width="2.5"/>
+                <g fill="#8b8271" font-size="9" text-anchor="middle" font-family="ui-monospace, Consolas, monospace">
+                  <text x="36" y="174">0</text>
+                  <text x="189" y="174">7</text>
+                  <text x="288" y="174">30</text>
+                  <text x="368" y="174">90</text>
+                  <text x="470" y="174">365 天</text>
+                </g>
+                <line x1="288" y1="44" x2="288" y2="158" stroke="#8b8271" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/>
+                <g font-size="9.5" font-family="ui-monospace, Consolas, monospace">
+                  <text x="300" y="88" fill="#6fbf9f">分散：S ≈ 30 天</text>
+                  <text x="300" y="122" fill="#d98a6a">突击：S ≈ 10 天</text>
+                  <text x="288" y="42" fill="#efe7d6" font-size="9" text-anchor="middle">第 30 天</text>
+                </g>
+                <circle r="4" fill="#efe7d6">
+                  <animateMotion dur="7s" repeatCount="indefinite" rotate="0"
+                    path="M36,44 L206,72 L253,92 L282,107 L302,119 L318,127 L332,133 L343,137 L352,141 L361,143 L369,145 L470,149"/>
+                </circle>
+              </svg>
+            </div>
+            <p class="demo-hint">左右滑动，看清完整图示 →</p>
+            <p class="demo-caption">两条线都是"学了五次"，区别只在五次之间隔了多久：集中突击把 S 抬到 10 天量级，分散复习能抬到 30 天量级。</p>
+          </div>
+
+          <div class="detail-content">
+            <h4>先看原理</h4>
+            <p>重复本身有用，但<strong>间隔</strong>才是放大器。同一天连刷五遍，第二遍起大脑几乎不再费力提取（"还认得"），每次重复对 S 的抬升都很小；隔一天再来，中间忘掉一部分，重新提取时才真正加固记忆。这就是"间隔效应"（spacing effect）。</p>
+            <div class="formula-block"><div class="katex-display-wrap"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>S</mi><mo>∝</mo><mi>f</mi><mo stretchy="false">(</mo><mtext>成功提取时的 </mtext><mi>R</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mi>R</mi><mo>≈</mo><mn>1</mn><mtext> </mtext><mo>⇒</mo><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>S</mi><mo>≈</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta S \propto f(\text{成功提取时的 }R),\qquad R\approx 1\ \Rightarrow\ \Delta S \approx 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∝</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord text"><span class="mord cjk_fallback">成功提取时的</span><span class="mord"> </span></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span></div></div>
+            <p>换句话说：<strong>在还记得的时候反复看，收益接近零</strong>。要涨 S，就得让它先掉一点。</p>
+            <h4>一步一步看</h4>
+            <ol>
+              <li><strong>集中</strong>：一晚五遍，每遍间隔几分钟，第二天测还不错。</li>
+              <li><strong>衰减</strong>：之后不再碰，S 只在 10 天量级。</li>
+              <li><strong>分散</strong>：五次分散到一周里，每次都有一点遗忘再提取。</li>
+              <li><strong>30 天后</strong>：集中组掉到 5%，分散组还有 37%。</li>
+            </ol>
+            <h4>算一笔账</h4>
+            <p>同样五次复习、同样总时长，只是排法不同：</p>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>排法</th><th>S 量级</th><th>1 天后 R</th><th>30 天后 R</th></tr></thead>
+                <tbody>
+                  <tr><td>一晚五遍（集中）</td><td>10 天</td><td>90%</td><td>5.0%</td></tr>
+                  <tr><td>一周五次（分散）</td><td>30 天</td><td>97%</td><td>36.8%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>按指数式 <code>e^{−t/S}</code> 算：<code>e^{−30/10} = 5.0%</code>、<code>e^{−30/30} = 36.8%</code>。相差 7 倍，而两次复习的<strong>次数完全一样</strong>。</p>
+            <h4>实际使用时的边界</h4>
+            <ul>
+              <li>它是<strong>合法</strong>的：明天就考，突击确实比不学强。</li>
+              <li>它不可<strong>累积</strong>：一周后再考一次，突击组几乎要重来。</li>
+              <li>它最伤的是时间账：同样 5 次复习，分散排的长期收益高一个量级。</li>
+              <li>如果只能突击，把它当成"临时缓存"而不是"存下来"。</li>
+            </ul>
+            <div class="tech-refs">出处：Cepeda et al.（2006）间隔效应元分析 · Roediger &amp; Karpicke（2006）提取练习 · Karpicke &amp; Bauernschmidt（2011）提取间隔。<a href="#ref-3">[3]</a><a href="#ref-6">[6]</a><a href="#ref-7">[7]</a></div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section wrap" id="calculator" aria-labelledby="calc-title">
+    <div class="section-head">
+      <div class="section-no">03 / CALCULATOR</div>
+      <h2 id="calc-title">别凭感觉，<br>亲手算一笔复习账。</h2>
+      <p class="section-intro">拖动参数，就能看到每天新词、自评分布、间隔上限和每词耗时怎样改变复习量。默认就是上面那组「每天 10 词 · 稳妥」的例子；这里按 WORD/FIELD 的四档规则逐日模拟 365 天，不是倍数估算。</p>
+    </div>
+
+    <div class="calculator-panel">
+      <form class="calc-controls" id="kv-form" onsubmit="return false">
+        <h3>四档调度的逐日模拟</h3>
+        <p>每天加 n 个新词，到期就复习一次，按四档自评改间隔与 ease；模拟 365 天，统计稳态负荷。自评分布是假设值，可以自己换。</p>
+        <div class="preset-row" role="group" aria-label="计算器预设">
+          <button type="button" class="preset active" data-preset="default">每天 10 词 · 稳妥</button>
+          <button type="button" class="preset" data-preset="heavy">每天 30 词 · 吃力</button>
+          <button type="button" class="preset" data-preset="light">每天 5 词 · 稳妥</button>
+        </div>
+        <div class="control-grid">
+          <div class="control">
+            <div class="control-head"><label for="nnew">每日新词 n</label><output id="new-out" for="nnew">10</output></div>
+            <input id="nnew" type="range" min="1" max="50" step="1" value="10">
+          </div>
+          <div class="control">
+            <div class="control-head"><label for="secs">每词耗时（秒）</label><output id="secs-out" for="secs">12</output></div>
+            <input id="secs" type="range" min="3" max="30" step="1" value="12">
+          </div>
+          <div class="control">
+            <div class="control-head"><label for="pattern">自评分布</label></div>
+            <select id="pattern">
+              <option value="steady" selected>稳妥</option>
+              <option value="medium">中等</option>
+              <option value="hard">吃力</option>
+            </select>
+            <p class="control-note" id="pattern-note">忘记 10% / 模糊 20% / 记得 60% / 简单 10%</p>
+          </div>
+          <div class="control">
+            <div class="control-head"><label for="cap">间隔上限（天）</label></div>
+            <select id="cap">
+              <option value="90">90 天</option>
+              <option value="180">180 天</option>
+              <option value="365" selected>365 天</option>
+            </select>
+          </div>
+        </div>
+        <div class="calc-formula" id="calc-formula">模拟：每天 10 新词 · 稳妥分布 · 上限 365 天 · 每词 12 秒</div>
+      </form>
+
+      <div class="calc-result" aria-live="polite" aria-atomic="true">
+        <div class="result-label">稳态每日复习量</div>
+        <div class="result-number"><span id="total-value">96.1</span> <span class="result-unit" id="total-unit">次 / 天</span></div>
+        <div class="result-sub">取模拟最后 30 天的日均值 · 不含新词本身</div>
+        <div class="result-stats">
+          <div class="result-stat"><b id="peak">97</b><span>峰值单日（次）</span></div>
+          <div class="result-stat"><b id="year-reviews">28,090</b><span>全年复习（次）</span></div>
+          <div class="result-stat"><b id="per-word">7.70</b><span>每词平均复习（次）</span></div>
+          <div class="result-stat"><b id="hours">93.6</b><span>全年耗时（小时）</span></div>
+          <div class="result-stat"><b id="mean-interval">115.7 天</b><span>期末平均间隔</span></div>
+          <div class="result-stat"><b id="words">3,650</b><span>在学词数</span></div>
+        </div>
+        <div class="label"><span>间隔 ≥ 90 天的词</span><span id="ratio-label">50.7%</span></div>
+        <div class="meter-track"><div class="meter-fill" id="ratio-bar" style="width:50.7%"></div></div>
+        <div class="meter-note" id="ratio-note">一半的词已经进入季度节奏</div>
+        <figure class="sim-chart">
+          <svg id="sim-svg" viewBox="0 0 320 74" role="img" aria-label="365 天里每日复习量的曲线">
+            <line x1="0" y1="70" x2="320" y2="70" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
+            <polyline id="sim-line" fill="none" stroke="#9ed6c4" stroke-width="1.6" points=""/>
+          </svg>
+          <figcaption id="sim-caption">每日复习量 · 第 1–365 天</figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="fine-print">模型边界：这里只算「标准四档调度」的复习次数，不含 Anki 式 learning steps、不含同日抖动（jitter）、也不含你中途停下来的天数。自评分布是按比例循环取的确定性序列，所以同一组参数每次算出来完全一样，方便你改一个参数看变化。想复算：<code>tools/numbers.py</code> 与页面用的是同一套更新式。</p>
+  </section>
+
+  <section class="section wrap" id="choose" aria-labelledby="choose-title">
+    <div class="section-head">
+      <div class="section-no">04 / PLAYBOOK</div>
+      <h2 id="choose-title">先看你要撑多久，<br>再挑排课路线。</h2>
+      <p class="section-intro">别先问哪条路线"最科学"。先问自己三件事：这批词要用多久、每天能给多少分钟、忘了会不会影响下一步。答完这三个，路线基本就定了。</p>
+    </div>
+
+    <div class="choice-grid">
+      <article class="panel choice">
+        <div class="choice-no">SCENARIO / 01</div>
+        <h3>明天就要考试</h3>
+        <p>只有一晚上，考完就不再用。这时候长期留存没有意义，把当天要考的词连刷几遍是最优解。</p>
+        <span class="choice-answer">先用：集中突击（06）</span>
+      </article>
+      <article class="panel choice">
+        <div class="choice-no">SCENARIO / 02</div>
+        <h3>每天通勤 10 分钟</h3>
+        <p>时间固定、要长期积累。需要的是"每天复习量可预测"，别某天突然爆出 300 个到期。</p>
+        <span class="choice-answer">先用：四档自评（03）</span>
+      </article>
+      <article class="panel choice">
+        <div class="choice-no">SCENARIO / 03</div>
+        <h3>词库很大，只求认识</h3>
+        <p>七千词扫一遍，能认出拼写和大致意思就够，不要求能默写。这时候复习可以很轻。</p>
+        <span class="choice-answer">先用：只背新词（05）+ 每周抽检</span>
+      </article>
+      <article class="panel choice">
+        <div class="choice-no">SCENARIO / 04</div>
+        <h3>给孩子排单词表</h3>
+        <p>不想让家长每天算"这个词该不该复习"。要的是贴在墙上就能执行的规则。</p>
+        <span class="choice-answer">先用：固定间隔（01）</span>
+      </article>
+      <article class="panel choice">
+        <div class="choice-no">SCENARIO / 05</div>
+        <h3>已经在用 Anki，想省时间</h3>
+        <p>有几百天复习记录，值得让算法按你的实际遗忘曲线排期，而不是套一个通用 ease。</p>
+        <span class="choice-answer">值得评估：FSRS（04）</span>
+      </article>
+      <article class="panel choice">
+        <div class="choice-no">SCENARIO / 06</div>
+        <h3>有些词反复忘，怎么都记不住</h3>
+        <p>难词需要更狠的降级：把答错代价拉大，让它反复回到最近的位置，而不是慢慢掉 ease。</p>
+        <span class="choice-answer">可以试：盒子法（02）+ 难词单独一盒</span>
+      </article>
+    </div>
+
+    <div class="panel combo">
+      <div>
+        <h3>实际落地，通常是几种方法一起用</h3>
+        <p>还是拿那组例子：3,650 词、四档调度、上限 365 天。再加两件事就能把负荷压下来——<strong>难词单独进小盒子</strong>（答错代价大），<strong>给到期日加抖动</strong>（把同一天到期的词摊到前后几天），稳态日复习量就能从尖峰变成平台。</p>
+        <p class="fine-print">这里的 96.1 次/天只是四档调度的模拟值；加抖动不会减少总次数，但会把峰值削平，这对"每天只有 10 分钟"的人比平均值更重要。</p>
+      </div>
+      <div class="combo-equation" aria-label="四档调度乘以难词分盒再乘以抖动，得到可执行的日复习量">
+        <b>四档</b><span>调度</span>×<b>分盒</b><span>难词</span>×<b>抖动</b><span>峰值</span>
+      </div>
+    </div>
+
+    <aside class="note-panel">
+      <h3>先量瓶颈，再谈优化。</h3>
+      <p>把稳态日复习量、峰值单日、遗忘率、平均间隔、每词复习次数和完成率记下来。改参数前后保持同一批词、同一个自评口径，才知道复习量降下来是因为排得好，还是因为你干脆不复习了。</p>
+    </aside>
+  </section>
+
+  <section class="section wrap sources-section" id="sources" aria-labelledby="sources-title">
+    <div class="section-head">
+      <div class="section-no">05 / REFERENCES</div>
+      <h2 id="sources-title">想核对细节，<br>就回到一手资料。</h2>
+      <p class="section-intro">机制说明以论文、官方文档和本项目源码为主。每个数字都有条件：自评分布、间隔上限、模拟天数都写在正文里，换一个条件结论就可能变。</p>
+    </div>
+    <ol class="source-list">
+      <li class="source-item" id="ref-1"><div><a href="https://psychclassics.yorku.ca/Ebbinghaus/index.htm" target="_blank" rel="noopener noreferrer">Ebbinghaus (1885) · Memory: A Contribution to Experimental Psychology ↗</a><p>遗忘曲线的原始实验，本页 R(t)=e<sup>−t/S</sup> 的历史来源</p></div></li>
+      <li class="source-item" id="ref-2"><div><a href="https://www.super-memory.com/english/ol/sm2.htm" target="_blank" rel="noopener noreferrer">Wozniak (1987) · Algorithm SM-2 ↗</a><p>ease factor 与间隔更新式的原始定义</p></div></li>
+      <li class="source-item" id="ref-3"><div><a href="https://doi.org/10.1037/0033-2909.132.3.354" target="_blank" rel="noopener noreferrer">Cepeda et al. (2006) · Distributed practice in verbal recall tasks ↗</a><p>间隔效应元分析：扩展间隔优于等间隔</p></div></li>
+      <li class="source-item" id="ref-4"><div><a href="https://docs.ankiweb.net/deck-options.html" target="_blank" rel="noopener noreferrer">Anki Manual · Deck Options（FSRS） ↗</a><p>FSRS 的目标保持率、参数拟合与开关</p></div></li>
+      <li class="source-item" id="ref-5"><div><a href="https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm" target="_blank" rel="noopener noreferrer">FSRS 算法说明 · open-spaced-repetition ↗</a><p>DSR 模型与 R(t,S) 的 19/81、−0.5 参数</p></div></li>
+      <li class="source-item" id="ref-6"><div><a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x" target="_blank" rel="noopener noreferrer">Roediger &amp; Karpicke (2006) · Test-Enhanced Learning ↗</a><p>提取练习比重复阅读更耐用</p></div></li>
+      <li class="source-item" id="ref-7"><div><a href="https://doi.org/10.1037/a0021322" target="_blank" rel="noopener noreferrer">Karpicke &amp; Bauernschmidt (2011) · Spacing repeated retrieval ↗</a><p>提取之间的间隔本身就会放大长期留存</p></div></li>
+      <li class="source-item" id="ref-8"><div><span>WORD/FIELD beta1.4 · 本机项目源码（<code>src/app.js</code> 第 275–281 行）</span><p>四档自评的实际实现与参数，本页算例与计算器的规则来源</p></div></li>
+    </ol>
+    <div class="method-note"><b>资料边界：</b>本页的 6 条路线按「是否读自评 / 是否连续增长 / 是否改模型」归类，不是穷举。逐日算例全部由 <code>tools/numbers.py</code> 按 WORD/FIELD 的更新式跑 365 天得出，自评分布是假设值而非实测日志；S 的取值（新词 3 天、突击 10 天、分散 30 天）是量级估计，用来比较方向，不是精确常数。</div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand">复习的账本</div>
+      <p>把"什么时候复习"讲清楚，也把代价说实在。</p>
+      <div class="footer-meta">SPACED REPETITION LEDGER · 2026.12</div>
+      <a class="license" href="#top">↑ 回到顶部</a>
+      <a class="srs-back srs-back-footer" href="../">← 返回豆豆龙博客</a>
+    </div>
+    <div>
+      <p>本页是个人项目 WORD/FIELD（背单词站）的算法拆解：参数与调度规则取自该项目 beta1.4 源码，文献引用见上方参考资料。算例由脚本逐日模拟生成，非实测日志。</p>
+      <p>页面零外部请求：公式在构建期用 KaTeX 预渲染，动画是 SVG + SMIL，没有第三方运行时依赖。</p>
+    </div>
+  </div>
+</footer>
+
+<script src="explorer.js"></script>
+<script src="demo-stage.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  const EASE_MIN = 1.3, EASE_MAX = 3.2, EASE0 = 2.5, DAYS = 365;
+
+  // 与 tools/numbers.py 完全一致的自评档位序列（确定性，无随机数）
+  const PATTERNS = {
+    steady: [3, 3, 3, 3, 3, 3, 2, 2, 4, 1],   // 忘记 10% / 模糊 20% / 记得 60% / 简单 10%
+    medium: [3, 3, 3, 3, 3, 2, 2, 2, 4, 1],   // 忘记 10% / 模糊 30% / 记得 50% / 简单 10%
+    hard:   [3, 3, 3, 2, 2, 2, 1, 1, 1, 4]    // 忘记 30% / 模糊 30% / 记得 35% / 简单 5%
+  };
+
+  function nextInterval(interval, ease, reps, rating, cap) {
+    if (rating === 1) {
+      interval = 1;
+      ease = Math.max(EASE_MIN, ease - 0.2);
+    } else if (rating === 2) {
+      interval = Math.max(1, Math.round(Math.max(interval, 1) * 1.2));
+      ease = Math.max(EASE_MIN, ease - 0.05);
+    } else if (rating === 3) {
+      interval = reps === 0 ? 1 : Math.max(1, Math.round(interval * ease));
+    } else {
+      interval = reps === 0 ? 3 : Math.max(2, Math.round(interval * ease * 1.3));
+      ease = Math.min(EASE_MAX, ease + 0.1);
+    }
+    return { interval: Math.min(cap, interval), ease };
+  }
+
+  function simulate({ newPerDay, pattern, cap }) {
+    const pat = PATTERNS[pattern] || PATTERNS.steady;
+    const words = [];
+    const daily = new Array(DAYS).fill(0);
+    let totalReviews = 0;
+
+    for (let day = 0; day < DAYS; day++) {
+      for (let k = 0; k < newPerDay; k++) {
+        words.push({ due: day + 1, interval: 1, ease: EASE0, reps: 1, i: words.length });
+      }
+      const due = [];
+      for (let w = 0; w < words.length; w++) {
+        if (words[w].due <= day) due.push(words[w]);
+      }
+      daily[day] = due.length;
+      for (let j = 0; j < due.length; j++) {
+        const w = due[j];
+        const rating = pat[(w.i * 7 + w.reps * 13) % pat.length];
+        const next = nextInterval(w.interval, w.ease, w.reps, rating, cap);
+        w.interval = next.interval;
+        w.ease = next.ease;
+        w.reps += 1;
+        w.due = day + next.interval;
+        totalReviews += 1;
+      }
+    }
+
+    const tail = daily.slice(-30);
+    const steady = tail.reduce((a, b) => a + b, 0) / tail.length;
+    const peak = Math.max.apply(null, daily);
+    let sumInterval = 0, ge90 = 0;
+    for (const w of words) {
+      sumInterval += w.interval;
+      if (w.interval >= 90) ge90 += 1;
+    }
+    return {
+      words: words.length,
+      totalReviews,
+      steady,
+      peak,
+      peakDay: daily.indexOf(peak) + 1,
+      meanInterval: sumInterval / words.length,
+      reviewsPerWord: totalReviews / words.length,
+      pctGe90: (100 * ge90) / words.length,
+      daily
+    };
+  }
+
+  const PATTERN_LABELS = {
+    steady: '忘记 10% / 模糊 20% / 记得 60% / 简单 10%',
+    medium: '忘记 10% / 模糊 30% / 记得 50% / 简单 10%',
+    hard: '忘记 30% / 模糊 30% / 记得 35% / 简单 5%'
+  };
+
+  const fmtInt = n => Math.round(n).toLocaleString('en-US');
+  const fmt1 = n => (Math.round(n * 10) / 10).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+  function chart(daily, peak) {
+    const W = 320, H = 70, max = Math.max(1, peak);
+    const pts = daily.map((v, i) => {
+      const x = (i / (DAYS - 1)) * W;
+      const y = H - (v / max) * (H - 6);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    });
+    return pts.join(' ');
+  }
+
+  function init() {
+    const form = document.getElementById('kv-form');
+    if (!form) return;
+    const el = id => document.getElementById(id);
+    const fields = { nnew: el('nnew'), secs: el('secs'), pattern: el('pattern'), cap: el('cap') };
+    const presets = {
+      default: { nnew: 10, secs: 12, pattern: 'steady', cap: 365 },
+      heavy: { nnew: 30, secs: 12, pattern: 'hard', cap: 365 },
+      light: { nnew: 5, secs: 12, pattern: 'steady', cap: 365 }
+    };
+    let frame = null;
+
+    function update() {
+      const newPerDay = Number(fields.nnew.value);
+      const secs = Number(fields.secs.value);
+      const pattern = fields.pattern.value;
+      const cap = Number(fields.cap.value);
+      const r = simulate({ newPerDay, pattern, cap });
+      const hours = (r.totalReviews * secs) / 3600;
+
+      el('new-out').textContent = String(newPerDay);
+      el('secs-out').textContent = String(secs);
+      el('total-value').textContent = r.steady >= 1000 ? fmtInt(r.steady) : fmt1(r.steady);
+      el('peak').textContent = fmtInt(r.peak);
+      el('year-reviews').textContent = fmtInt(r.totalReviews);
+      el('per-word').textContent = r.reviewsPerWord.toFixed(2);
+      el('hours').textContent = hours >= 1000 ? fmtInt(hours) : fmt1(hours);
+      el('mean-interval').textContent = `${fmt1(r.meanInterval)} 天`;
+      el('words').textContent = fmtInt(r.words);
+      el('ratio-label').textContent = `${fmt1(r.pctGe90)}%`;
+      el('ratio-bar').style.width = `${Math.max(0, Math.min(100, r.pctGe90))}%`;
+      el('ratio-note').textContent = r.pctGe90 >= 40
+        ? '相当一部分词已经进入季度节奏'
+        : r.pctGe90 > 0
+          ? '只有少数词走到了长间隔'
+          : '没有一个词进入季度节奏：间隔被压垮了';
+      el('sim-line').setAttribute('points', chart(r.daily, r.peak));
+      el('sim-caption').textContent = `每日复习量 · 第 1–365 天 · 峰值第 ${r.peakDay} 天 ${fmtInt(r.peak)} 次`;
+      el('calc-formula').textContent = `模拟：每天 ${newPerDay} 新词 · ${fields.pattern.options[fields.pattern.selectedIndex].textContent}分布 · 上限 ${cap} 天 · 每词 ${secs} 秒 → ${fmtInt(r.totalReviews)} 次复习`;
+      const note = el('pattern-note');
+      if (note) note.textContent = PATTERN_LABELS[pattern] || '';
+    }
+
+    function schedule() {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = null;
+        update();
+      });
+    }
+
+    form.addEventListener('input', event => {
+      const ids = ['nnew', 'secs', 'pattern', 'cap'];
+      if (event.target && ids.includes(event.target.id)) {
+        document.querySelectorAll('.preset').forEach(item => item.classList.remove('active'));
+      }
+      schedule();
+    });
+    form.addEventListener('change', event => {
+      if (event.target && ['pattern', 'cap'].includes(event.target.id)) schedule();
+    });
+    document.querySelectorAll('.preset').forEach(button => {
+      button.addEventListener('click', () => {
+        const preset = presets[button.dataset.preset];
+        if (!preset) return;
+        Object.entries(preset).forEach(([key, value]) => { fields[key].value = String(value); });
+        document.querySelectorAll('.preset').forEach(item => item.classList.toggle('active', item === button));
+        schedule();
+      });
+    });
+
+    update();
+  }
+
+  window.__srsCalc = { simulate, nextInterval };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+/* 公式专用样式：只影响 KaTeX 输出，靠提高选择器优先级避免依赖加载顺序。 */
+.katex-display-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.katex-display[class] {
+  max-width: 100%;
+  margin: 0.9em 0;
+  padding: 0.25em 0.1em 0.35em;
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: center;
+  scrollbar-width: thin;
+}
+
+.katex-display[class] > .katex {
+  display: inline-block;
+  width: max-content;
+  min-width: 100%;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.formula-block[class] .katex-display-wrap[class] { margin: 0; }
+
+.detail-content .katex { font-size: 1.02em; }
+
+@media (max-width: 720px) {
+  .katex-display[class] > .katex { font-size: 0.94em; }
+}
